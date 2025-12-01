@@ -10,18 +10,24 @@ function Swimsuit(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M14 4V11"/><path d="M34 4V11"/><path d="M12 31H36V36C33 36 26 39 26 44H21C21 39 15 36 12 36V31Z"/><circle cx="14" cy="18" r="7"/><circle cx="34" cy="18" r="7"/><path d="M21 18H27"/>' : '<path d="M14 4V11"/><path d="M34 4V11"/><path d="M12 31H36V36C33 36 26 39 26 44H21C21 39 15 36 12 36V31Z"/><circle cx="14" cy="18" r="7"/><circle cx="34" cy="18" r="7"/><path d="M21 18H27"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M14 4V11"/><path d="M34 4V11"/><path d="M12 31H36V36C33 36 26 39 26 44H21C21 39 15 36 12 36V31Z"/><circle cx="14" cy="18" r="7" fill="__FILL_COLOR__"/><circle cx="34" cy="18" r="7" fill="__FILL_COLOR__"/><path d="M21 18H27"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M14 4V11"/><path d="M34 4V11"/><path d="M12 31H36V36C33 36 26 39 26 44H21C21 39 15 36 12 36V31Z"/><circle cx="14" cy="18" r="7"/><circle cx="34" cy="18" r="7"/><path d="M21 18H27"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

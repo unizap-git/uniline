@@ -10,18 +10,24 @@ function RoundTrip(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M9.00056 24L5.00023 20C5.00023 20 3.60071 24.7277 3.92442 27.5782C4.24812 30.4286 7.27333 32.5742 10 31C12.7267 29.4258 44.0006 9.99999 44.0006 9.99999L35.0006 7.99999L9.00056 24Z"/><path d="M26 13.0001L10.7979 11.3847L8 13.0001L14.9999 20"/><path d="M29 44L25 39H42V35"/><path d="M32 28L36 33H19V37"/>' : '<path d="M9.00056 24L5.00023 20C5.00023 20 3.60071 24.7277 3.92442 27.5782C4.24812 30.4286 7.27333 32.5742 10 31C12.7267 29.4258 44.0006 9.99999 44.0006 9.99999L35.0006 7.99999L9.00056 24Z"/><path d="M26 13.0001L10.7979 11.3847L8 13.0001L14.9999 20"/><path d="M29 44L25 39H42V35"/><path d="M32 28L36 33H19V37"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M9.00056 24L5.00023 20C5.00023 20 3.60071 24.7277 3.92442 27.5782C4.24812 30.4286 7.27333 32.5742 10 31C12.7267 29.4258 44.0006 9.99999 44.0006 9.99999L35.0006 7.99999L9.00056 24Z" fill="__FILL_COLOR__"/><path d="M26 13.0001L10.7979 11.3847L8 13.0001L14.9999 20"/><path d="M29 44L25 39H42V35"/><path d="M32 28L36 33H19V37"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M9.00056 24L5.00023 20C5.00023 20 3.60071 24.7277 3.92442 27.5782C4.24812 30.4286 7.27333 32.5742 10 31C12.7267 29.4258 44.0006 9.99999 44.0006 9.99999L35.0006 7.99999L9.00056 24Z"/><path d="M26 13.0001L10.7979 11.3847L8 13.0001L14.9999 20"/><path d="M29 44L25 39H42V35"/><path d="M32 28L36 33H19V37"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

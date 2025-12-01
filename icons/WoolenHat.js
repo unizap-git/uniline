@@ -10,18 +10,24 @@ function WoolenHat(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<rect x="4" y="34" width="40" height="10" rx="2"/><path d="M15 26V34"/><path d="M24 26V34"/><path d="M33 26V34"/><circle cx="24" cy="8" r="4"/><path d="M8 34C8 25.75 9 12 24 12C39 12 40 25.75 40 34"/>' : '<rect x="4" y="34" width="40" height="10" rx="2"/><path d="M15 26V34"/><path d="M24 26V34"/><path d="M33 26V34"/><circle cx="24" cy="8" r="4"/><path d="M8 34C8 25.75 9 12 24 12C39 12 40 25.75 40 34"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<rect x="4" y="34" width="40" height="10" rx="2" fill="__FILL_COLOR__"/><path d="M15 26V34"/><path d="M24 26V34"/><path d="M33 26V34"/><circle cx="24" cy="8" r="4" fill="__FILL_COLOR__"/><path d="M8 34C8 25.75 9 12 24 12C39 12 40 25.75 40 34"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<rect x="4" y="34" width="40" height="10" rx="2"/><path d="M15 26V34"/><path d="M24 26V34"/><path d="M33 26V34"/><circle cx="24" cy="8" r="4"/><path d="M8 34C8 25.75 9 12 24 12C39 12 40 25.75 40 34"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

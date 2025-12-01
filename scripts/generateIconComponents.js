@@ -20,7 +20,7 @@ function toPascalCase(str) {
 }
 
 // Helper function to extract SVG path content from SVG file
-function extractSvgContent(svgFilePath) {
+function extractSvgContent(svgFilePath, isSolid = false) {
   const svgContent = fs.readFileSync(svgFilePath, 'utf8');
 
   // Remove XML declaration and comments
@@ -38,14 +38,26 @@ function extractSvgContent(svgFilePath) {
 
   let innerContent = svgMatch[1].trim();
 
-  // Remove stroke, stroke-width, stroke-linecap, stroke-linejoin, and fill attributes
-  // from the inner content so they can be controlled by props
-  innerContent = innerContent
-    .replace(/\s+stroke="[^"]*"/g, '')
-    .replace(/\s+stroke-width="[^"]*"/g, '')
-    .replace(/\s+stroke-linecap="[^"]*"/g, '')
-    .replace(/\s+stroke-linejoin="[^"]*"/g, '')
-    .replace(/\s+fill="[^"]*"/g, '');
+  if (isSolid) {
+    // For solid/filled icons: preserve fill attributes but mark them for color replacement
+    // Replace actual fill colors with a placeholder that will be replaced at runtime
+    innerContent = innerContent
+      .replace(/\s+stroke="[^"]*"/g, '')
+      .replace(/\s+stroke-width="[^"]*"/g, '')
+      .replace(/\s+stroke-linecap="[^"]*"/g, '')
+      .replace(/\s+stroke-linejoin="[^"]*"/g, '')
+      // Replace non-none fills with __FILL_COLOR__ placeholder
+      .replace(/fill="(?!none)([^"]*)"/g, 'fill="__FILL_COLOR__"');
+  } else {
+    // For outline icons: remove all fill and stroke attributes
+    // so they can be controlled by props
+    innerContent = innerContent
+      .replace(/\s+stroke="[^"]*"/g, '')
+      .replace(/\s+stroke-width="[^"]*"/g, '')
+      .replace(/\s+stroke-linecap="[^"]*"/g, '')
+      .replace(/\s+stroke-linejoin="[^"]*"/g, '')
+      .replace(/\s+fill="[^"]*"/g, '');
+  }
 
   // Extract viewBox attribute if it exists
   const viewBoxMatch = cleanedSvg.match(/viewBox="([^"]*)"/);
@@ -77,7 +89,8 @@ function getAllIcons(baseDir, type = 'outline') {
         .forEach(file => {
           const iconName = file.replace('.svg', '');
           const svgPath = path.join(categoryPath, file);
-          const { innerContent, viewBox } = extractSvgContent(svgPath);
+          const isSolid = type === 'solid';
+          const { innerContent, viewBox } = extractSvgContent(svgPath, isSolid);
 
           icons.push({
             name: iconName,
@@ -119,18 +132,24 @@ function ${componentName}(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '${solidSvgEscaped}' : '${outlineSvgEscaped}';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '${solidSvgEscaped}'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '${outlineSvgEscaped}';
+  }
 
   return ${reactVarName}.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '${viewBox}',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

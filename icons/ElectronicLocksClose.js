@@ -10,18 +10,24 @@ function ElectronicLocksClose(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M9,10v-3c0-1.8,1.3-3,3-3s3,1.2,3,3v3"/>   <path d="M17,9H7c-1.1,0-2,.9-2,2v7c0,1.1.9,2,2,2h10c1.1,0,2-.9,2-2v-7c0-1.1-.9-2-2-2ZM13,15c0,.6-.4,1-1,1s-1-.4-1-1v-1c0-.6.4-1,1-1s1,.4,1,1v1Z"/>   <path d="M3,9v6"/>   <path d="M21,9v6"/>' : '<rect x="12" y="20" width="24" height="18" rx="2"/><path d="M18 20V14C18 10.3181 20.6863 8 24 8C27.3137 8 30 10.3181 30 14V20"/><path d="M24 28V30"/><path d="M6 18V30"/><path d="M42 18V30"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M9,10v-3c0-1.8,1.3-3,3-3s3,1.2,3,3v3" fill="none"/>   <path d="M17,9H7c-1.1,0-2,.9-2,2v7c0,1.1.9,2,2,2h10c1.1,0,2-.9,2-2v-7c0-1.1-.9-2-2-2ZM13,15c0,.6-.4,1-1,1s-1-.4-1-1v-1c0-.6.4-1,1-1s1,.4,1,1v1Z" fill="__FILL_COLOR__"/>   <path d="M3,9v6" fill="none"/>   <path d="M21,9v6" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<rect x="12" y="20" width="24" height="18" rx="2"/><path d="M18 20V14C18 10.3181 20.6863 8 24 8C27.3137 8 30 10.3181 30 14V20"/><path d="M24 28V30"/><path d="M6 18V30"/><path d="M42 18V30"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

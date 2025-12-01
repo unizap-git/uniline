@@ -10,18 +10,24 @@ function OffScreenOne(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M6 6L16 15.8995"/><path d="M6 41.8995L16 32"/><path d="M42.0001 41.8995L32.1006 32"/><path d="M41.8995 6L32 15.8995"/><path d="M32 7V16H41"/><path d="M16 7V16H7"/><path d="M16 41V32H7"/><path d="M32 41V32H40.8995"/>' : '<path d="M6 6L16 15.8995"/><path d="M6 41.8995L16 32"/><path d="M42.0001 41.8995L32.1006 32"/><path d="M41.8995 6L32 15.8995"/><path d="M32 7V16H41"/><path d="M16 7V16H7"/><path d="M16 41V32H7"/><path d="M32 41V32H40.8995"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M6 6L16 15.8995"/><path d="M6 41.8995L16 32"/><path d="M42.0001 41.8995L32.1006 32"/><path d="M41.8995 6L32 15.8995"/><path d="M32 7V16H41"/><path d="M16 7V16H7"/><path d="M16 41V32H7"/><path d="M32 41V32H40.8995"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M6 6L16 15.8995"/><path d="M6 41.8995L16 32"/><path d="M42.0001 41.8995L32.1006 32"/><path d="M41.8995 6L32 15.8995"/><path d="M32 7V16H41"/><path d="M16 7V16H7"/><path d="M16 41V32H7"/><path d="M32 41V32H40.8995"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

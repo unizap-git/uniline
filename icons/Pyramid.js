@@ -10,18 +10,24 @@ function Pyramid(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z"/><path d="M36.5 42H44L36 28L33 33"/><path d="M21 12L13 42"/>' : '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z"/><path d="M36.5 42H44L36 28L33 33"/><path d="M21 12L13 42"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z"/><path d="M36.5 42H44L36 28L33 33"/><path d="M21 12L13 42"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z"/><path d="M36.5 42H44L36 28L33 33"/><path d="M21 12L13 42"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

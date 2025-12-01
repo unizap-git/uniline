@@ -10,18 +10,24 @@ function Potentiometer(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M24 4V19"/><path d="M16 34V42"/><path d="M24 34V44"/><path d="M32 34V42"/><path d="M4 20V32.3636C4 32.3636 5.11012 34.7605 8.5 37.0288"/><path d="M44 20V32.3636C44 32.3636 42.8899 34.7605 39.5 37.0288"/>' : '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M24 4V19"/><path d="M16 34V42"/><path d="M24 34V44"/><path d="M32 34V42"/><path d="M4 20V32.3636C4 32.3636 5.11012 34.7605 8.5 37.0288"/><path d="M44 20V32.3636C44 32.3636 42.8899 34.7605 39.5 37.0288"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<ellipse cx="24" cy="20" rx="20" ry="8" fill="__FILL_COLOR__"/><path d="M24 4V19"/><path d="M16 34V42"/><path d="M24 34V44"/><path d="M32 34V42"/><path d="M4 20V32.3636C4 32.3636 5.11012 34.7605 8.5 37.0288"/><path d="M44 20V32.3636C44 32.3636 42.8899 34.7605 39.5 37.0288"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M24 4V19"/><path d="M16 34V42"/><path d="M24 34V44"/><path d="M32 34V42"/><path d="M4 20V32.3636C4 32.3636 5.11012 34.7605 8.5 37.0288"/><path d="M44 20V32.3636C44 32.3636 42.8899 34.7605 39.5 37.0288"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

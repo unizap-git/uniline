@@ -10,18 +10,24 @@ function ShareThree(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M42 38V42L6 42L6 38"/><path d="M30 6L40 16L30 26"/><path d="M40 16C20 16 6 19 6 32"/>' : '<path d="M42 38V42L6 42L6 38"/><path d="M30 6L40 16L30 26"/><path d="M40 16C20 16 6 19 6 32"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M42 38V42L6 42L6 38"/><path d="M30 6L40 16L30 26"/><path d="M40 16C20 16 6 19 6 32"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M42 38V42L6 42L6 38"/><path d="M30 6L40 16L30 26"/><path d="M40 16C20 16 6 19 6 32"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

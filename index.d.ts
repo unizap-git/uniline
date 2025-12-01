@@ -674,6 +674,8 @@ export { default as Trunk } from './icons/Trunk';
 export { default as Vest } from './icons/Vest';
 export { default as WomenCoat } from './icons/WomenCoat';
 export { default as WoolenHat } from './icons/WoolenHat';
+export { default as ChatAi } from './icons/ChatAi';
+export { default as CommentAi } from './icons/CommentAi';
 export { default as CommentOne } from './icons/CommentOne';
 export { default as Comment } from './icons/Comment';
 export { default as Comments } from './icons/Comments';

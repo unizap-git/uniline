@@ -10,18 +10,24 @@ function ScaleOne(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M9,7H2.5v-2.5l6.5-2.5h6l6.5,2.5v2.5h-6.5"/>   <path d="M15,1h-6c-.6,0-1,.4-1,1v4c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2.5c.6,0,1,.4,1,1s-.4,1-1,1h-2.5c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2.5c.6,0,1,.4,1,1s-.4,1-1,1h-2.5c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1v4c0,.6.4,1,1,1h6c.6,0,1-.4,1-1V2c0-.6-.4-1-1-1Z"/>   <path d="M9,5v14"/>' : '<path d="M18 14L5 14L5 9L18 4L30 4L43 9L43 14L30 14"/><rect x="18" y="4" width="12" height="40"/><path d="M18 12H22"/><path d="M18 30H23"/><path d="M18 18H23"/><path d="M18 24H22"/><path d="M18 36H22"/><path d="M18 10V38"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M9,7H2.5v-2.5l6.5-2.5h6l6.5,2.5v2.5h-6.5" fill="none"/>   <path d="M15,1h-6c-.6,0-1,.4-1,1v4c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2.5c.6,0,1,.4,1,1s-.4,1-1,1h-2.5c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2.5c.6,0,1,.4,1,1s-.4,1-1,1h-2.5c-.6,0-1-.4-1-1v3c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1v4c0,.6.4,1,1,1h6c.6,0,1-.4,1-1V2c0-.6-.4-1-1-1Z" fill="__FILL_COLOR__"/>   <path d="M9,5v14" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M18 14L5 14L5 9L18 4L30 4L43 9L43 14L30 14"/><rect x="18" y="4" width="12" height="40"/><path d="M18 12H22"/><path d="M18 30H23"/><path d="M18 18H23"/><path d="M18 24H22"/><path d="M18 36H22"/><path d="M18 10V38"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

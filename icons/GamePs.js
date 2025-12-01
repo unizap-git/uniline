@@ -10,18 +10,24 @@ function GamePs(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M44 28H28V44H44V28Z"/><path d="M13 4L22 20H4L13 4Z"/><path d="M36 20C40.4183 20 44 16.4183 44 12C44 7.58172 40.4183 4 36 4C31.5817 4 28 7.58172 28 12C28 16.4183 31.5817 20 36 20Z"/><path d="M4 28L20 44"/><path d="M20 28L4 44"/>' : '<path d="M44 28H28V44H44V28Z"/><path d="M13 4L22 20H4L13 4Z"/><path d="M36 20C40.4183 20 44 16.4183 44 12C44 7.58172 40.4183 4 36 4C31.5817 4 28 7.58172 28 12C28 16.4183 31.5817 20 36 20Z"/><path d="M4 28L20 44"/><path d="M20 28L4 44"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M44 28H28V44H44V28Z" fill="__FILL_COLOR__"/><path d="M13 4L22 20H4L13 4Z" fill="__FILL_COLOR__"/><path d="M36 20C40.4183 20 44 16.4183 44 12C44 7.58172 40.4183 4 36 4C31.5817 4 28 7.58172 28 12C28 16.4183 31.5817 20 36 20Z" fill="__FILL_COLOR__"/><path d="M4 28L20 44"/><path d="M20 28L4 44"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M44 28H28V44H44V28Z"/><path d="M13 4L22 20H4L13 4Z"/><path d="M36 20C40.4183 20 44 16.4183 44 12C44 7.58172 40.4183 4 36 4C31.5817 4 28 7.58172 28 12C28 16.4183 31.5817 20 36 20Z"/><path d="M4 28L20 44"/><path d="M20 28L4 44"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

@@ -10,18 +10,24 @@ function DateComesBack(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M36 8H9C7.34315 8 6 9.34315 6 11V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V25V18"/><path d="M32.2427 12.4854L36.4853 8.24271L32.2427 4.00007"/><path d="M24 17V34"/><path d="M32 24V34"/><path d="M16 24V34"/>' : '<path d="M36 8H9C7.34315 8 6 9.34315 6 11V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V25V18"/><path d="M32.2427 12.4854L36.4853 8.24271L32.2427 4.00007"/><path d="M24 17V34"/><path d="M32 24V34"/><path d="M16 24V34"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M36 8H9C7.34315 8 6 9.34315 6 11V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V25V18"/><path d="M32.2427 12.4854L36.4853 8.24271L32.2427 4.00007"/><path d="M24 17V34"/><path d="M32 24V34"/><path d="M16 24V34"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M36 8H9C7.34315 8 6 9.34315 6 11V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V25V18"/><path d="M32.2427 12.4854L36.4853 8.24271L32.2427 4.00007"/><path d="M24 17V34"/><path d="M32 24V34"/><path d="M16 24V34"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

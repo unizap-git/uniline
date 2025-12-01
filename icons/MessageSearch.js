@@ -10,18 +10,24 @@ function MessageSearch(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M25.5 37H21L11 42V37H4V7H44V18"/><circle cx="34" cy="28" r="6"/><path d="M39 32L44 36"/><path d="M12 15H15L18 15"/><path d="M12 21H18L24 21"/>' : '<path d="M25.5 37H21L11 42V37H4V7H44V18"/><circle cx="34" cy="28" r="6"/><path d="M39 32L44 36"/><path d="M12 15H15L18 15"/><path d="M12 21H18L24 21"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M25.5 37H21L11 42V37H4V7H44V18"/><circle cx="34" cy="28" r="6" fill="__FILL_COLOR__"/><path d="M39 32L44 36"/><path d="M12 15H15L18 15"/><path d="M12 21H18L24 21"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M25.5 37H21L11 42V37H4V7H44V18"/><circle cx="34" cy="28" r="6"/><path d="M39 32L44 36"/><path d="M12 15H15L18 15"/><path d="M12 21H18L24 21"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

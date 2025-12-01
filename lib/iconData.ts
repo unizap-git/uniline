@@ -739,6 +739,8 @@ export const iconCategories: IconCategory[] = [
     id: "communication",
     name: "Communication",
     icons: [
+      { name: "chat-ai", componentName: "chat-ai", category: "communication", keywords: ["chat","ai","communication","message","conversation","talk","comment"] },
+      { name: "comment-ai", componentName: "comment-ai", category: "communication", keywords: ["comment","ai","communication"] },
       { name: "comment-one", componentName: "comment-one", category: "communication", keywords: ["comment","one","communication"] },
       { name: "comment", componentName: "comment", category: "communication", keywords: ["comment","communication"] },
       { name: "comments", componentName: "comments", category: "communication", keywords: ["comments","communication"] },

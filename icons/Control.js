@@ -10,18 +10,24 @@ function Control(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<rect x="9" y="4" width="30" height="40" rx="2"/><circle cx="24" cy="31" r="6"/><path d="M18 12H21"/><path d="M18 18H21"/><path d="M27 18H30"/>' : '<rect x="9" y="4" width="30" height="40" rx="2"/><circle cx="24" cy="31" r="6"/><path d="M18 12H21"/><path d="M18 18H21"/><path d="M27 18H30"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<rect x="9" y="4" width="30" height="40" rx="2"/><circle cx="24" cy="31" r="6" fill="__FILL_COLOR__"/><path d="M18 12H21"/><path d="M18 18H21"/><path d="M27 18H30"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<rect x="9" y="4" width="30" height="40" rx="2"/><circle cx="24" cy="31" r="6"/><path d="M18 12H21"/><path d="M18 18H21"/><path d="M27 18H30"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

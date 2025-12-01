@@ -10,18 +10,24 @@ function Soccer(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M17.8172 4.97973C7.30905 8.38921 1.57007 19.6775 4.97947 30.1758C8.38886 40.6742 19.6769 46.4233 30.175 43.0139C40.6831 39.6044 46.4221 28.3161 43.0127 17.8178C39.6033 7.30937 28.3153 1.57026 17.8172 4.97973Z" stroke-miterlimit="2"/><path d="M34 21L24 13L14 21L18 33H30L34 21Z" stroke-miterlimit="2"/><path d="M34 21L43 18" stroke-miterlimit="2"/><path d="M36 40L30 33" stroke-miterlimit="2"/><path d="M18 33L12 40" stroke-miterlimit="2"/><path d="M14 21L5 18" stroke-miterlimit="2"/><path d="M24 13V4" stroke-miterlimit="2"/>' : '<path d="M17.8172 4.97973C7.30905 8.38921 1.57007 19.6775 4.97947 30.1758C8.38886 40.6742 19.6769 46.4233 30.175 43.0139C40.6831 39.6044 46.4221 28.3161 43.0127 17.8178C39.6033 7.30937 28.3153 1.57026 17.8172 4.97973Z" stroke-miterlimit="2"/><path d="M34 21L24 13L14 21L18 33H30L34 21Z" stroke-miterlimit="2"/><path d="M34 21L43 18" stroke-miterlimit="2"/><path d="M36 40L30 33" stroke-miterlimit="2"/><path d="M18 33L12 40" stroke-miterlimit="2"/><path d="M14 21L5 18" stroke-miterlimit="2"/><path d="M24 13V4" stroke-miterlimit="2"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M17.8172 4.97973C7.30905 8.38921 1.57007 19.6775 4.97947 30.1758C8.38886 40.6742 19.6769 46.4233 30.175 43.0139C40.6831 39.6044 46.4221 28.3161 43.0127 17.8178C39.6033 7.30937 28.3153 1.57026 17.8172 4.97973Z" stroke-miterlimit="2"/><path d="M34 21L24 13L14 21L18 33H30L34 21Z" fill="__FILL_COLOR__" stroke-miterlimit="2"/><path d="M34 21L43 18" stroke-miterlimit="2"/><path d="M36 40L30 33" stroke-miterlimit="2"/><path d="M18 33L12 40" stroke-miterlimit="2"/><path d="M14 21L5 18" stroke-miterlimit="2"/><path d="M24 13V4" stroke-miterlimit="2"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M17.8172 4.97973C7.30905 8.38921 1.57007 19.6775 4.97947 30.1758C8.38886 40.6742 19.6769 46.4233 30.175 43.0139C40.6831 39.6044 46.4221 28.3161 43.0127 17.8178C39.6033 7.30937 28.3153 1.57026 17.8172 4.97973Z" stroke-miterlimit="2"/><path d="M34 21L24 13L14 21L18 33H30L34 21Z" stroke-miterlimit="2"/><path d="M34 21L43 18" stroke-miterlimit="2"/><path d="M36 40L30 33" stroke-miterlimit="2"/><path d="M18 33L12 40" stroke-miterlimit="2"/><path d="M14 21L5 18" stroke-miterlimit="2"/><path d="M24 13V4" stroke-miterlimit="2"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

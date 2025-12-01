@@ -10,18 +10,24 @@ function BringForward(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<rect x="6" y="34" width="36" height="8"/><rect x="6" y="20" width="36" height="8"/><path d="M30 12L24 6L18 12V12"/><path d="M24 28V34"/><path d="M24 6V20"/>' : '<rect x="6" y="34" width="36" height="8"/><rect x="6" y="20" width="36" height="8"/><path d="M30 12L24 6L18 12V12"/><path d="M24 28V34"/><path d="M24 6V20"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<rect x="6" y="34" width="36" height="8" fill="__FILL_COLOR__"/><rect x="6" y="20" width="36" height="8" fill="__FILL_COLOR__"/><path d="M30 12L24 6L18 12V12"/><path d="M24 28V34"/><path d="M24 6V20"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<rect x="6" y="34" width="36" height="8"/><rect x="6" y="20" width="36" height="8"/><path d="M30 12L24 6L18 12V12"/><path d="M24 28V34"/><path d="M24 6V20"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

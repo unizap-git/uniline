@@ -10,18 +10,24 @@ function RemoteControl(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<rect x="11" y="4" width="26" height="40" rx="2"/><circle cx="24" cy="34" r="4"/><rect x="18" y="10" width="12" height="8"/><path d="M23 24H25"/>' : '<rect x="11" y="4" width="26" height="40" rx="2"/><circle cx="24" cy="34" r="4"/><rect x="18" y="10" width="12" height="8"/><path d="M23 24H25"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<rect x="11" y="4" width="26" height="40" rx="2"/><circle cx="24" cy="34" r="4"/><rect x="18" y="10" width="12" height="8" fill="__FILL_COLOR__"/><path d="M23 24H25"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<rect x="11" y="4" width="26" height="40" rx="2"/><circle cx="24" cy="34" r="4"/><rect x="18" y="10" width="12" height="8"/><path d="M23 24H25"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

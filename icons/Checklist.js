@@ -10,18 +10,24 @@ function Checklist(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M34 10L42 18"/><path d="M42 10L34 18"/><path d="M44 30L37 38L33 34"/><path d="M26 10H4V18H26V10Z"/><path d="M26 30H4V38H26V30Z"/>' : '<path d="M34 10L42 18"/><path d="M42 10L34 18"/><path d="M44 30L37 38L33 34"/><path d="M26 10H4V18H26V10Z"/><path d="M26 30H4V38H26V30Z"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M34 10L42 18"/><path d="M42 10L34 18"/><path d="M44 30L37 38L33 34"/><path d="M26 10H4V18H26V10Z" fill="__FILL_COLOR__"/><path d="M26 30H4V38H26V30Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M34 10L42 18"/><path d="M42 10L34 18"/><path d="M44 30L37 38L33 34"/><path d="M26 10H4V18H26V10Z"/><path d="M26 30H4V38H26V30Z"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

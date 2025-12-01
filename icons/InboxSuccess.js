@@ -10,18 +10,24 @@ function InboxSuccess(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M4 30L9 6H39L44 30"/><path d="M4 30H14.9091L16.7273 36H31.2727L33.0909 30H44V43H4V30Z"/><path d="M19 19.2143L23 24L31 16"/>' : '<path d="M4 30L9 6H39L44 30"/><path d="M4 30H14.9091L16.7273 36H31.2727L33.0909 30H44V43H4V30Z"/><path d="M19 19.2143L23 24L31 16"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M4 30L9 6H39L44 30"/><path d="M4 30H14.9091L16.7273 36H31.2727L33.0909 30H44V43H4V30Z" fill="__FILL_COLOR__"/><path d="M19 19.2143L23 24L31 16"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M4 30L9 6H39L44 30"/><path d="M4 30H14.9091L16.7273 36H31.2727L33.0909 30H44V43H4V30Z"/><path d="M19 19.2143L23 24L31 16"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

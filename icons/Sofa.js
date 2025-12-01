@@ -10,18 +10,24 @@ function Sofa(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M12 21H4V35H12V21Z"/><path d="M44 21H36V35H44V21Z"/><path d="M36 27H12V35H36V27Z"/><path d="M8 20V8H40V20"/><path d="M8 36V40"/><path d="M40 36V40"/>' : '<path d="M12 21H4V35H12V21Z"/><path d="M44 21H36V35H44V21Z"/><path d="M36 27H12V35H36V27Z"/><path d="M8 20V8H40V20"/><path d="M8 36V40"/><path d="M40 36V40"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M12 21H4V35H12V21Z" fill="__FILL_COLOR__"/><path d="M44 21H36V35H44V21Z" fill="__FILL_COLOR__"/><path d="M36 27H12V35H36V27Z"/><path d="M8 20V8H40V20"/><path d="M8 36V40"/><path d="M40 36V40"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M12 21H4V35H12V21Z"/><path d="M44 21H36V35H44V21Z"/><path d="M36 27H12V35H36V27Z"/><path d="M8 20V8H40V20"/><path d="M8 36V40"/><path d="M40 36V40"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

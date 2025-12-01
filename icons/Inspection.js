@@ -10,18 +10,24 @@ function Inspection(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M43 33V19H5V41C5 42.1046 5.89543 43 7 43H24"/><path d="M5 10C5 8.89543 5.89543 8 7 8H41C42.1046 8 43 8.89543 43 10V19H5V10Z"/><path d="M16 5V13"/><path d="M32 5V13"/><circle cx="30" cy="32" r="7"/><path d="M36 37L42 42"/>' : '<path d="M43 33V19H5V41C5 42.1046 5.89543 43 7 43H24"/><path d="M5 10C5 8.89543 5.89543 8 7 8H41C42.1046 8 43 8.89543 43 10V19H5V10Z"/><path d="M16 5V13"/><path d="M32 5V13"/><circle cx="30" cy="32" r="7"/><path d="M36 37L42 42"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M43 33V19H5V41C5 42.1046 5.89543 43 7 43H24"/><path d="M5 10C5 8.89543 5.89543 8 7 8H41C42.1046 8 43 8.89543 43 10V19H5V10Z"/><path d="M16 5V13"/><path d="M32 5V13"/><circle cx="30" cy="32" r="7" fill="__FILL_COLOR__"/><path d="M36 37L42 42"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M43 33V19H5V41C5 42.1046 5.89543 43 7 43H24"/><path d="M5 10C5 8.89543 5.89543 8 7 8H41C42.1046 8 43 8.89543 43 10V19H5V10Z"/><path d="M16 5V13"/><path d="M32 5V13"/><circle cx="30" cy="32" r="7"/><path d="M36 37L42 42"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

@@ -10,18 +10,24 @@ function Gemini(props) {
   var className = props.className !== undefined ? props.className : '';
   var style = props.style !== undefined ? props.style : {};
 
-  var svgContent = fill ? '<path d="M4 6C4 6 15.5878 14 24 14C32.4122 14 44 6 44 6"/><path d="M4 42C4 42 15.5878 34 24 34C32.4122 34 44 42 44 42"/><path d="M15 12V36"/><path d="M33 12V36"/>' : '<path d="M4 6C4 6 15.5878 14 24 14C32.4122 14 44 6 44 6"/><path d="M4 42C4 42 15.5878 34 24 34C32.4122 34 44 42 44 42"/><path d="M15 12V36"/><path d="M33 12V36"/>';
+  var svgContent;
+  if (fill) {
+    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
+    svgContent = '<path d="M4 6C4 6 15.5878 14 24 14C32.4122 14 44 6 44 6"/><path d="M4 42C4 42 15.5878 34 24 34C32.4122 34 44 42 44 42"/><path d="M15 12V36"/><path d="M33 12V36"/>'.replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '<path d="M4 6C4 6 15.5878 14 24 14C32.4122 14 44 6 44 6"/><path d="M4 42C4 42 15.5878 34 24 34C32.4122 34 44 42 44 42"/><path d="M15 12V36"/><path d="M33 12V36"/>';
+  }
 
   return React.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? color : 'none',
-    stroke: fill ? 'none' : color,
-    strokeWidth: fill ? 0 : strokeWidth,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
+    fill: fill ? undefined : 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: fill ? undefined : 'round',
+    strokeLinejoin: fill ? undefined : 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }
