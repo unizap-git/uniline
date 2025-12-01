@@ -13,7 +13,7 @@ function SymbolDoubleX(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10 4L24 18L38 4"/><path d="M10 44L24 30L38 44"/><path d="M43 10L29 24L43 38"/><path d="M4 10L18 24L4 38"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M10 4L24 18L38 4" fill="__FILL_COLOR__"/><path d="M10 44L24 30L38 44" fill="__FILL_COLOR__"/><path d="M43 10L29 24L43 38" fill="__FILL_COLOR__"/><path d="M4 10L18 24L4 38" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M10 4L24 18L38 4"/><path d="M10 44L24 30L38 44"/><path d="M43 10L29 24L43 38"/><path d="M4 10L18 24L4 38"/>';
   }

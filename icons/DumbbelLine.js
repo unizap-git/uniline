@@ -13,7 +13,7 @@ function DumbbelLine(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M13 10V38"/><path d="M44 24L4 24"/><path d="M35 10V38"/><path d="M7 14L7 34"/><path d="M41 14L41 34"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M13 10V38" fill="__FILL_COLOR__"/><path d="M44 24L4 24" fill="__FILL_COLOR__"/><path d="M35 10V38" fill="__FILL_COLOR__"/><path d="M7 14L7 34" fill="__FILL_COLOR__"/><path d="M41 14L41 34" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M13 10V38"/><path d="M44 24L4 24"/><path d="M35 10V38"/><path d="M7 14L7 34"/><path d="M41 14L41 34"/>';
   }

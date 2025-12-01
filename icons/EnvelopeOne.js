@@ -13,7 +13,7 @@ function EnvelopeOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M36 16V8H20H4V20V32H12"/><path d="M12 40H44V28V16H28H12V28V40Z"/><path d="M12 16L28 28L44 16"/><path d="M32 16H12V31"/><path d="M44 31V16H24"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M36 16V8H20H4V20V32H12" fill="__FILL_COLOR__"/><path d="M12 40H44V28V16H28H12V28V40Z" fill="__FILL_COLOR__"/><path d="M12 16L28 28L44 16" fill="__FILL_COLOR__"/><path d="M32 16H12V31" fill="__FILL_COLOR__"/><path d="M44 31V16H24" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M36 16V8H20H4V20V32H12"/><path d="M12 40H44V28V16H28H12V28V40Z"/><path d="M12 16L28 28L44 16"/><path d="M32 16H12V31"/><path d="M44 31V16H24"/>';
   }

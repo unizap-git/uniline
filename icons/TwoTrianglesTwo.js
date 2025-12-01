@@ -13,7 +13,7 @@ function TwoTrianglesTwo(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M44 24L4 4V44L44 24Z"/><path d="M4 24L44 44V4L4 24Z"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44 24L4 4V44L44 24Z" fill="__FILL_COLOR__"/><path d="M4 24L44 44V4L4 24Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M44 24L4 4V44L44 24Z"/><path d="M4 24L44 44V4L4 24Z"/>';
   }

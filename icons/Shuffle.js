@@ -13,7 +13,7 @@ function Shuffle(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M30 42H42V30"/><path d="M42 18V6H30"/><path d="M42 6L6 42"/><path d="M31.5 31.5L34 34L39 39L41.5 41.5L42 42M24 24L6 6L24 24Z"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M30 42H42V30" fill="__FILL_COLOR__"/><path d="M42 18V6H30" fill="__FILL_COLOR__"/><path d="M42 6L6 42" fill="__FILL_COLOR__"/><path d="M31.5 31.5L34 34L39 39L41.5 41.5L42 42M24 24L6 6L24 24Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M30 42H42V30"/><path d="M42 18V6H30"/><path d="M42 6L6 42"/><path d="M31.5 31.5L34 34L39 39L41.5 41.5L42 42M24 24L6 6L24 24Z"/>';
   }

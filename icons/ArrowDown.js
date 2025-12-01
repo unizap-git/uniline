@@ -13,7 +13,7 @@ function ArrowDown(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 42V6"/><path d="M36 30L24 42L12 30"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 42V6" fill="__FILL_COLOR__"/><path d="M36 30L24 42L12 30" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 42V6"/><path d="M36 30L24 42L12 30"/>';
   }

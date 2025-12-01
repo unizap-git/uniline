@@ -13,7 +13,7 @@ function Maya(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="4" y="34" width="40" height="8"/><rect x="7" y="27" width="34" height="7"/><rect x="10" y="21" width="28" height="6"/><rect x="13" y="15" width="22" height="6"/><rect x="20" y="7" width="8" height="8"/><path d="M20 15L14 42"/><path d="M28 15L34 42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="4" y="34" width="40" height="8" fill="__FILL_COLOR__"/><rect x="7" y="27" width="34" height="7" fill="__FILL_COLOR__"/><rect x="10" y="21" width="28" height="6" fill="__FILL_COLOR__"/><rect x="13" y="15" width="22" height="6" fill="__FILL_COLOR__"/><rect x="20" y="7" width="8" height="8" fill="__FILL_COLOR__"/><path d="M20 15L14 42" fill="__FILL_COLOR__"/><path d="M28 15L34 42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="4" y="34" width="40" height="8"/><rect x="7" y="27" width="34" height="7"/><rect x="10" y="21" width="28" height="6"/><rect x="13" y="15" width="22" height="6"/><rect x="20" y="7" width="8" height="8"/><path d="M20 15L14 42"/><path d="M28 15L34 42"/>';
   }

@@ -13,7 +13,7 @@ function Login(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M23.9917 6H6V42H24"/><path d="M25 33L16 24L25 15"/><path d="M42 23.9917H16"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M23.9917 6H6V42H24" fill="__FILL_COLOR__"/><path d="M25 33L16 24L25 15" fill="__FILL_COLOR__"/><path d="M42 23.9917H16" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M23.9917 6H6V42H24"/><path d="M25 33L16 24L25 15"/><path d="M42 23.9917H16"/>';
   }

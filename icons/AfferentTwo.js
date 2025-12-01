@@ -13,7 +13,7 @@ function AfferentTwo(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M42 26.25V9C42 7.34315 40.6569 6 39 6H9C7.34315 6 6 7.34315 6 9V39C6 40.6569 7.34315 42 9 42H21.75"/><path d="M42 34L24 34"/><path d="M30 40L24 34L30 28"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42 26.25V9C42 7.34315 40.6569 6 39 6H9C7.34315 6 6 7.34315 6 9V39C6 40.6569 7.34315 42 9 42H21.75" fill="__FILL_COLOR__"/><path d="M42 34L24 34" fill="__FILL_COLOR__"/><path d="M30 40L24 34L30 28" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M42 26.25V9C42 7.34315 40.6569 6 39 6H9C7.34315 6 6 7.34315 6 9V39C6 40.6569 7.34315 42 9 42H21.75"/><path d="M42 34L24 34"/><path d="M30 40L24 34L30 28"/>';
   }

@@ -13,7 +13,7 @@ function BulletMap(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 6V42H42"/><path d="M16 40V9C16 7.89543 17.0534 7 18.3529 7H33.6471C34.9466 7 36 7.89543 36 9V40"/><path d="M17 32.1084H34"/><path d="M22 19H30"/><path d="M26 14V32.1082"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 6V42H42" fill="__FILL_COLOR__"/><path d="M16 40V9C16 7.89543 17.0534 7 18.3529 7H33.6471C34.9466 7 36 7.89543 36 9V40" fill="__FILL_COLOR__"/><path d="M17 32.1084H34" fill="__FILL_COLOR__"/><path d="M22 19H30" fill="__FILL_COLOR__"/><path d="M26 14V32.1082" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 6V42H42"/><path d="M16 40V9C16 7.89543 17.0534 7 18.3529 7H33.6471C34.9466 7 36 7.89543 36 9V40"/><path d="M17 32.1084H34"/><path d="M22 19H30"/><path d="M26 14V32.1082"/>';
   }

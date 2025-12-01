@@ -13,7 +13,7 @@ function FollowUpDateSort(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 5V30.0036H42V5"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M27.9887 10.9785L33 16L27.9887 21.0902"/><path d="M15.0009 16.001H33"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 5V30.0036H42V5" fill="__FILL_COLOR__"/><path d="M30 37L24 43L18 37" fill="__FILL_COLOR__"/><path d="M24 30V43" fill="__FILL_COLOR__"/><path d="M27.9887 10.9785L33 16L27.9887 21.0902" fill="__FILL_COLOR__"/><path d="M15.0009 16.001H33" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 5V30.0036H42V5"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M27.9887 10.9785L33 16L27.9887 21.0902"/><path d="M15.0009 16.001H33"/>';
   }

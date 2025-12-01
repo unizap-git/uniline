@@ -13,7 +13,7 @@ function EndTimeSort(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 5V30.0036H42V5"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M18.9604 10.9786L23.9972 15.9928L18.9604 21.0903"/><path d="M29 10.002V22.0001"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 5V30.0036H42V5" fill="__FILL_COLOR__"/><path d="M30 37L24 43L18 37" fill="__FILL_COLOR__"/><path d="M24 30V43" fill="__FILL_COLOR__"/><path d="M18.9604 10.9786L23.9972 15.9928L18.9604 21.0903" fill="__FILL_COLOR__"/><path d="M29 10.002V22.0001" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 5V30.0036H42V5"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M18.9604 10.9786L23.9972 15.9928L18.9604 21.0903"/><path d="M29 10.002V22.0001"/>';
   }

@@ -13,7 +13,7 @@ function TrendingUp(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M40.9999 27.0005V15.0005H29"/><path d="M6 37L16.3385 24.5L26.1846 30.5L41 15"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40.9999 27.0005V15.0005H29" fill="__FILL_COLOR__"/><path d="M6 37L16.3385 24.5L26.1846 30.5L41 15" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M40.9999 27.0005V15.0005H29"/><path d="M6 37L16.3385 24.5L26.1846 30.5L41 15"/>';
   }

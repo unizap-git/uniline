@@ -13,7 +13,7 @@ function LinkOut(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 12V4H32V12"/><path d="M32 36V44H16V36"/><path d="M18 24L4 24"/><path d="M44 24L30 24"/><path d="M24 34V14"/><path d="M39 19L44 24L39 29"/><path d="M9 19L4 24L9 29"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16 12V4H32V12" fill="__FILL_COLOR__"/><path d="M32 36V44H16V36" fill="__FILL_COLOR__"/><path d="M18 24L4 24" fill="__FILL_COLOR__"/><path d="M44 24L30 24" fill="__FILL_COLOR__"/><path d="M24 34V14" fill="__FILL_COLOR__"/><path d="M39 19L44 24L39 29" fill="__FILL_COLOR__"/><path d="M9 19L4 24L9 29" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 12V4H32V12"/><path d="M32 36V44H16V36"/><path d="M18 24L4 24"/><path d="M44 24L30 24"/><path d="M24 34V14"/><path d="M39 19L44 24L39 29"/><path d="M9 19L4 24L9 29"/>';
   }

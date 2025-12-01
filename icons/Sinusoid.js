@@ -13,7 +13,7 @@ function Sinusoid(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 24C4 24 6 4 14 4C22 4 23 19 24 24C25 29 28 44 35 44C42 44 44 24 44 24"/><path d="M11 24H17"/><path d="M31 24H37"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 24C4 24 6 4 14 4C22 4 23 19 24 24C25 29 28 44 35 44C42 44 44 24 44 24" fill="__FILL_COLOR__"/><path d="M11 24H17" fill="__FILL_COLOR__"/><path d="M31 24H37" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 24C4 24 6 4 14 4C22 4 23 19 24 24C25 29 28 44 35 44C42 44 44 24 44 24"/><path d="M11 24H17"/><path d="M31 24H37"/>';
   }

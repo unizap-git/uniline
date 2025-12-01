@@ -13,7 +13,7 @@ function RightSmallDown(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M32.3535 32.3535L15.3535 15.3535"/><path d="M32.3535 14.3535V32.3535H14.3535"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M32.3535 32.3535L15.3535 15.3535" fill="__FILL_COLOR__"/><path d="M32.3535 14.3535V32.3535H14.3535" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M32.3535 32.3535L15.3535 15.3535"/><path d="M32.3535 14.3535V32.3535H14.3535"/>';
   }

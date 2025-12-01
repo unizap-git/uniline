@@ -13,7 +13,7 @@ function OffScreen(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M33 6V15H42"/><path d="M15 6V15H6"/><path d="M15 42V33H6"/><path d="M33 42V33H41.8995"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M33 6V15H42" fill="__FILL_COLOR__"/><path d="M15 6V15H6" fill="__FILL_COLOR__"/><path d="M15 42V33H6" fill="__FILL_COLOR__"/><path d="M33 42V33H41.8995" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M33 6V15H42"/><path d="M15 6V15H6"/><path d="M15 42V33H6"/><path d="M33 42V33H41.8995"/>';
   }

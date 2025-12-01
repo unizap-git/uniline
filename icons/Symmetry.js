@@ -13,7 +13,7 @@ function Symmetry(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 15L24 9V39L4 33V15Z"/><path d="M24 9L44 15V33L24 39V9Z"/><path d="M24 4V44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 15L24 9V39L4 33V15Z" fill="__FILL_COLOR__"/><path d="M24 9L44 15V33L24 39V9Z" fill="__FILL_COLOR__"/><path d="M24 4V44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 15L24 9V39L4 33V15Z"/><path d="M24 9L44 15V33L24 39V9Z"/><path d="M24 4V44"/>';
   }

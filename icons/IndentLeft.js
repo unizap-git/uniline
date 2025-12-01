@@ -13,7 +13,7 @@ function IndentLeft(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 9H42"/><path d="M19 19H42"/><path d="M19 29H42"/><path d="M11 19L6 24L11 29"/><path d="M6 39H42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 9H42" fill="__FILL_COLOR__"/><path d="M19 19H42" fill="__FILL_COLOR__"/><path d="M19 29H42" fill="__FILL_COLOR__"/><path d="M11 19L6 24L11 29" fill="__FILL_COLOR__"/><path d="M6 39H42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 9H42"/><path d="M19 19H42"/><path d="M19 29H42"/><path d="M11 19L6 24L11 29"/><path d="M6 39H42"/>';
   }

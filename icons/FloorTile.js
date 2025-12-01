@@ -13,7 +13,7 @@ function FloorTile(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M28 6L6 28"/><path d="M42 20L20 42"/><path d="M40 8L8 40"/><path d="M12 22L19 29"/><path d="M29 19L36 26"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="6" y="6" width="36" height="36" rx="3" fill="__FILL_COLOR__"/><path d="M28 6L6 28" fill="__FILL_COLOR__"/><path d="M42 20L20 42" fill="__FILL_COLOR__"/><path d="M40 8L8 40" fill="__FILL_COLOR__"/><path d="M12 22L19 29" fill="__FILL_COLOR__"/><path d="M29 19L36 26" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M28 6L6 28"/><path d="M42 20L20 42"/><path d="M40 8L8 40"/><path d="M12 22L19 29"/><path d="M29 19L36 26"/>';
   }

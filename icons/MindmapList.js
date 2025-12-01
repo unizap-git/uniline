@@ -13,7 +13,7 @@ function MindmapList(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M26 24L44 24"/><path d="M14 24L18 24"/><path d="M18 38H44"/><path d="M6 38H10"/><path d="M18 10H44"/><path d="M6 10H10"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M26 24L44 24" fill="__FILL_COLOR__"/><path d="M14 24L18 24" fill="__FILL_COLOR__"/><path d="M18 38H44" fill="__FILL_COLOR__"/><path d="M6 38H10" fill="__FILL_COLOR__"/><path d="M18 10H44" fill="__FILL_COLOR__"/><path d="M6 10H10" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M26 24L44 24"/><path d="M14 24L18 24"/><path d="M18 38H44"/><path d="M6 38H10"/><path d="M18 10H44"/><path d="M6 10H10"/>';
   }

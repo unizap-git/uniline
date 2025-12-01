@@ -13,7 +13,7 @@ function TriangularPyramid(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 44L42 35L24 4L6 35L24 44Z"/><path d="M24 44V4"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 44L42 35L24 4L6 35L24 44Z" fill="__FILL_COLOR__"/><path d="M24 44V4" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 44L42 35L24 4L6 35L24 44Z"/><path d="M24 44V4"/>';
   }

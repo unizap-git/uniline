@@ -13,7 +13,7 @@ function Road(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M11 6L6 42"/><path d="M37 6L41.9644 41.9552"/><path d="M24 6V12"/><path d="M24 35V42"/><path d="M24 20V27"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M11 6L6 42" fill="__FILL_COLOR__"/><path d="M37 6L41.9644 41.9552" fill="__FILL_COLOR__"/><path d="M24 6V12" fill="__FILL_COLOR__"/><path d="M24 35V42" fill="__FILL_COLOR__"/><path d="M24 20V27" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M11 6L6 42"/><path d="M37 6L41.9644 41.9552"/><path d="M24 6V12"/><path d="M24 35V42"/><path d="M24 20V27"/>';
   }

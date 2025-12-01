@@ -13,7 +13,7 @@ function PaymentMethod(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19,5l-14,14" fill="none"/>   <path d="M16.4,13h4.6v8h-10v-2.9" fill="none"/>   <path d="M9.4,3H2.6M9.4,6.4H2.6M6,13.2l-3.4-3.4h1.7c1.9,0,3.4-1.5,3.4-3.4s-1.5-3.4-3.4-3.4" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M19,5l-14,14" fill="__FILL_COLOR__"/>   <path d="M16.4,13h4.6v8h-10v-2.9" fill="__FILL_COLOR__"/>   <path d="M9.4,3H2.6M9.4,6.4H2.6M6,13.2l-3.4-3.4h1.7c1.9,0,3.4-1.5,3.4-3.4s-1.5-3.4-3.4-3.4" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M38.3,9.9l-28.1,28.1"/>   <path d="M33.1,26h9.2v16.1h-20.1v-5.9"/>   <path d="M19.3,6H5.8M19.3,12.7H5.8M12.5,26l-6.7-6.7h3.2c3.7,0,6.7-3,6.7-6.7s-3-6.7-6.7-6.7"/>';
   }

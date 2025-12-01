@@ -13,7 +13,7 @@ function ListNumbers(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20 9H42"/><path d="M20 19H42"/><path d="M20 29H42"/><path d="M20 39H42"/><path d="M6 29H12V32L6 38V39H12"/><path d="M7 11L9 9V19M9 19H7M9 19H11"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M20 9H42" fill="__FILL_COLOR__"/><path d="M20 19H42" fill="__FILL_COLOR__"/><path d="M20 29H42" fill="__FILL_COLOR__"/><path d="M20 39H42" fill="__FILL_COLOR__"/><path d="M6 29H12V32L6 38V39H12" fill="__FILL_COLOR__"/><path d="M7 11L9 9V19M9 19H7M9 19H11" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M20 9H42"/><path d="M20 19H42"/><path d="M20 29H42"/><path d="M20 39H42"/><path d="M6 29H12V32L6 38V39H12"/><path d="M7 11L9 9V19M9 19H7M9 19H11"/>';
   }

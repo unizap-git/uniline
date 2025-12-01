@@ -13,7 +13,7 @@ function IndentRight(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M42 9H6"/><path d="M29 19H6"/><path d="M29 29H6"/><path d="M37 19L42 24L37 29"/><path d="M42 39H6"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42 9H6" fill="__FILL_COLOR__"/><path d="M29 19H6" fill="__FILL_COLOR__"/><path d="M29 29H6" fill="__FILL_COLOR__"/><path d="M37 19L42 24L37 29" fill="__FILL_COLOR__"/><path d="M42 39H6" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M42 9H6"/><path d="M29 19H6"/><path d="M29 29H6"/><path d="M37 19L42 24L37 29"/><path d="M42 39H6"/>';
   }

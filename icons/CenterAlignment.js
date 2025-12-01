@@ -13,7 +13,7 @@ function CenterAlignment(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 14L42 14"/><path d="M12 24L36 24"/><path d="M20 34H28"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 14L42 14" fill="__FILL_COLOR__"/><path d="M12 24L36 24" fill="__FILL_COLOR__"/><path d="M20 34H28" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 14L42 14"/><path d="M12 24L36 24"/><path d="M20 34H28"/>';
   }

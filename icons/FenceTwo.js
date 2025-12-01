@@ -13,7 +13,7 @@ function FenceTwo(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M9 4V44"/><path d="M16 9L16 37"/><path d="M24 9L24 37"/><path d="M32 9L32 37"/><path d="M42 44L6 44"/><path d="M42 37L6 37"/><path d="M39 4V44"/><path d="M42 9L6 9"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M9 4V44" fill="__FILL_COLOR__"/><path d="M16 9L16 37" fill="__FILL_COLOR__"/><path d="M24 9L24 37" fill="__FILL_COLOR__"/><path d="M32 9L32 37" fill="__FILL_COLOR__"/><path d="M42 44L6 44" fill="__FILL_COLOR__"/><path d="M42 37L6 37" fill="__FILL_COLOR__"/><path d="M39 4V44" fill="__FILL_COLOR__"/><path d="M42 9L6 9" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M9 4V44"/><path d="M16 9L16 37"/><path d="M24 9L24 37"/><path d="M32 9L32 37"/><path d="M42 44L6 44"/><path d="M42 37L6 37"/><path d="M39 4V44"/><path d="M42 9L6 9"/>';
   }

@@ -13,7 +13,7 @@ function Diamond(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.6364 5H37.3636L45 18.3L24 43L3 18.3L10.6364 5Z"/><path d="M10.6362 5L23.9999 43L37.3635 5"/><path d="M3 18.3H45"/><path d="M15.4092 18.3L24.0001 5L32.591 18.3"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.6364 5H37.3636L45 18.3L24 43L3 18.3L10.6364 5Z" fill="__FILL_COLOR__"/><path d="M10.6362 5L23.9999 43L37.3635 5" fill="__FILL_COLOR__"/><path d="M3 18.3H45" fill="__FILL_COLOR__"/><path d="M15.4092 18.3L24.0001 5L32.591 18.3" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.6364 5H37.3636L45 18.3L24 43L3 18.3L10.6364 5Z"/><path d="M10.6362 5L23.9999 43L37.3635 5"/><path d="M3 18.3H45"/><path d="M15.4092 18.3L24.0001 5L32.591 18.3"/>';
   }

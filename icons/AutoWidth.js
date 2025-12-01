@@ -13,7 +13,7 @@ function AutoWidth(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M11.9876 32L4 24.0062L12 16"/><path d="M36.0124 16L44 23.9939L36 32"/><path d="M4 24L44 24"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M11.9876 32L4 24.0062L12 16" fill="__FILL_COLOR__"/><path d="M36.0124 16L44 23.9939L36 32" fill="__FILL_COLOR__"/><path d="M4 24L44 24" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M11.9876 32L4 24.0062L12 16"/><path d="M36.0124 16L44 23.9939L36 32"/><path d="M4 24L44 24"/>';
   }

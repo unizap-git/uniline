@@ -13,7 +13,7 @@ function Pause(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 12V36"/><path d="M32 12V36"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16 12V36" fill="__FILL_COLOR__"/><path d="M32 12V36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 12V36"/><path d="M32 12V36"/>';
   }

@@ -13,7 +13,7 @@ function Textarea(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 4C23 4 24 10 24 12C24 14 24 34 24 36C24 38 23 44 16 44"/><path d="M32 4C26 4 24 10 24 12C24 14 24 34 24 36C24 38 25 44 32 44"/><path d="M17 24L31 24"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16 4C23 4 24 10 24 12C24 14 24 34 24 36C24 38 23 44 16 44" fill="__FILL_COLOR__"/><path d="M32 4C26 4 24 10 24 12C24 14 24 34 24 36C24 38 25 44 32 44" fill="__FILL_COLOR__"/><path d="M17 24L31 24" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 4C23 4 24 10 24 12C24 14 24 34 24 36C24 38 23 44 16 44"/><path d="M32 4C26 4 24 10 24 12C24 14 24 34 24 36C24 38 25 44 32 44"/><path d="M17 24L31 24"/>';
   }

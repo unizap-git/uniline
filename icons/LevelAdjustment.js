@@ -13,7 +13,7 @@ function LevelAdjustment(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M11.1139 18L14.877 3.95581L41.9229 11.2027L40.1016 18M7.89848 30L6.07715 36.7973L33.1231 44.0442L36.8862 30"/><path d="M4 24H44" stroke-dasharray="2 6"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M11.1139 18L14.877 3.95581L41.9229 11.2027L40.1016 18M7.89848 30L6.07715 36.7973L33.1231 44.0442L36.8862 30" fill="__FILL_COLOR__"/><path d="M4 24H44" stroke-dasharray="2 6" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M11.1139 18L14.877 3.95581L41.9229 11.2027L40.1016 18M7.89848 30L6.07715 36.7973L33.1231 44.0442L36.8862 30"/><path d="M4 24H44" stroke-dasharray="2 6"/>';
   }

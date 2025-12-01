@@ -13,7 +13,7 @@ function TextStyle(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M32 6H42V16"/><path d="M17 32L19.1875 27M31 32L28.8125 27M19.1875 27L24 16L28.8125 27M19.1875 27H28.8125"/><path d="M16 6H6V16"/><path d="M32 42H42V32"/><path d="M16 42H6V32"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M32 6H42V16" fill="__FILL_COLOR__"/><path d="M17 32L19.1875 27M31 32L28.8125 27M19.1875 27L24 16L28.8125 27M19.1875 27H28.8125" fill="__FILL_COLOR__"/><path d="M16 6H6V16" fill="__FILL_COLOR__"/><path d="M32 42H42V32" fill="__FILL_COLOR__"/><path d="M16 42H6V32" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M32 6H42V16"/><path d="M17 32L19.1875 27M31 32L28.8125 27M19.1875 27L24 16L28.8125 27M19.1875 27H28.8125"/><path d="M16 6H6V16"/><path d="M32 42H42V32"/><path d="M16 42H6V32"/>';
   }

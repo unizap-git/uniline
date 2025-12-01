@@ -13,7 +13,7 @@ function TextWrapTruncation(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8 8V40"/><path d="M40 8V40"/><path d="M20.0522 24.0083H40.0002"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M8 8V40" fill="__FILL_COLOR__"/><path d="M40 8V40" fill="__FILL_COLOR__"/><path d="M20.0522 24.0083H40.0002" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M8 8V40"/><path d="M40 8V40"/><path d="M20.0522 24.0083H40.0002"/>';
   }

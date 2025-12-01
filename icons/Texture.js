@@ -13,7 +13,7 @@ function Texture(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12 6L6 12"/><path d="M42 36L36 42"/><path d="M22 6L6 22"/><path d="M32 6L6 32"/><path d="M42 6L6 42"/><path d="M42 16L16 42"/><path d="M42 26L26 42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12 6L6 12" fill="__FILL_COLOR__"/><path d="M42 36L36 42" fill="__FILL_COLOR__"/><path d="M22 6L6 22" fill="__FILL_COLOR__"/><path d="M32 6L6 32" fill="__FILL_COLOR__"/><path d="M42 6L6 42" fill="__FILL_COLOR__"/><path d="M42 16L16 42" fill="__FILL_COLOR__"/><path d="M42 26L26 42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M12 6L6 12"/><path d="M42 36L36 42"/><path d="M22 6L6 22"/><path d="M32 6L6 32"/><path d="M42 6L6 42"/><path d="M42 16L16 42"/><path d="M42 26L26 42"/>';
   }

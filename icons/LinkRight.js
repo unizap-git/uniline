@@ -13,7 +13,7 @@ function LinkRight(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8 12V4H24V12"/><path d="M24 36V44H8V36"/><path d="M44 24L24 24"/><path d="M16 34V14"/><path d="M36 16L44 24L36 32"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M8 12V4H24V12" fill="__FILL_COLOR__"/><path d="M24 36V44H8V36" fill="__FILL_COLOR__"/><path d="M44 24L24 24" fill="__FILL_COLOR__"/><path d="M16 34V14" fill="__FILL_COLOR__"/><path d="M36 16L44 24L36 32" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M8 12V4H24V12"/><path d="M24 36V44H8V36"/><path d="M44 24L24 24"/><path d="M16 34V14"/><path d="M36 16L44 24L36 32"/>';
   }

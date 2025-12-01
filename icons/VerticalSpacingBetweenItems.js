@@ -13,7 +13,7 @@ function VerticalSpacingBetweenItems(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8 6V12H40V6"/><path d="M14 24H34"/><path d="M8 42V36H40V42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M8 6V12H40V6" fill="__FILL_COLOR__"/><path d="M14 24H34" fill="__FILL_COLOR__"/><path d="M8 42V36H40V42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M8 6V12H40V6"/><path d="M14 24H34"/><path d="M8 42V36H40V42"/>';
   }

@@ -13,7 +13,7 @@ function AlignTextTop(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 36.3056H42"/><path d="M6 42H42"/><path d="M30 12L24 6L18 12V12"/><path d="M24 6V29"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 36.3056H42" fill="__FILL_COLOR__"/><path d="M6 42H42" fill="__FILL_COLOR__"/><path d="M30 12L24 6L18 12V12" fill="__FILL_COLOR__"/><path d="M24 6V29" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 36.3056H42"/><path d="M6 42H42"/><path d="M30 12L24 6L18 12V12"/><path d="M24 6V29"/>';
   }

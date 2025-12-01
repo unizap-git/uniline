@@ -13,7 +13,7 @@ function MonitorOff(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 12V38H20H28H30M18 10H20H36V24V27"/><path fill-rule="evenodd" clip-rule="evenodd" d="M44 14L36 20.75V27.25L44 34V14Z"/><path d="M44 44L4 4"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 12V38H20H28H30M18 10H20H36V24V27" fill="__FILL_COLOR__"/><path fill-rule="evenodd" clip-rule="evenodd" d="M44 14L36 20.75V27.25L44 34V14Z" fill="__FILL_COLOR__"/><path d="M44 44L4 4" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 12V38H20H28H30M18 10H20H36V24V27"/><path fill-rule="evenodd" clip-rule="evenodd" d="M44 14L36 20.75V27.25L44 34V14Z"/><path d="M44 44L4 4"/>';
   }

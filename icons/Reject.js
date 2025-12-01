@@ -13,7 +13,7 @@ function Reject(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.0099 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6H39C40.6569 6 42 7.34315 42 9V19.0304"/><path d="M42 29.0347V41.0001C42 41.5524 41.5523 42.0001 41 42.0001H29.037"/><path d="M42 29.0347H18"/><path d="M23 23L17 29L23 35"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M19.0099 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6H39C40.6569 6 42 7.34315 42 9V19.0304" fill="__FILL_COLOR__"/><path d="M42 29.0347V41.0001C42 41.5524 41.5523 42.0001 41 42.0001H29.037" fill="__FILL_COLOR__"/><path d="M42 29.0347H18" fill="__FILL_COLOR__"/><path d="M23 23L17 29L23 35" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M19.0099 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6H39C40.6569 6 42 7.34315 42 9V19.0304"/><path d="M42 29.0347V41.0001C42 41.5524 41.5523 42.0001 41 42.0001H29.037"/><path d="M42 29.0347H18"/><path d="M23 23L17 29L23 35"/>';
   }

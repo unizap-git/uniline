@@ -13,7 +13,7 @@ function Pyramid(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z"/><path d="M36.5 42H44L36 28L33 33"/><path d="M21 12L13 42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z" fill="__FILL_COLOR__"/><path d="M36.5 42H44L36 28L33 33" fill="__FILL_COLOR__"/><path d="M21 12L13 42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M21 12L38 42H4L21 12Z"/><path d="M36.5 42H44L36 28L33 33"/><path d="M21 12L13 42"/>';
   }

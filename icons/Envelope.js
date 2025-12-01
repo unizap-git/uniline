@@ -13,7 +13,7 @@ function Envelope(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M40 4H8V44H40V4Z"/><path d="M24 12V36"/><path d="M40 36H24H8"/><path d="M8 4L14 12H34L40 4"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40 4H8V44H40V4Z" fill="__FILL_COLOR__"/><path d="M24 12V36" fill="__FILL_COLOR__"/><path d="M40 36H24H8" fill="__FILL_COLOR__"/><path d="M8 4L14 12H34L40 4" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M40 4H8V44H40V4Z"/><path d="M24 12V36"/><path d="M40 36H24H8"/><path d="M8 4L14 12H34L40 4"/>';
   }

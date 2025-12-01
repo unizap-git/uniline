@@ -13,7 +13,7 @@ function FigmaFlattenSelection(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M32 18L24 26L16 18"/><path d="M36 42H12"/><path d="M42 34H6"/><path d="M24 6V26"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M32 18L24 26L16 18" fill="__FILL_COLOR__"/><path d="M36 42H12" fill="__FILL_COLOR__"/><path d="M42 34H6" fill="__FILL_COLOR__"/><path d="M24 6V26" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M32 18L24 26L16 18"/><path d="M36 42H12"/><path d="M42 34H6"/><path d="M24 6V26"/>';
   }

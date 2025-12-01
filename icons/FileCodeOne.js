@@ -13,7 +13,7 @@ function FileCodeOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M40 23V14L31 4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44H22"/><path d="M37 31L42 36L37 41"/><path d="M31 31L26 36L31 41"/><path d="M30 4V14H40"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40 23V14L31 4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44H22" fill="__FILL_COLOR__"/><path d="M37 31L42 36L37 41" fill="__FILL_COLOR__"/><path d="M31 31L26 36L31 41" fill="__FILL_COLOR__"/><path d="M30 4V14H40" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M40 23V14L31 4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44H22"/><path d="M37 31L42 36L37 41"/><path d="M31 31L26 36L31 41"/><path d="M30 4V14H40"/>';
   }

@@ -13,7 +13,7 @@ function MenuFold(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8 11H40"/><path d="M8 24H40"/><path d="M8 37H40"/><path d="M13.6568 29.6568L8 23.9999L13.6568 18.343"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M8 11H40" fill="__FILL_COLOR__"/><path d="M8 24H40" fill="__FILL_COLOR__"/><path d="M8 37H40" fill="__FILL_COLOR__"/><path d="M13.6568 29.6568L8 23.9999L13.6568 18.343" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M8 11H40"/><path d="M8 24H40"/><path d="M8 37H40"/><path d="M13.6568 29.6568L8 23.9999L13.6568 18.343"/>';
   }

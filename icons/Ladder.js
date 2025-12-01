@@ -13,7 +13,7 @@ function Ladder(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10 42C10 42 10 16 10 10C10 4 16 4 16 4"/><path d="M10 14H28"/><path d="M10 22H28"/><path d="M10 30H28"/><path d="M10 38H28"/><path d="M34 43C34 43 34 17 34 11C34 5 40 5 40 5"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M10 42C10 42 10 16 10 10C10 4 16 4 16 4" fill="__FILL_COLOR__"/><path d="M10 14H28" fill="__FILL_COLOR__"/><path d="M10 22H28" fill="__FILL_COLOR__"/><path d="M10 30H28" fill="__FILL_COLOR__"/><path d="M10 38H28" fill="__FILL_COLOR__"/><path d="M34 43C34 43 34 17 34 11C34 5 40 5 40 5" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M10 42C10 42 10 16 10 10C10 4 16 4 16 4"/><path d="M10 14H28"/><path d="M10 22H28"/><path d="M10 30H28"/><path d="M10 38H28"/><path d="M34 43C34 43 34 17 34 11C34 5 40 5 40 5"/>';
   }

@@ -13,7 +13,7 @@ function Light(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 16V22"/><path d="M38.1421 21.8579L33.8994 26.1005"/><path d="M44 36H38"/><path d="M4 36H10"/><path d="M9.85791 21.8579L14.1006 26.1005"/><path d="M18 36H30"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 16V22" fill="__FILL_COLOR__"/><path d="M38.1421 21.8579L33.8994 26.1005" fill="__FILL_COLOR__"/><path d="M44 36H38" fill="__FILL_COLOR__"/><path d="M4 36H10" fill="__FILL_COLOR__"/><path d="M9.85791 21.8579L14.1006 26.1005" fill="__FILL_COLOR__"/><path d="M18 36H30" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 16V22"/><path d="M38.1421 21.8579L33.8994 26.1005"/><path d="M44 36H38"/><path d="M4 36H10"/><path d="M9.85791 21.8579L14.1006 26.1005"/><path d="M18 36H30"/>';
   }

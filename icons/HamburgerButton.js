@@ -13,7 +13,7 @@ function HamburgerButton(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M7.94971 11.9497H39.9497"/><path d="M7.94971 23.9497H39.9497"/><path d="M7.94971 35.9497H39.9497"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M7.94971 11.9497H39.9497" fill="__FILL_COLOR__"/><path d="M7.94971 23.9497H39.9497" fill="__FILL_COLOR__"/><path d="M7.94971 35.9497H39.9497" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M7.94971 11.9497H39.9497"/><path d="M7.94971 23.9497H39.9497"/><path d="M7.94971 35.9497H39.9497"/>';
   }

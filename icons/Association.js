@@ -13,7 +13,7 @@ function Association(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 34H44"/><path d="M42 39L21 5"/><path d="M6 39L27 5"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 34H44" fill="__FILL_COLOR__"/><path d="M42 39L21 5" fill="__FILL_COLOR__"/><path d="M6 39L27 5" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 34H44"/><path d="M42 39L21 5"/><path d="M6 39L27 5"/>';
   }

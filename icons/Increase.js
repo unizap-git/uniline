@@ -13,7 +13,7 @@ function Increase(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M41 25C41 34.9411 32.9411 43 23 43C13.0589 43 5 34.9411 5 25C5 15.0589 13.0589 7 23 7"/><path d="M12 28.5C20.5 28.5 24 28 31 19"/><path d="M23 19H31V27"/><path d="M31 5V9.5"/><path d="M43.5 17L39 17"/><path d="M40.8892 7L37.0001 10.8891"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M41 25C41 34.9411 32.9411 43 23 43C13.0589 43 5 34.9411 5 25C5 15.0589 13.0589 7 23 7" fill="__FILL_COLOR__"/><path d="M12 28.5C20.5 28.5 24 28 31 19" fill="__FILL_COLOR__"/><path d="M23 19H31V27" fill="__FILL_COLOR__"/><path d="M31 5V9.5" fill="__FILL_COLOR__"/><path d="M43.5 17L39 17" fill="__FILL_COLOR__"/><path d="M40.8892 7L37.0001 10.8891" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M41 25C41 34.9411 32.9411 43 23 43C13.0589 43 5 34.9411 5 25C5 15.0589 13.0589 7 23 7"/><path d="M12 28.5C20.5 28.5 24 28 31 19"/><path d="M23 19H31V27"/><path d="M31 5V9.5"/><path d="M43.5 17L39 17"/><path d="M40.8892 7L37.0001 10.8891"/>';
   }

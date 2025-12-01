@@ -13,7 +13,7 @@ function TextItalic(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20 6H36"/><path d="M12 42H28"/><path d="M29 5.95215L19 41.9998"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M20 6H36" fill="__FILL_COLOR__"/><path d="M12 42H28" fill="__FILL_COLOR__"/><path d="M29 5.95215L19 41.9998" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M20 6H36"/><path d="M12 42H28"/><path d="M29 5.95215L19 41.9998"/>';
   }

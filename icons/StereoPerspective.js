@@ -13,7 +13,7 @@ function StereoPerspective(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 44V14L14 4H44V34L34 44H4Z"/><path d="M34 14V44"/><path d="M14 4L14 34"/><path d="M4 14L34 14"/><path d="M44 4L34 14"/><path d="M4 44L14 34"/><path d="M14 34L44 34"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 44V14L14 4H44V34L34 44H4Z" fill="__FILL_COLOR__"/><path d="M34 14V44" fill="__FILL_COLOR__"/><path d="M14 4L14 34" fill="__FILL_COLOR__"/><path d="M4 14L34 14" fill="__FILL_COLOR__"/><path d="M44 4L34 14" fill="__FILL_COLOR__"/><path d="M4 44L14 34" fill="__FILL_COLOR__"/><path d="M14 34L44 34" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 44V14L14 4H44V34L34 44H4Z"/><path d="M34 14V44"/><path d="M14 4L14 34"/><path d="M4 14L34 14"/><path d="M44 4L34 14"/><path d="M4 44L14 34"/><path d="M14 34L44 34"/>';
   }

@@ -13,7 +13,7 @@ function GridFour(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="5" y="5" width="38" height="38" rx="2"/><path d="M24 5V43"/><path d="M5 24H43"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="5" y="5" width="38" height="38" rx="2" fill="__FILL_COLOR__"/><path d="M24 5V43" fill="__FILL_COLOR__"/><path d="M5 24H43" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="5" y="5" width="38" height="38" rx="2"/><path d="M24 5V43"/><path d="M5 24H43"/>';
   }

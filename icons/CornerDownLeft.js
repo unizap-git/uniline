@@ -13,7 +13,7 @@ function CornerDownLeft(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 18L8 26L16 34"/><path d="M40 10V23C40 24.6569 38.6569 26 37 26H8"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16 18L8 26L16 34" fill="__FILL_COLOR__"/><path d="M40 10V23C40 24.6569 38.6569 26 37 26H8" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 18L8 26L16 34"/><path d="M40 10V23C40 24.6569 38.6569 26 37 26H8"/>';
   }

@@ -13,7 +13,7 @@ function DropDownList(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M40 28L24 40L8 28"/><path d="M8 10H40"/><path d="M8 18H40"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40 28L24 40L8 28" fill="__FILL_COLOR__"/><path d="M8 10H40" fill="__FILL_COLOR__"/><path d="M8 18H40" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M40 28L24 40L8 28"/><path d="M8 10H40"/><path d="M8 18H40"/>';
   }

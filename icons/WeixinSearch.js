@@ -13,7 +13,7 @@ function WeixinSearch(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 16L12.5 17.5"/><path d="M8 42L14 24"/><path d="M38 42L21 24"/><path d="M42 16L22.5 17.5"/><path d="M20 6L18 13"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 16L12.5 17.5" fill="__FILL_COLOR__"/><path d="M8 42L14 24" fill="__FILL_COLOR__"/><path d="M38 42L21 24" fill="__FILL_COLOR__"/><path d="M42 16L22.5 17.5" fill="__FILL_COLOR__"/><path d="M20 6L18 13" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 16L12.5 17.5"/><path d="M8 42L14 24"/><path d="M38 42L21 24"/><path d="M42 16L22.5 17.5"/><path d="M20 6L18 13"/>';
   }

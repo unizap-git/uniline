@@ -40,14 +40,31 @@ function extractSvgContent(svgFilePath, isSolid = false) {
 
   if (isSolid) {
     // For solid/filled icons: preserve fill attributes but mark them for color replacement
-    // Replace actual fill colors with a placeholder that will be replaced at runtime
+    // Check if the SVG has any fill attributes (not 'none')
+    const hasFills = /fill="(?!none)[^"]*"/.test(innerContent);
+
     innerContent = innerContent
       .replace(/\s+stroke="[^"]*"/g, '')
       .replace(/\s+stroke-width="[^"]*"/g, '')
       .replace(/\s+stroke-linecap="[^"]*"/g, '')
-      .replace(/\s+stroke-linejoin="[^"]*"/g, '')
+      .replace(/\s+stroke-linejoin="[^"]*"/g, '');
+
+    if (hasFills) {
       // Replace non-none fills with __FILL_COLOR__ placeholder
-      .replace(/fill="(?!none)([^"]*)"/g, 'fill="__FILL_COLOR__"');
+      innerContent = innerContent.replace(/fill="(?!none)([^"]*)"/g, 'fill="__FILL_COLOR__"');
+    } else {
+      // No fills found - add fill attribute to all shape elements
+      // This handles icons that were designed as stroke-only but need to be filled
+      innerContent = innerContent
+        .replace(/<(path|rect|circle|polygon|ellipse|line|polyline)([^>]*?)(\/?>)/g, (_, tag, attrs, close) => {
+          // Don't add fill if element already has fill="none"
+          if (attrs.includes('fill="none"')) {
+            return '<' + tag + attrs.replace('fill="none"', 'fill="__FILL_COLOR__"') + close;
+          }
+          // Add fill attribute before the closing
+          return '<' + tag + attrs + ' fill="__FILL_COLOR__"' + close;
+        });
+    }
   } else {
     // For outline icons: remove all fill and stroke attributes
     // so they can be controlled by props

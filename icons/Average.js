@@ -13,7 +13,7 @@ function Average(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 4V44H44"/><path d="M10 38C10 38 15.3125 4 27 4C38.6875 4 44 38 44 38"/><path d="M10 24L44 24" stroke-dasharray="2 6"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 4V44H44" fill="__FILL_COLOR__"/><path d="M10 38C10 38 15.3125 4 27 4C38.6875 4 44 38 44 38" fill="__FILL_COLOR__"/><path d="M10 24L44 24" stroke-dasharray="2 6" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 4V44H44"/><path d="M10 38C10 38 15.3125 4 27 4C38.6875 4 44 38 44 38"/><path d="M10 24L44 24" stroke-dasharray="2 6"/>';
   }

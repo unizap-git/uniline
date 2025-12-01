@@ -13,7 +13,7 @@ function Ranking(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M17 18H4V42H17V18Z"/><path d="M30 6H17V42H30V6Z"/><path d="M43 26H30V42H43V26Z"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M17 18H4V42H17V18Z" fill="__FILL_COLOR__"/><path d="M30 6H17V42H30V6Z" fill="__FILL_COLOR__"/><path d="M43 26H30V42H43V26Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M17 18H4V42H17V18Z"/><path d="M30 6H17V42H30V6Z"/><path d="M43 26H30V42H43V26Z"/>';
   }

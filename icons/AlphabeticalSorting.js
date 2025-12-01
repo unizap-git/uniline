@@ -13,7 +13,7 @@ function AlphabeticalSorting(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M36 4V43.5"/><path d="M7 28H23L7 44H23"/><path d="M7 20L15.2759 4L23 20"/><path d="M44 36L36 44L28 36"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M36 4V43.5" fill="__FILL_COLOR__"/><path d="M7 28H23L7 44H23" fill="__FILL_COLOR__"/><path d="M7 20L15.2759 4L23 20" fill="__FILL_COLOR__"/><path d="M44 36L36 44L28 36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M36 4V43.5"/><path d="M7 28H23L7 44H23"/><path d="M7 20L15.2759 4L23 20"/><path d="M44 36L36 44L28 36"/>';
   }

@@ -13,7 +13,7 @@ function EfferentFour(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20 5L10 5C8.89543 5 8 5.89543 8 7L8 41C8 42.1046 8.89543 43 10 43L38 43C39.1046 43 40 42.1046 40 41L40 24.75"/><path d="M28 5H40V17"/><path d="M21.0001 23.9998L39 6"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M20 5L10 5C8.89543 5 8 5.89543 8 7L8 41C8 42.1046 8.89543 43 10 43L38 43C39.1046 43 40 42.1046 40 41L40 24.75" fill="__FILL_COLOR__"/><path d="M28 5H40V17" fill="__FILL_COLOR__"/><path d="M21.0001 23.9998L39 6" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M20 5L10 5C8.89543 5 8 5.89543 8 7L8 41C8 42.1046 8.89543 43 10 43L38 43C39.1046 43 40 42.1046 40 41L40 24.75"/><path d="M28 5H40V17"/><path d="M21.0001 23.9998L39 6"/>';
   }

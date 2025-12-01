@@ -13,7 +13,7 @@ function Garage(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="6" y="5" width="36" height="38"/><rect x="12" y="12" width="24" height="6"/><path d="M16 18V43"/><path d="M32 18V43"/><path d="M16 24H32"/><path d="M16 30H32"/><path d="M16 36H32"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="6" y="5" width="36" height="38" fill="__FILL_COLOR__"/><rect x="12" y="12" width="24" height="6" fill="__FILL_COLOR__"/><path d="M16 18V43" fill="__FILL_COLOR__"/><path d="M32 18V43" fill="__FILL_COLOR__"/><path d="M16 24H32" fill="__FILL_COLOR__"/><path d="M16 30H32" fill="__FILL_COLOR__"/><path d="M16 36H32" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="6" y="5" width="36" height="38"/><rect x="12" y="12" width="24" height="6"/><path d="M16 18V43"/><path d="M32 18V43"/><path d="M16 24H32"/><path d="M16 30H32"/><path d="M16 36H32"/>';
   }

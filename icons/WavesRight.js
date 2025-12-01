@@ -13,7 +13,7 @@ function WavesRight(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 11V37"/><path d="M33 4V44"/><path d="M6 11V37"/><path d="M42 15V33"/><path d="M15 18V30"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 11V37" fill="__FILL_COLOR__"/><path d="M33 4V44" fill="__FILL_COLOR__"/><path d="M6 11V37" fill="__FILL_COLOR__"/><path d="M42 15V33" fill="__FILL_COLOR__"/><path d="M15 18V30" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 11V37"/><path d="M33 4V44"/><path d="M6 11V37"/><path d="M42 15V33"/><path d="M15 18V30"/>';
   }

@@ -13,7 +13,7 @@ function AlignTextRight(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M42 9H6"/><path d="M42 19H14"/><path d="M42 29H6"/><path d="M42 39H14"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42 9H6" fill="__FILL_COLOR__"/><path d="M42 19H14" fill="__FILL_COLOR__"/><path d="M42 29H6" fill="__FILL_COLOR__"/><path d="M42 39H14" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M42 9H6"/><path d="M42 19H14"/><path d="M42 29H6"/><path d="M42 39H14"/>';
   }

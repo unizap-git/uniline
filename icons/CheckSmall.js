@@ -13,7 +13,7 @@ function CheckSmall(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10 24L20 34L40 14"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M10 24L20 34L40 14" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M10 24L20 34L40 14"/>';
   }

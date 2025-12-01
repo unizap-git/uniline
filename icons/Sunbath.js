@@ -13,7 +13,7 @@ function Sunbath(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M11 36V40"/><path d="M6 36L40 36"/><path d="M8 30H24"/><path d="M37 11L34 16"/><path d="M35 36V40"/><path d="M44 10L29 36"/><path d="M39 19L44 28"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M11 36V40" fill="__FILL_COLOR__"/><path d="M6 36L40 36" fill="__FILL_COLOR__"/><path d="M8 30H24" fill="__FILL_COLOR__"/><path d="M37 11L34 16" fill="__FILL_COLOR__"/><path d="M35 36V40" fill="__FILL_COLOR__"/><path d="M44 10L29 36" fill="__FILL_COLOR__"/><path d="M39 19L44 28" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M11 36V40"/><path d="M6 36L40 36"/><path d="M8 30H24"/><path d="M37 11L34 16"/><path d="M35 36V40"/><path d="M44 10L29 36"/><path d="M39 19L44 28"/>';
   }

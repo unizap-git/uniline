@@ -13,7 +13,7 @@ function DoubleRight(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12 12L24 24L12 36"/><path d="M24 12L36 24L24 36"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12 12L24 24L12 36" fill="__FILL_COLOR__"/><path d="M24 12L36 24L24 36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M12 12L24 24L12 36"/><path d="M24 12L36 24L24 36"/>';
   }

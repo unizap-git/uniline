@@ -13,7 +13,7 @@ function StartTimeSort(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 5V30H42V5"/><path d="M30.0367 10.0001L24.9999 15.0143L30.0367 20.1118"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M20 9.00195V21.0001"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 5V30H42V5" fill="__FILL_COLOR__"/><path d="M30.0367 10.0001L24.9999 15.0143L30.0367 20.1118" fill="__FILL_COLOR__"/><path d="M30 37L24 43L18 37" fill="__FILL_COLOR__"/><path d="M24 30V43" fill="__FILL_COLOR__"/><path d="M20 9.00195V21.0001" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 5V30H42V5"/><path d="M30.0367 10.0001L24.9999 15.0143L30.0367 20.1118"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M20 9.00195V21.0001"/>';
   }

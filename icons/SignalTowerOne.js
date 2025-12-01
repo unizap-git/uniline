@@ -13,7 +13,7 @@ function SignalTowerOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12 44L20 4H28L36 44"/><path d="M15 10H24H33"/><path d="M12 26L36 26"/><path d="M15 27L35 39"/><path d="M33 27L14 39"/><path d="M30 11L15 26"/><path d="M18 11L33 26"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12 44L20 4H28L36 44" fill="__FILL_COLOR__"/><path d="M15 10H24H33" fill="__FILL_COLOR__"/><path d="M12 26L36 26" fill="__FILL_COLOR__"/><path d="M15 27L35 39" fill="__FILL_COLOR__"/><path d="M33 27L14 39" fill="__FILL_COLOR__"/><path d="M30 11L15 26" fill="__FILL_COLOR__"/><path d="M18 11L33 26" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M12 44L20 4H28L36 44"/><path d="M15 10H24H33"/><path d="M12 26L36 26"/><path d="M15 27L35 39"/><path d="M33 27L14 39"/><path d="M30 11L15 26"/><path d="M18 11L33 26"/>';
   }

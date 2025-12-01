@@ -13,7 +13,7 @@ function CubeFive(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M30 27L24 44"/><path d="M18 27L24 44"/><path d="M18 27L30 27"/><path d="M41 34L30 27"/><path d="M41 14L30 27"/><path d="M41 14L24 17"/><path d="M30 27L24 17"/><path d="M24 4V17"/><path d="M7 14L24 17"/><path d="M18 27L24 17"/><path d="M18 27L7 14"/><path d="M18 27L7 34"/><path d="M41.3207 14L24.0002 4L6.67969 14V34L24.0002 44L41.3207 34V14Z"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M30 27L24 44" fill="__FILL_COLOR__"/><path d="M18 27L24 44" fill="__FILL_COLOR__"/><path d="M18 27L30 27" fill="__FILL_COLOR__"/><path d="M41 34L30 27" fill="__FILL_COLOR__"/><path d="M41 14L30 27" fill="__FILL_COLOR__"/><path d="M41 14L24 17" fill="__FILL_COLOR__"/><path d="M30 27L24 17" fill="__FILL_COLOR__"/><path d="M24 4V17" fill="__FILL_COLOR__"/><path d="M7 14L24 17" fill="__FILL_COLOR__"/><path d="M18 27L24 17" fill="__FILL_COLOR__"/><path d="M18 27L7 14" fill="__FILL_COLOR__"/><path d="M18 27L7 34" fill="__FILL_COLOR__"/><path d="M41.3207 14L24.0002 4L6.67969 14V34L24.0002 44L41.3207 34V14Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M30 27L24 44"/><path d="M18 27L24 44"/><path d="M18 27L30 27"/><path d="M41 34L30 27"/><path d="M41 14L30 27"/><path d="M41 14L24 17"/><path d="M30 27L24 17"/><path d="M24 4V17"/><path d="M7 14L24 17"/><path d="M18 27L24 17"/><path d="M18 27L7 14"/><path d="M18 27L7 34"/><path d="M41.3207 14L24.0002 4L6.67969 14V34L24.0002 44L41.3207 34V14Z"/>';
   }

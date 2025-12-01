@@ -13,7 +13,7 @@ function ScanCode(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 15V6H15"/><path d="M15 42H6V33"/><path d="M42 33V42H33"/><path d="M33 6H42V15"/><path d="M10 24H38"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 15V6H15" fill="__FILL_COLOR__"/><path d="M15 42H6V33" fill="__FILL_COLOR__"/><path d="M42 33V42H33" fill="__FILL_COLOR__"/><path d="M33 6H42V15" fill="__FILL_COLOR__"/><path d="M10 24H38" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 15V6H15"/><path d="M15 42H6V33"/><path d="M42 33V42H33"/><path d="M33 6H42V15"/><path d="M10 24H38"/>';
   }

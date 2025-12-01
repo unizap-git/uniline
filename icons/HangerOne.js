@@ -13,7 +13,7 @@ function HangerOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 4L24 44"/><path d="M32 4L24 10"/><path d="M16 9L24 15"/><path d="M16 20L24 26"/><path d="M32 15L24 21"/><path d="M30 44H18"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 4L24 44" fill="__FILL_COLOR__"/><path d="M32 4L24 10" fill="__FILL_COLOR__"/><path d="M16 9L24 15" fill="__FILL_COLOR__"/><path d="M16 20L24 26" fill="__FILL_COLOR__"/><path d="M32 15L24 21" fill="__FILL_COLOR__"/><path d="M30 44H18" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 4L24 44"/><path d="M32 4L24 10"/><path d="M16 9L24 15"/><path d="M16 20L24 26"/><path d="M32 15L24 21"/><path d="M30 44H18"/>';
   }

@@ -13,7 +13,7 @@ function AddTwo(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M33 7.26261C30.3212 5.81915 27.2563 5 24 5C13.5066 5 5 13.5066 5 24C5 34.4934 13.5066 43 24 43C26.858 43 29.5685 42.369 32 41.2387"/><path d="M31 30L43 30"/><path d="M15 22L22 29L41 11"/><path d="M37 24V36"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M33 7.26261C30.3212 5.81915 27.2563 5 24 5C13.5066 5 5 13.5066 5 24C5 34.4934 13.5066 43 24 43C26.858 43 29.5685 42.369 32 41.2387" fill="__FILL_COLOR__"/><path d="M31 30L43 30" fill="__FILL_COLOR__"/><path d="M15 22L22 29L41 11" fill="__FILL_COLOR__"/><path d="M37 24V36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M33 7.26261C30.3212 5.81915 27.2563 5 24 5C13.5066 5 5 13.5066 5 24C5 34.4934 13.5066 43 24 43C26.858 43 29.5685 42.369 32 41.2387"/><path d="M31 30L43 30"/><path d="M15 22L22 29L41 11"/><path d="M37 24V36"/>';
   }

@@ -13,7 +13,7 @@ function AutoLineWidth(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M5 40L5 8"/><path d="M24 13L14 35"/><path d="M18 28L30 28"/><path d="M24 13L34 35"/><path d="M43 40L43 8"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M5 40L5 8" fill="__FILL_COLOR__"/><path d="M24 13L14 35" fill="__FILL_COLOR__"/><path d="M18 28L30 28" fill="__FILL_COLOR__"/><path d="M24 13L34 35" fill="__FILL_COLOR__"/><path d="M43 40L43 8" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M5 40L5 8"/><path d="M24 13L14 35"/><path d="M18 28L30 28"/><path d="M24 13L34 35"/><path d="M43 40L43 8"/>';
   }

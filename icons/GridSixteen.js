@@ -13,7 +13,7 @@ function GridSixteen(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="4" y="4" width="40" height="40" rx="2"/><path d="M14 4V44"/><path d="M24 4V44"/><path d="M34 4V44"/><path d="M4 14H44"/><path d="M4 34H44"/><path d="M4 24H44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="4" y="4" width="40" height="40" rx="2" fill="__FILL_COLOR__"/><path d="M14 4V44" fill="__FILL_COLOR__"/><path d="M24 4V44" fill="__FILL_COLOR__"/><path d="M34 4V44" fill="__FILL_COLOR__"/><path d="M4 14H44" fill="__FILL_COLOR__"/><path d="M4 34H44" fill="__FILL_COLOR__"/><path d="M4 24H44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="4" y="4" width="40" height="40" rx="2"/><path d="M14 4V44"/><path d="M24 4V44"/><path d="M34 4V44"/><path d="M4 14H44"/><path d="M4 34H44"/><path d="M4 24H44"/>';
   }

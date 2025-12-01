@@ -13,7 +13,7 @@ function Aquarius(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 20L14 8L20 17L28 8L35 19L44 9.04348"/><path d="M4 40L14 28L20 37L28 28L35 39L44 29.0435"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 20L14 8L20 17L28 8L35 19L44 9.04348" fill="__FILL_COLOR__"/><path d="M4 40L14 28L20 37L28 28L35 39L44 29.0435" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 20L14 8L20 17L28 8L35 19L44 9.04348"/><path d="M4 40L14 28L20 37L28 28L35 39L44 29.0435"/>';
   }

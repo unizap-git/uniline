@@ -13,7 +13,7 @@ function Cutting(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 10H38V42"/><path d="M10.5483 37.4519L42.385 5.61519"/><path d="M42 38H10V6"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 10H38V42" fill="__FILL_COLOR__"/><path d="M10.5483 37.4519L42.385 5.61519" fill="__FILL_COLOR__"/><path d="M42 38H10V6" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 10H38V42"/><path d="M10.5483 37.4519L42.385 5.61519"/><path d="M42 38H10V6"/>';
   }

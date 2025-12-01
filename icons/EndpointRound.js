@@ -13,7 +13,7 @@ function EndpointRound(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M42 24L26 24"/><circle cx="22" cy="24" r="3"/><path d="M42 40H22C13.1634 40 6 32.8366 6 24C6 15.1634 13.1634 8 22 8H42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42 24L26 24" fill="__FILL_COLOR__"/><circle cx="22" cy="24" r="3" fill="__FILL_COLOR__"/><path d="M42 40H22C13.1634 40 6 32.8366 6 24C6 15.1634 13.1634 8 22 8H42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M42 24L26 24"/><circle cx="22" cy="24" r="3"/><path d="M42 40H22C13.1634 40 6 32.8366 6 24C6 15.1634 13.1634 8 22 8H42"/>';
   }

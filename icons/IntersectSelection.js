@@ -13,7 +13,7 @@ function IntersectSelection(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="16" y="16" width="27" height="27" rx="2"/><rect x="5" y="5" width="27" height="27" rx="2"/><path d="M27 16L16 27"/><path d="M32 21L21 32"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="16" y="16" width="27" height="27" rx="2" fill="__FILL_COLOR__"/><rect x="5" y="5" width="27" height="27" rx="2" fill="__FILL_COLOR__"/><path d="M27 16L16 27" fill="__FILL_COLOR__"/><path d="M32 21L21 32" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="16" y="16" width="27" height="27" rx="2"/><rect x="5" y="5" width="27" height="27" rx="2"/><path d="M27 16L16 27"/><path d="M32 21L21 32"/>';
   }

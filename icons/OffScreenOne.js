@@ -13,7 +13,7 @@ function OffScreenOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 6L16 15.8995"/><path d="M6 41.8995L16 32"/><path d="M42.0001 41.8995L32.1006 32"/><path d="M41.8995 6L32 15.8995"/><path d="M32 7V16H41"/><path d="M16 7V16H7"/><path d="M16 41V32H7"/><path d="M32 41V32H40.8995"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 6L16 15.8995" fill="__FILL_COLOR__"/><path d="M6 41.8995L16 32" fill="__FILL_COLOR__"/><path d="M42.0001 41.8995L32.1006 32" fill="__FILL_COLOR__"/><path d="M41.8995 6L32 15.8995" fill="__FILL_COLOR__"/><path d="M32 7V16H41" fill="__FILL_COLOR__"/><path d="M16 7V16H7" fill="__FILL_COLOR__"/><path d="M16 41V32H7" fill="__FILL_COLOR__"/><path d="M32 41V32H40.8995" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 6L16 15.8995"/><path d="M6 41.8995L16 32"/><path d="M42.0001 41.8995L32.1006 32"/><path d="M41.8995 6L32 15.8995"/><path d="M32 7V16H41"/><path d="M16 7V16H7"/><path d="M16 41V32H7"/><path d="M32 41V32H40.8995"/>';
   }

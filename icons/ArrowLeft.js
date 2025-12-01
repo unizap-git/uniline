@@ -13,7 +13,7 @@ function ArrowLeft(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M5.79889 24H41.7989"/><path d="M17.7988 36L5.79883 24L17.7988 12"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M5.79889 24H41.7989" fill="__FILL_COLOR__"/><path d="M17.7988 36L5.79883 24L17.7988 12" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M5.79889 24H41.7989"/><path d="M17.7988 36L5.79883 24L17.7988 12"/>';
   }

@@ -13,7 +13,7 @@ function Cone(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<ellipse cx="24" cy="39" rx="18" ry="6"/><path d="M6 39H42"/><path d="M6 39L23.9999 4L42 39"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<ellipse cx="24" cy="39" rx="18" ry="6" fill="__FILL_COLOR__"/><path d="M6 39H42" fill="__FILL_COLOR__"/><path d="M6 39L23.9999 4L42 39" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<ellipse cx="24" cy="39" rx="18" ry="6"/><path d="M6 39H42"/><path d="M6 39L23.9999 4L42 39"/>';
   }

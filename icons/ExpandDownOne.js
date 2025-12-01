@@ -13,7 +13,7 @@ function ExpandDownOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 9L42 9"/><path d="M6 19L42 19"/><path d="M6 26L24 40L42 26"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 9L42 9" fill="__FILL_COLOR__"/><path d="M6 19L42 19" fill="__FILL_COLOR__"/><path d="M6 26L24 40L42 26" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 9L42 9"/><path d="M6 19L42 19"/><path d="M6 26L24 40L42 26"/>';
   }

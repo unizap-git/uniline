@@ -13,7 +13,7 @@ function ClothesSuit(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M37 21V37M11 37V44H37V37M11 37H4V10L18 4H30L44 10V37H37M11 37V21"/><path d="M30 4L24 18M24 18L18 4M24 18V37V44"/><path d="M30 4L24 18"/><path d="M24 18L18 4"/><path d="M18 4L14 12L18 17.5L16 23L24 37"/><path d="M30 4L35 12L30 17.5L32 23L24 37"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M37 21V37M11 37V44H37V37M11 37H4V10L18 4H30L44 10V37H37M11 37V21" fill="__FILL_COLOR__"/><path d="M30 4L24 18M24 18L18 4M24 18V37V44" fill="__FILL_COLOR__"/><path d="M30 4L24 18" fill="__FILL_COLOR__"/><path d="M24 18L18 4" fill="__FILL_COLOR__"/><path d="M18 4L14 12L18 17.5L16 23L24 37" fill="__FILL_COLOR__"/><path d="M30 4L35 12L30 17.5L32 23L24 37" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M37 21V37M11 37V44H37V37M11 37H4V10L18 4H30L44 10V37H37M11 37V21"/><path d="M30 4L24 18M24 18L18 4M24 18V37V44"/><path d="M30 4L24 18"/><path d="M24 18L18 4"/><path d="M18 4L14 12L18 17.5L16 23L24 37"/><path d="M30 4L35 12L30 17.5L32 23L24 37"/>';
   }

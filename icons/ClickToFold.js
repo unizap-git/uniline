@@ -13,7 +13,7 @@ function ClickToFold(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M27 9V21H39"/><path d="M21 39V27H9"/><path d="M27 21L42 6"/><path d="M21 27L6 42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M27 9V21H39" fill="__FILL_COLOR__"/><path d="M21 39V27H9" fill="__FILL_COLOR__"/><path d="M27 21L42 6" fill="__FILL_COLOR__"/><path d="M21 27L6 42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M27 9V21H39"/><path d="M21 39V27H9"/><path d="M27 21L42 6"/><path d="M21 27L6 42"/>';
   }

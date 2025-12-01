@@ -13,7 +13,7 @@ function ToTop(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24.0083 14.1006V42.0001"/><path d="M12 26L24 14L36 26"/><path d="M12 6H36"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24.0083 14.1006V42.0001" fill="__FILL_COLOR__"/><path d="M12 26L24 14L36 26" fill="__FILL_COLOR__"/><path d="M12 6H36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24.0083 14.1006V42.0001"/><path d="M12 26L24 14L36 26"/><path d="M12 6H36"/>';
   }

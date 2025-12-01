@@ -13,7 +13,7 @@ function Chess(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M34 4H14V14H34V4Z" stroke-miterlimit="2"/><path d="M27 14L33 37H15L21 14" stroke-miterlimit="2"/><path d="M40 44H8V40L14 37H34L40 40V44Z" stroke-miterlimit="2"/><path d="M12 23.02H36" stroke-miterlimit="2"/><path d="M20.5 4V8" stroke-miterlimit="2"/><path d="M27.5 4V8" stroke-miterlimit="2"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M34 4H14V14H34V4Z" stroke-miterlimit="2" fill="__FILL_COLOR__"/><path d="M27 14L33 37H15L21 14" stroke-miterlimit="2" fill="__FILL_COLOR__"/><path d="M40 44H8V40L14 37H34L40 40V44Z" stroke-miterlimit="2" fill="__FILL_COLOR__"/><path d="M12 23.02H36" stroke-miterlimit="2" fill="__FILL_COLOR__"/><path d="M20.5 4V8" stroke-miterlimit="2" fill="__FILL_COLOR__"/><path d="M27.5 4V8" stroke-miterlimit="2" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M34 4H14V14H34V4Z" stroke-miterlimit="2"/><path d="M27 14L33 37H15L21 14" stroke-miterlimit="2"/><path d="M40 44H8V40L14 37H34L40 40V44Z" stroke-miterlimit="2"/><path d="M12 23.02H36" stroke-miterlimit="2"/><path d="M20.5 4V8" stroke-miterlimit="2"/><path d="M27.5 4V8" stroke-miterlimit="2"/>';
   }

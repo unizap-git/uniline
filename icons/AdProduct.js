@@ -13,7 +13,7 @@ function AdProduct(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M44 14L24 4L4 14V34L24 44L44 34V14Z"/><path d="M4 14L24 24"/><path d="M24 44V24"/><path d="M44 14L24 24"/><path d="M34 9L14 19"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44 14L24 4L4 14V34L24 44L44 34V14Z" fill="__FILL_COLOR__"/><path d="M4 14L24 24" fill="__FILL_COLOR__"/><path d="M24 44V24" fill="__FILL_COLOR__"/><path d="M44 14L24 24" fill="__FILL_COLOR__"/><path d="M34 9L14 19" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M44 14L24 4L4 14V34L24 44L44 34V14Z"/><path d="M4 14L24 24"/><path d="M24 44V24"/><path d="M44 14L24 24"/><path d="M34 9L14 19"/>';
   }

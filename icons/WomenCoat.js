@@ -13,7 +13,7 @@ function WomenCoat(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12 10C16 9 19 4 19 4H29C29 4 32 9.2 36 10L42 31H34V44H14V31H6L12 10Z"/><path d="M19 4L24 18L29 4"/><path d="M24 18L24 44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12 10C16 9 19 4 19 4H29C29 4 32 9.2 36 10L42 31H34V44H14V31H6L12 10Z" fill="__FILL_COLOR__"/><path d="M19 4L24 18L29 4" fill="__FILL_COLOR__"/><path d="M24 18L24 44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M12 10C16 9 19 4 19 4H29C29 4 32 9.2 36 10L42 31H34V44H14V31H6L12 10Z"/><path d="M19 4L24 18L29 4"/><path d="M24 18L24 44"/>';
   }

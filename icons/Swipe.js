@@ -13,7 +13,7 @@ function Swipe(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 15L19.3714 25.5377C20.5 26.5 22.8282 28 25 26C27.2893 23.8918 25.5 21.5 25 21L17 15"/><path d="M4 8H27L38 18"/><path d="M9 33L44 33.0193"/><path d="M9 18V40H44V18H22.0002"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 15L19.3714 25.5377C20.5 26.5 22.8282 28 25 26C27.2893 23.8918 25.5 21.5 25 21L17 15" fill="__FILL_COLOR__"/><path d="M4 8H27L38 18" fill="__FILL_COLOR__"/><path d="M9 33L44 33.0193" fill="__FILL_COLOR__"/><path d="M9 18V40H44V18H22.0002" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 15L19.3714 25.5377C20.5 26.5 22.8282 28 25 26C27.2893 23.8918 25.5 21.5 25 21L17 15"/><path d="M4 8H27L38 18"/><path d="M9 33L44 33.0193"/><path d="M9 18V40H44V18H22.0002"/>';
   }

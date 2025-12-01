@@ -13,7 +13,7 @@ function ChartLine(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 6V42H42"/><path d="M14 34L22 18L32 27L42 6"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 6V42H42" fill="__FILL_COLOR__"/><path d="M14 34L22 18L32 27L42 6" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 6V42H42"/><path d="M14 34L22 18L32 27L42 6"/>';
   }

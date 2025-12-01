@@ -13,7 +13,7 @@ function LevelSevenTitle(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 8V40"/><path d="M24 8V40"/><path d="M7 24H23"/><path d="M31.998 22H41.9997L33.9936 40"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 8V40" fill="__FILL_COLOR__"/><path d="M24 8V40" fill="__FILL_COLOR__"/><path d="M7 24H23" fill="__FILL_COLOR__"/><path d="M31.998 22H41.9997L33.9936 40" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 8V40"/><path d="M24 8V40"/><path d="M7 24H23"/><path d="M31.998 22H41.9997L33.9936 40"/>';
   }

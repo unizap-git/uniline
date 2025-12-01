@@ -13,7 +13,7 @@ function CreationDateSort(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 5V30.0036H42V5"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M16.0009 15.001L32.0009 15.001"/><path d="M24.0005 7V23"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 5V30.0036H42V5" fill="__FILL_COLOR__"/><path d="M30 37L24 43L18 37" fill="__FILL_COLOR__"/><path d="M24 30V43" fill="__FILL_COLOR__"/><path d="M16.0009 15.001L32.0009 15.001" fill="__FILL_COLOR__"/><path d="M24.0005 7V23" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 5V30.0036H42V5"/><path d="M30 37L24 43L18 37"/><path d="M24 30V43"/><path d="M16.0009 15.001L32.0009 15.001"/><path d="M24.0005 7V23"/>';
   }

@@ -13,7 +13,7 @@ function RoadOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8 6L8 42"/><path d="M24 6V10"/><path d="M24 20V28"/><path d="M24 38V42"/><path d="M40 6L40 42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M8 6L8 42" fill="__FILL_COLOR__"/><path d="M24 6V10" fill="__FILL_COLOR__"/><path d="M24 20V28" fill="__FILL_COLOR__"/><path d="M24 38V42" fill="__FILL_COLOR__"/><path d="M40 6L40 42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M8 6L8 42"/><path d="M24 6V10"/><path d="M24 20V28"/><path d="M24 38V42"/><path d="M40 6L40 42"/>';
   }

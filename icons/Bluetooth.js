@@ -13,7 +13,7 @@ function Bluetooth(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12 13L34 34L23 44V4L34 14L12 35"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12 13L34 34L23 44V4L34 14L12 35" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M12 13L34 34L23 44V4L34 14L12 35"/>';
   }

@@ -13,7 +13,7 @@ function Minus(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10.5 24L38.5 24"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M10.5 24L38.5 24" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M10.5 24L38.5 24"/>';
   }

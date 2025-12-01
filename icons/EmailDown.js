@@ -13,7 +13,7 @@ function EmailDown(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M36 15H44V28V41H4V28V15H12"/><path d="M24 19V5"/><path d="M30 13L24 19L18 13"/><path d="M4 15L24 30L44 15"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M36 15H44V28V41H4V28V15H12" fill="__FILL_COLOR__"/><path d="M24 19V5" fill="__FILL_COLOR__"/><path d="M30 13L24 19L18 13" fill="__FILL_COLOR__"/><path d="M4 15L24 30L44 15" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M36 15H44V28V41H4V28V15H12"/><path d="M24 19V5"/><path d="M30 13L24 19L18 13"/><path d="M4 15L24 30L44 15"/>';
   }

@@ -13,7 +13,7 @@ function Histogram(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 44H44"/><path d="M7 44C7 44 12.3125 10 24 10C35.6875 10 41 44 41 44"/><path d="M4 4V44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 44H44" fill="__FILL_COLOR__"/><path d="M7 44C7 44 12.3125 10 24 10C35.6875 10 41 44 41 44" fill="__FILL_COLOR__"/><path d="M4 4V44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 44H44"/><path d="M7 44C7 44 12.3125 10 24 10C35.6875 10 41 44 41 44"/><path d="M4 4V44"/>';
   }

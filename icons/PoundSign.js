@@ -13,7 +13,7 @@ function PoundSign(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M36 17L12 17"/><path d="M36 31L12 31"/><path d="M17 36L17 12"/><path d="M31 36L31 12"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M36 17L12 17" fill="__FILL_COLOR__"/><path d="M36 31L12 31" fill="__FILL_COLOR__"/><path d="M17 36L17 12" fill="__FILL_COLOR__"/><path d="M31 36L31 12" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M36 17L12 17"/><path d="M36 31L12 31"/><path d="M17 36L17 12"/><path d="M31 36L31 12"/>';
   }

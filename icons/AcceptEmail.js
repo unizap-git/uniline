@@ -13,7 +13,7 @@ function AcceptEmail(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M44 24V9H24H4V24V39H24"/><path d="M44 34L30 34"/><path d="M35 29L30 34L35 39"/><path d="M4 9L24 24L44 9"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44 24V9H24H4V24V39H24" fill="__FILL_COLOR__"/><path d="M44 34L30 34" fill="__FILL_COLOR__"/><path d="M35 29L30 34L35 39" fill="__FILL_COLOR__"/><path d="M4 9L24 24L44 9" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M44 24V9H24H4V24V39H24"/><path d="M44 34L30 34"/><path d="M35 29L30 34L35 39"/><path d="M4 9L24 24L44 9"/>';
   }

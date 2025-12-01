@@ -13,7 +13,7 @@ function Waves(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M2 23.3548H11L17.8889 4L28.8889 44L37 23.3548H46"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M2 23.3548H11L17.8889 4L28.8889 44L37 23.3548H46" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M2 23.3548H11L17.8889 4L28.8889 44L37 23.3548H46"/>';
   }

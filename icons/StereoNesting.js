@@ -13,7 +13,7 @@ function StereoNesting(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M17 40L4 33V17L17 10L30 17V29"/><path d="M30 8L43 15V31L30 38L17 31V19"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M17 40L4 33V17L17 10L30 17V29" fill="__FILL_COLOR__"/><path d="M30 8L43 15V31L30 38L17 31V19" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M17 40L4 33V17L17 10L30 17V29"/><path d="M30 8L43 15V31L30 38L17 31V19"/>';
   }

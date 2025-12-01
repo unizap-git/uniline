@@ -13,7 +13,7 @@ function DividingLine(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M5 24H43"/><path d="M21 38H27"/><path d="M37 38H43"/><path d="M21 10H27"/><path d="M5 38H11"/><path d="M5 10H11"/><path d="M37 10H43"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M5 24H43" fill="__FILL_COLOR__"/><path d="M21 38H27" fill="__FILL_COLOR__"/><path d="M37 38H43" fill="__FILL_COLOR__"/><path d="M21 10H27" fill="__FILL_COLOR__"/><path d="M5 38H11" fill="__FILL_COLOR__"/><path d="M5 10H11" fill="__FILL_COLOR__"/><path d="M37 10H43" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M5 24H43"/><path d="M21 38H27"/><path d="M37 38H43"/><path d="M21 10H27"/><path d="M5 38H11"/><path d="M5 10H11"/><path d="M37 10H43"/>';
   }

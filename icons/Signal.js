@@ -13,7 +13,7 @@ function Signal(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M40 6V42"/><path d="M29 16V42"/><path d="M19 26V42"/><path d="M8 36V42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40 6V42" fill="__FILL_COLOR__"/><path d="M29 16V42" fill="__FILL_COLOR__"/><path d="M19 26V42" fill="__FILL_COLOR__"/><path d="M8 36V42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M40 6V42"/><path d="M29 16V42"/><path d="M19 26V42"/><path d="M8 36V42"/>';
   }

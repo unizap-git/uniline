@@ -13,7 +13,7 @@ function RuleTwo(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 13C11 13 4 22.8497 4 35H44C44 22.8497 37 13 24 13Z"/><path d="M10 31L10 35"/><path d="M17 31L17 35"/><path d="M24 31L24 35"/><path d="M31 31L31 35"/><path d="M38 31L38 35"/><path d="M24 20C19.4457 20 14 22.134 14 26H34C34 22.134 28.5543 20 24 20Z"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 13C11 13 4 22.8497 4 35H44C44 22.8497 37 13 24 13Z" fill="__FILL_COLOR__"/><path d="M10 31L10 35" fill="__FILL_COLOR__"/><path d="M17 31L17 35" fill="__FILL_COLOR__"/><path d="M24 31L24 35" fill="__FILL_COLOR__"/><path d="M31 31L31 35" fill="__FILL_COLOR__"/><path d="M38 31L38 35" fill="__FILL_COLOR__"/><path d="M24 20C19.4457 20 14 22.134 14 26H34C34 22.134 28.5543 20 24 20Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 13C11 13 4 22.8497 4 35H44C44 22.8497 37 13 24 13Z"/><path d="M10 31L10 35"/><path d="M17 31L17 35"/><path d="M24 31L24 35"/><path d="M31 31L31 35"/><path d="M38 31L38 35"/><path d="M24 20C19.4457 20 14 22.134 14 26H34C34 22.134 28.5543 20 24 20Z"/>';
   }

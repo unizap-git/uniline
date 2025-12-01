@@ -13,7 +13,7 @@ function TextStyleOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 42L8.94118 30M32 42L27.0588 30M27.0588 30L25 25L18 8L11 25L8.94118 30M27.0588 30H8.94118"/><path d="M28 10L44 10"/><path d="M32 20L44 20"/><path d="M36 30L44 30"/><path d="M40 40H44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 42L8.94118 30M32 42L27.0588 30M27.0588 30L25 25L18 8L11 25L8.94118 30M27.0588 30H8.94118" fill="__FILL_COLOR__"/><path d="M28 10L44 10" fill="__FILL_COLOR__"/><path d="M32 20L44 20" fill="__FILL_COLOR__"/><path d="M36 30L44 30" fill="__FILL_COLOR__"/><path d="M40 40H44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 42L8.94118 30M32 42L27.0588 30M27.0588 30L25 25L18 8L11 25L8.94118 30M27.0588 30H8.94118"/><path d="M28 10L44 10"/><path d="M32 20L44 20"/><path d="M36 30L44 30"/><path d="M40 40H44"/>';
   }

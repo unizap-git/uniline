@@ -13,7 +13,7 @@ function FoldUpOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 10L42 10"/><path d="M6 20L42 20"/><path d="M6 40L24 26L42 40"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 10L42 10" fill="__FILL_COLOR__"/><path d="M6 20L42 20" fill="__FILL_COLOR__"/><path d="M6 40L24 26L42 40" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 10L42 10"/><path d="M6 20L42 20"/><path d="M6 40L24 26L42 40"/>';
   }

@@ -13,7 +13,7 @@ function FutureBuildThree(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20 8L24 4L28 8V44H20V8Z"/><path d="M12 20L20 12V44H12V20Z"/><path d="M4 35L12 28V44H4V35Z"/><path d="M28 12L36 20V44H28V12Z"/><path d="M36 28L44 34.5V44H36V28Z"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M20 8L24 4L28 8V44H20V8Z" fill="__FILL_COLOR__"/><path d="M12 20L20 12V44H12V20Z" fill="__FILL_COLOR__"/><path d="M4 35L12 28V44H4V35Z" fill="__FILL_COLOR__"/><path d="M28 12L36 20V44H28V12Z" fill="__FILL_COLOR__"/><path d="M36 28L44 34.5V44H36V28Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M20 8L24 4L28 8V44H20V8Z"/><path d="M12 20L20 12V44H12V20Z"/><path d="M4 35L12 28V44H4V35Z"/><path d="M28 12L36 20V44H28V12Z"/><path d="M36 28L44 34.5V44H36V28Z"/>';
   }

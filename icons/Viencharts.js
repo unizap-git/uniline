@@ -13,7 +13,7 @@ function Viencharts(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<circle cx="23.9999" cy="17" r="12"/><circle cx="16" cy="31" r="12"/><circle cx="32" cy="31.0005" r="12"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<circle cx="23.9999" cy="17" r="12" fill="__FILL_COLOR__"/><circle cx="16" cy="31" r="12" fill="__FILL_COLOR__"/><circle cx="32" cy="31.0005" r="12" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<circle cx="23.9999" cy="17" r="12"/><circle cx="16" cy="31" r="12"/><circle cx="32" cy="31.0005" r="12"/>';
   }

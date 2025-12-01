@@ -13,7 +13,7 @@ function CollapseTextInput(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M44 20H28V4"/><path d="M4 28H20V44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44 20H28V4" fill="__FILL_COLOR__"/><path d="M4 28H20V44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M44 20H28V4"/><path d="M4 28H20V44"/>';
   }

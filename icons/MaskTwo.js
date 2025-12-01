@@ -13,7 +13,7 @@ function MaskTwo(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<circle cx="24" cy="24" r="20"/><path d="M31 5.25928C23.4067 8.09675 18 15.417 18 24.0001C18 32.5831 23.4067 39.9034 31 42.7408"/><path d="M37 9L18 22"/><path d="M41 14L19 29"/><path d="M43 20L22 35"/><path d="M43 28L26 40"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<circle cx="24" cy="24" r="20" fill="__FILL_COLOR__"/><path d="M31 5.25928C23.4067 8.09675 18 15.417 18 24.0001C18 32.5831 23.4067 39.9034 31 42.7408" fill="__FILL_COLOR__"/><path d="M37 9L18 22" fill="__FILL_COLOR__"/><path d="M41 14L19 29" fill="__FILL_COLOR__"/><path d="M43 20L22 35" fill="__FILL_COLOR__"/><path d="M43 28L26 40" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<circle cx="24" cy="24" r="20"/><path d="M31 5.25928C23.4067 8.09675 18 15.417 18 24.0001C18 32.5831 23.4067 39.9034 31 42.7408"/><path d="M37 9L18 22"/><path d="M41 14L19 29"/><path d="M43 20L22 35"/><path d="M43 28L26 40"/>';
   }

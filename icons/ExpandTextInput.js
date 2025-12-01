@@ -13,7 +13,7 @@ function ExpandTextInput(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M22 42H6V26"/><path d="M26 6H42V22"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M22 42H6V26" fill="__FILL_COLOR__"/><path d="M26 6H42V22" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M22 42H6V26"/><path d="M26 6H42V22"/>';
   }

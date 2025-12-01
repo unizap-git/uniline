@@ -13,7 +13,7 @@ function Parabola(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 25H6C12 25 16 9 24 9C32 9 36 25 42 25H44"/><path d="M4 33V39"/><path d="M24 33V39"/><path d="M44 33V39"/><path d="M4 36H44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 25H6C12 25 16 9 24 9C32 9 36 25 42 25H44" fill="__FILL_COLOR__"/><path d="M4 33V39" fill="__FILL_COLOR__"/><path d="M24 33V39" fill="__FILL_COLOR__"/><path d="M44 33V39" fill="__FILL_COLOR__"/><path d="M4 36H44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 25H6C12 25 16 9 24 9C32 9 36 25 42 25H44"/><path d="M4 33V39"/><path d="M24 33V39"/><path d="M44 33V39"/><path d="M4 36H44"/>';
   }

@@ -13,7 +13,7 @@ function LeftSmallDown(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M15 33L32 16"/><path d="M33 33H15V15"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M15 33L32 16" fill="__FILL_COLOR__"/><path d="M33 33H15V15" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M15 33L32 16"/><path d="M33 33H15V15"/>';
   }

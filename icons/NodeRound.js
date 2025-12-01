@@ -13,7 +13,7 @@ function NodeRound(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 42V27M42 24H27"/><circle cx="24" cy="24" r="3"/><path d="M42 6H24C14.0589 6 6 14.0589 6 24V42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 42V27M42 24H27" fill="__FILL_COLOR__"/><circle cx="24" cy="24" r="3" fill="__FILL_COLOR__"/><path d="M42 6H24C14.0589 6 6 14.0589 6 24V42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 42V27M42 24H27"/><circle cx="24" cy="24" r="3"/><path d="M42 6H24C14.0589 6 6 14.0589 6 24V42"/>';
   }

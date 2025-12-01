@@ -13,7 +13,7 @@ function Tailoring(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12 4V36H44"/><path d="M20 12H36V28"/><path d="M12 12H4"/><path d="M36 44V36"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12 4V36H44" fill="__FILL_COLOR__"/><path d="M20 12H36V28" fill="__FILL_COLOR__"/><path d="M12 12H4" fill="__FILL_COLOR__"/><path d="M36 44V36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M12 4V36H44"/><path d="M20 12H36V28"/><path d="M12 12H4"/><path d="M36 44V36"/>';
   }

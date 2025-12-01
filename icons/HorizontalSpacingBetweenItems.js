@@ -13,7 +13,7 @@ function HorizontalSpacingBetweenItems(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 40H12L12 8H6"/><path d="M24 34V14"/><path d="M42 40H36V8H42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 40H12L12 8H6" fill="__FILL_COLOR__"/><path d="M24 34V14" fill="__FILL_COLOR__"/><path d="M42 40H36V8H42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 40H12L12 8H6"/><path d="M24 34V14"/><path d="M42 40H36V8H42"/>';
   }

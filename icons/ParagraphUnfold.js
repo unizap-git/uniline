@@ -13,7 +13,7 @@ function ParagraphUnfold(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 4V44"/><path d="M38 4V8"/><path d="M38 22V26"/><path d="M38 40V44"/><path d="M14 15H42"/><path d="M14 33H42"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 4V44" fill="__FILL_COLOR__"/><path d="M38 4V8" fill="__FILL_COLOR__"/><path d="M38 22V26" fill="__FILL_COLOR__"/><path d="M38 40V44" fill="__FILL_COLOR__"/><path d="M14 15H42" fill="__FILL_COLOR__"/><path d="M14 33H42" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 4V44"/><path d="M38 4V8"/><path d="M38 22V26"/><path d="M38 40V44"/><path d="M14 15H42"/><path d="M14 33H42"/>';
   }

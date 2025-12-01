@@ -13,7 +13,7 @@ function MultiTriangular(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 6L4 41H44L24 6Z"/><path d="M39 32.25L34 41"/><path d="M29 14.75L14 41"/><path d="M34 23.5L24 41"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24 6L4 41H44L24 6Z" fill="__FILL_COLOR__"/><path d="M39 32.25L34 41" fill="__FILL_COLOR__"/><path d="M29 14.75L14 41" fill="__FILL_COLOR__"/><path d="M34 23.5L24 41" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 6L4 41H44L24 6Z"/><path d="M39 32.25L34 41"/><path d="M29 14.75L14 41"/><path d="M34 23.5L24 41"/>';
   }

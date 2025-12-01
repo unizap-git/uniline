@@ -13,7 +13,7 @@ function SwitchTrack(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M40 4V18L8 30L8 44"/><path d="M8 22V17"/><path d="M8 9V4"/><path d="M40 44V39"/><path d="M40 31V26"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40 4V18L8 30L8 44" fill="__FILL_COLOR__"/><path d="M8 22V17" fill="__FILL_COLOR__"/><path d="M8 9V4" fill="__FILL_COLOR__"/><path d="M40 44V39" fill="__FILL_COLOR__"/><path d="M40 31V26" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M40 4V18L8 30L8 44"/><path d="M8 22V17"/><path d="M8 9V4"/><path d="M40 44V39"/><path d="M40 31V26"/>';
   }

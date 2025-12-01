@@ -13,7 +13,7 @@ function InternalTransmission(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M42 25L30 25"/><path d="M36 19L30 25L36 31"/><path d="M21 6V26C21 32.7391 14.8348 39.5668 9 42"/><path d="M42 14V9C42 7.34315 40.6569 6 39 6H9C7.34315 6 6 7.34315 6 9V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V35.5"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42 25L30 25" fill="__FILL_COLOR__"/><path d="M36 19L30 25L36 31" fill="__FILL_COLOR__"/><path d="M21 6V26C21 32.7391 14.8348 39.5668 9 42" fill="__FILL_COLOR__"/><path d="M42 14V9C42 7.34315 40.6569 6 39 6H9C7.34315 6 6 7.34315 6 9V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V35.5" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M42 25L30 25"/><path d="M36 19L30 25L36 31"/><path d="M21 6V26C21 32.7391 14.8348 39.5668 9 42"/><path d="M42 14V9C42 7.34315 40.6569 6 39 6H9C7.34315 6 6 7.34315 6 9V39C6 40.6569 7.34315 42 9 42H39C40.6569 42 42 40.6569 42 39V35.5"/>';
   }

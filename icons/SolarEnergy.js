@@ -13,7 +13,7 @@ function SolarEnergy(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="4" y="8" width="40" height="24" rx="2"/><path d="M30 32L30 8"/><path d="M18 32L18 8"/><path d="M42 20L6 20"/><path d="M24 41V32"/><path d="M31 41H17"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="4" y="8" width="40" height="24" rx="2" fill="__FILL_COLOR__"/><path d="M30 32L30 8" fill="__FILL_COLOR__"/><path d="M18 32L18 8" fill="__FILL_COLOR__"/><path d="M42 20L6 20" fill="__FILL_COLOR__"/><path d="M24 41V32" fill="__FILL_COLOR__"/><path d="M31 41H17" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="4" y="8" width="40" height="24" rx="2"/><path d="M30 32L30 8"/><path d="M18 32L18 8"/><path d="M42 20L6 20"/><path d="M24 41V32"/><path d="M31 41H17"/>';
   }

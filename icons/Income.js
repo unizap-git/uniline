@@ -13,7 +13,7 @@ function Income(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M15.5,17h6" fill="none"/>   <path d="M21.5,13V5c0-.8-.7-1.5-1.5-1.5H4c-.8,0-1.5.7-1.5,1.5v14c0,.8.7,1.5,1.5,1.5h10.2" fill="none"/>   <path d="M18,19.5l-2.5-2.5,2.5-2.5" fill="none"/>   <path d="M13,7.4h-6.2M13,10.5h-6.2M10,16.6l-3.1-3.1h1.5c1.7,0,3.1-1.4,3.1-3.1s-1.4-3.1-3.1-3.1" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M15.5,17h6" fill="__FILL_COLOR__"/>   <path d="M21.5,13V5c0-.8-.7-1.5-1.5-1.5H4c-.8,0-1.5.7-1.5,1.5v14c0,.8.7,1.5,1.5,1.5h10.2" fill="__FILL_COLOR__"/>   <path d="M18,19.5l-2.5-2.5,2.5-2.5" fill="__FILL_COLOR__"/>   <path d="M13,7.4h-6.2M13,10.5h-6.2M10,16.6l-3.1-3.1h1.5c1.7,0,3.1-1.4,3.1-3.1s-1.4-3.1-3.1-3.1" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M31.4,34.6h12.7"/>   <path d="M44.2,26.1V9.1c0-1.8-1.4-3.2-3.2-3.2H7c-1.8,0-3.2,1.4-3.2,3.2v29.7c0,1.8,1.4,3.2,3.2,3.2h21.7"/>   <path d="M36.7,39.9l-5.3-5.3,5.3-5.3"/>   <path d="M26.8,14.5h-12.9M26.8,20.9h-12.9M20.3,33.6l-6.4-6.4h3.1c3.5,0,6.4-2.9,6.4-6.4s-2.9-6.4-6.4-6.4"/>';
   }

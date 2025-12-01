@@ -13,7 +13,7 @@ function EndpointFlat(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M43 40H23.2857C20.0414 40 7 40 7 40L7 27M43 8H23.2857C14.2914 8 7 8 7 8L7 21M43 24H10"/><circle cx="7" cy="24" r="3"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M43 40H23.2857C20.0414 40 7 40 7 40L7 27M43 8H23.2857C14.2914 8 7 8 7 8L7 21M43 24H10" fill="__FILL_COLOR__"/><circle cx="7" cy="24" r="3" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M43 40H23.2857C20.0414 40 7 40 7 40L7 27M43 8H23.2857C14.2914 8 7 8 7 8L7 21M43 24H10"/><circle cx="7" cy="24" r="3"/>';
   }

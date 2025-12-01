@@ -13,7 +13,7 @@ function ShareThree(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M42 38V42L6 42L6 38"/><path d="M30 6L40 16L30 26"/><path d="M40 16C20 16 6 19 6 32"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42 38V42L6 42L6 38" fill="__FILL_COLOR__"/><path d="M30 6L40 16L30 26" fill="__FILL_COLOR__"/><path d="M40 16C20 16 6 19 6 32" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M42 38V42L6 42L6 38"/><path d="M30 6L40 16L30 26"/><path d="M40 16C20 16 6 19 6 32"/>';
   }

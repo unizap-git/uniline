@@ -13,7 +13,7 @@ function RightSmallUp(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 32L33 15"/><path d="M15 15H33V33"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16 32L33 15" fill="__FILL_COLOR__"/><path d="M15 15H33V33" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 32L33 15"/><path d="M15 15H33V33"/>';
   }

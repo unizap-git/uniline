@@ -13,7 +13,7 @@ function AutoLineHeight(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 7H42"/><path d="M6 41H42"/><path d="M24 13L14 35"/><path d="M18 28L30 28"/><path d="M24 13L34 35"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 7H42" fill="__FILL_COLOR__"/><path d="M6 41H42" fill="__FILL_COLOR__"/><path d="M24 13L14 35" fill="__FILL_COLOR__"/><path d="M18 28L30 28" fill="__FILL_COLOR__"/><path d="M24 13L34 35" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 7H42"/><path d="M6 41H42"/><path d="M24 13L14 35"/><path d="M18 28L30 28"/><path d="M24 13L34 35"/>';
   }

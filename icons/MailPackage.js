@@ -13,7 +13,7 @@ function MailPackage(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 42H44V30V18H24H4V30V42Z"/><path d="M4 18L24 33L44 18"/><path d="M24 18H4V33"/><path d="M44 33V18H24"/><path d="M12 12H36"/><path d="M16 6H32"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4 42H44V30V18H24H4V30V42Z" fill="__FILL_COLOR__"/><path d="M4 18L24 33L44 18" fill="__FILL_COLOR__"/><path d="M24 18H4V33" fill="__FILL_COLOR__"/><path d="M44 33V18H24" fill="__FILL_COLOR__"/><path d="M12 12H36" fill="__FILL_COLOR__"/><path d="M16 6H32" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 42H44V30V18H24H4V30V42Z"/><path d="M4 18L24 33L44 18"/><path d="M24 18H4V33"/><path d="M44 33V18H24"/><path d="M12 12H36"/><path d="M16 6H32"/>';
   }

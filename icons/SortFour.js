@@ -13,7 +13,7 @@ function SortFour(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 11.9876L23.9938 4L32 12"/><path d="M32 36.0124L24.0061 44L16 36"/><path d="M24 4V44"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16 11.9876L23.9938 4L32 12" fill="__FILL_COLOR__"/><path d="M32 36.0124L24.0061 44L16 36" fill="__FILL_COLOR__"/><path d="M24 4V44" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 11.9876L23.9938 4L32 12"/><path d="M32 36.0124L24.0061 44L16 36"/><path d="M24 4V44"/>';
   }

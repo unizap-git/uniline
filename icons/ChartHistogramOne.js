@@ -13,7 +13,7 @@ function ChartHistogramOne(props) {
   var svgContent;
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6 6V42H42"/><path d="M18 34H14"/><path d="M26 26H14"/><path d="M42 18H14"/><path d="M34 10L14 10"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6 6V42H42" fill="__FILL_COLOR__"/><path d="M18 34H14" fill="__FILL_COLOR__"/><path d="M26 26H14" fill="__FILL_COLOR__"/><path d="M42 18H14" fill="__FILL_COLOR__"/><path d="M34 10L14 10" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M6 6V42H42"/><path d="M18 34H14"/><path d="M26 26H14"/><path d="M42 18H14"/><path d="M34 10L14 10"/>';
   }
