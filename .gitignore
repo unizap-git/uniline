@@ -12,6 +12,7 @@
 
 # production
 /build
+/test
 /public/icons
 
 # misc

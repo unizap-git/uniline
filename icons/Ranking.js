@@ -12,8 +12,8 @@ function Ranking(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M17 18H4V42H17V18Z" fill="__FILL_COLOR__"/><path d="M30 6H17V42H30V6Z" fill="__FILL_COLOR__"/><path d="M43 26H30V42H43V26Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M17 18H4V42H17V18Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 6H17V42H30V6Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M43 26H30V42H43V26Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M17 18H4V42H17V18Z"/><path d="M30 6H17V42H30V6Z"/><path d="M43 26H30V42H43V26Z"/>';
   }
@@ -23,11 +23,11 @@ function Ranking(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

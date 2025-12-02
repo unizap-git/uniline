@@ -12,8 +12,8 @@ function TextRotationDown(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M29 35L21 31.3333M29 13L21 16.6667M21 16.6667L17 18.5L5 24L17 29.5L21 31.3333M21 16.6667V31.3333" fill="__FILL_COLOR__"/><path d="M37 6V42L43 36" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M29 35L21 31.3333M29 13L21 16.6667M21 16.6667L17 18.5L5 24L17 29.5L21 31.3333M21 16.6667V31.3333" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 6V42L43 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M29 35L21 31.3333M29 13L21 16.6667M21 16.6667L17 18.5L5 24L17 29.5L21 31.3333M21 16.6667V31.3333"/><path d="M37 6V42L43 36"/>';
   }
@@ -23,11 +23,11 @@ function TextRotationDown(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

@@ -12,8 +12,8 @@ function NetworkTree(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="2" y="17" width="4" height="4" fill="__FILL_COLOR__"/>   <path d="M12,17v-8" fill="none"/>   <path d="M4,17v-4h16v4" fill="none"/>   <rect x="18" y="17" width="4" height="4" fill="__FILL_COLOR__"/>   <rect x="10" y="17" width="4" height="4" fill="__FILL_COLOR__"/>   <path d="M20,2H4c-.6,0-1,.4-1,1v6c0,.6.4,1,1,1h16c.6,0,1-.4,1-1V3c0-.6-.4-1-1-1ZM8,7h-1c-.6,0-1-.4-1-1s.4-1,1-1h1c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<rect x="2" y="17" width="4" height="4" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M12,17v-8" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M4,17v-4h16v4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <rect x="18" y="17" width="4" height="4" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <rect x="10" y="17" width="4" height="4" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M20,2H4c-.6,0-1,.4-1,1v6c0,.6.4,1,1,1h16c.6,0,1-.4,1-1V3c0-.6-.4-1-1-1ZM8,7h-1c-.6,0-1-.4-1-1s.4-1,1-1h1c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="4" y="34" width="8" height="8"/><rect x="8" y="6" width="32" height="12"/><path d="M24 34V18"/><path d="M8 34V26H40V34"/><rect x="36" y="34" width="8" height="8"/><rect x="20" y="34" width="8" height="8"/><path d="M14 12H16"/>';
   }
@@ -23,11 +23,11 @@ function NetworkTree(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

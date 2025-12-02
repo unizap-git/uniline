@@ -12,8 +12,8 @@ function Pot(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M34 28L44 24"/><path d="M4 28H34L33.5613 31.8024C33.1537 35.3345 30.163 38 26.6074 38H11.3926C7.83703 38 4.84629 35.3345 4.43873 31.8024L4 28Z" fill="__FILL_COLOR__"/><path d="M19 10V20"/><path d="M11 12V18"/><path d="M27 12V18"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M34 28L44 24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 28H34L33.5613 31.8024C33.1537 35.3345 30.163 38 26.6074 38H11.3926C7.83703 38 4.84629 35.3345 4.43873 31.8024L4 28Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10V20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 12V18" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 12V18" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M34 28L44 24"/><path d="M4 28H34L33.5613 31.8024C33.1537 35.3345 30.163 38 26.6074 38H11.3926C7.83703 38 4.84629 35.3345 4.43873 31.8024L4 28Z"/><path d="M19 10V20"/><path d="M11 12V18"/><path d="M27 12V18"/>';
   }
@@ -23,11 +23,11 @@ function Pot(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

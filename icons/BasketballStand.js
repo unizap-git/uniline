@@ -12,8 +12,8 @@ function BasketballStand(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="4" y="5" width="40" height="28" rx="2" fill="__FILL_COLOR__"/><path d="M31 22V15H17V22" fill="__FILL_COLOR__"/><path d="M18 39H30" fill="__FILL_COLOR__"/><path d="M17 33H31" fill="__FILL_COLOR__"/><path d="M32 27L30 39L31 43" fill="__FILL_COLOR__"/><path d="M16 27L18 39L17 43" fill="__FILL_COLOR__"/><path d="M24 27L24 43" fill="__FILL_COLOR__"/><path d="M34 27L14 27" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<rect x="4" y="5" width="40" height="28" rx="2" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 22V15H17V22" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 39H30" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 33H31" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 27L30 39L31 43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 27L18 39L17 43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 27L24 43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 27L14 27" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="4" y="5" width="40" height="28" rx="2"/><path d="M31 22V15H17V22"/><path d="M18 39H30"/><path d="M17 33H31"/><path d="M32 27L30 39L31 43"/><path d="M16 27L18 39L17 43"/><path d="M24 27L24 43"/><path d="M34 27L14 27"/>';
   }
@@ -23,11 +23,11 @@ function BasketballStand(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

@@ -12,8 +12,8 @@ function Cd(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<circle cx="24" cy="24" r="18"/><path d="M13 24C13 17.9249 17.9249 13 24 13"/><circle cx="24" cy="24" r="5" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<circle cx="24" cy="24" r="18" stroke="__STROKE_COLOR__" stroke-width="4"/><path d="M13 24C13 17.9249 17.9249 13 24 13" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<circle cx="24" cy="24" r="18"/><path d="M13 24C13 17.9249 17.9249 13 24 13"/><circle cx="24" cy="24" r="5"/>';
   }
@@ -23,11 +23,11 @@ function Cd(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

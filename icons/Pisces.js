@@ -12,8 +12,8 @@ function Pisces(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 24L44 24" fill="__FILL_COLOR__"/><path d="M10 7C10 7 16 16.8203 16 24C16 31.1797 10 41 10 41" fill="__FILL_COLOR__"/><path d="M38 7C38 7 32 16.9597 32 24C32 31.0403 38 41 38 41" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M4 24L44 24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 7C10 7 16 16.8203 16 24C16 31.1797 10 41 10 41" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 7C38 7 32 16.9597 32 24C32 31.0403 38 41 38 41" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 24L44 24"/><path d="M10 7C10 7 16 16.8203 16 24C16 31.1797 10 41 10 41"/><path d="M38 7C38 7 32 16.9597 32 24C32 31.0403 38 41 38 41"/>';
   }
@@ -23,11 +23,11 @@ function Pisces(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

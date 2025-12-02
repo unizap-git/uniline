@@ -10,6 +10,7 @@ app/
 components/
 lib/
 scripts/
+test/
 
 # Config files
 next.config.ts

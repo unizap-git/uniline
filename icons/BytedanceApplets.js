@@ -12,8 +12,8 @@ function BytedanceApplets(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 4V23L8 36" fill="__FILL_COLOR__"/><path d="M24 23L40 36" fill="__FILL_COLOR__"/><path d="M31 20L40 14" fill="__FILL_COLOR__"/><path d="M17 20L8 14" fill="__FILL_COLOR__"/><path d="M24 31V43" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M24 4V23L8 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M24 23L40 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M31 20L40 14" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M17 20L8 14" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M24 31V43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 4V23L8 36"/><path d="M24 23L40 36"/><path d="M31 20L40 14"/><path d="M17 20L8 14"/><path d="M24 31V43"/>';
   }
@@ -23,11 +23,11 @@ function BytedanceApplets(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

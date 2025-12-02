@@ -12,8 +12,8 @@ function Dubai(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M14 4L14 44" fill="__FILL_COLOR__"/><path d="M14.5 6C14.5 6 28 13 32 22C36 31 33 44 33 44" fill="__FILL_COLOR__"/><path d="M4 44H44" fill="__FILL_COLOR__"/><path d="M10 15H32" fill="__FILL_COLOR__"/><path d="M14 22H22" fill="__FILL_COLOR__"/><path d="M14 29H26" fill="__FILL_COLOR__"/><path d="M14 36H27" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M14 4L14 44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M14.5 6C14.5 6 28 13 32 22C36 31 33 44 33 44" stroke="__STROKE_COLOR__" stroke-width="4"/><path d="M4 44H44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15H32" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M14 22H22" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M14 29H26" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M14 36H27" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M14 4L14 44"/><path d="M14.5 6C14.5 6 28 13 32 22C36 31 33 44 33 44"/><path d="M4 44H44"/><path d="M10 15H32"/><path d="M14 22H22"/><path d="M14 29H26"/><path d="M14 36H27"/>';
   }
@@ -23,11 +23,11 @@ function Dubai(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

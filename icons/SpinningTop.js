@@ -12,8 +12,8 @@ function SpinningTop(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 44V41" stroke-miterlimit="2"/><path d="M44 20L24 41L4 20H44Z" fill="__FILL_COLOR__" stroke-miterlimit="2"/><path d="M44 12H4V20H44V12Z" stroke-miterlimit="2"/><path d="M24 12V4" stroke-miterlimit="2"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M24 44V41" stroke="__STROKE_COLOR__" stroke-width="4" stroke-miterlimit="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 20L24 41L4 20H44Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-miterlimit="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 12H4V20H44V12Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-miterlimit="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12V4" stroke="__STROKE_COLOR__" stroke-width="4" stroke-miterlimit="2" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 44V41" stroke-miterlimit="2"/><path d="M44 20L24 41L4 20H44Z" stroke-miterlimit="2"/><path d="M44 12H4V20H44V12Z" stroke-miterlimit="2"/><path d="M24 12V4" stroke-miterlimit="2"/>';
   }
@@ -23,11 +23,11 @@ function SpinningTop(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

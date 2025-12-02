@@ -12,8 +12,8 @@ function CupFour(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M14 25C14 27 15.0714 32 29 32C42.9286 32 44 27 44 25C44 23 44 10 44 10H29H14C14 10 14 23 14 25Z" fill="__FILL_COLOR__"/><path d="M29 16H23V21L26 24L29 21V16Z" fill="__FILL_COLOR__"/><path d="M26 16V10" fill="__FILL_COLOR__"/><path d="M15 40L43 40" fill="__FILL_COLOR__"/><path d="M14 14H4C4 14 5 19 5.9991 22C6.99821 25 14 24 14 24" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M14 25C14 27 15.0714 32 29 32C42.9286 32 44 27 44 25C44 23 44 10 44 10H29H14C14 10 14 23 14 25Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M29 16H23V21L26 24L29 21V16Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 16V10" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 40L43 40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 14H4C4 14 5 19 5.9991 22C6.99821 25 14 24 14 24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M14 25C14 27 15.0714 32 29 32C42.9286 32 44 27 44 25C44 23 44 10 44 10H29H14C14 10 14 23 14 25Z"/><path d="M29 16H23V21L26 24L29 21V16Z"/><path d="M26 16V10"/><path d="M15 40L43 40"/><path d="M14 14H4C4 14 5 19 5.9991 22C6.99821 25 14 24 14 24"/>';
   }
@@ -23,11 +23,11 @@ function CupFour(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

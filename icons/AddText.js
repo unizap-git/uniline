@@ -12,8 +12,8 @@ function AddText(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 8H32" fill="__FILL_COLOR__"/><path d="M28 21H44" fill="__FILL_COLOR__"/><path d="M18 42L18 8" fill="__FILL_COLOR__"/><path d="M36 42L36 21" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M4 8H32" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M28 21H44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M18 42L18 8" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M36 42L36 21" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 8H32"/><path d="M28 21H44"/><path d="M18 42L18 8"/><path d="M36 42L36 21"/>';
   }
@@ -23,11 +23,11 @@ function AddText(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

@@ -12,8 +12,8 @@ function Broadcast(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 28.6292C26.5104 28.6292 28.5455 26.6004 28.5455 24.0979C28.5455 21.5954 26.5104 19.5667 24 19.5667C21.4897 19.5667 19.4546 21.5954 19.4546 24.0979C19.4546 26.6004 21.4897 28.6292 24 28.6292Z" fill="__FILL_COLOR__"/><path d="M16 15C10.6667 19.9706 10.6667 28.0294 16 33"/><path d="M32 33C37.3333 28.0294 37.3333 19.9706 32 15"/><path d="M9.85786 10C2.04738 17.7861 2.04738 30.4098 9.85786 38.1959"/><path d="M38.1421 38.1959C45.9526 30.4098 45.9526 17.7861 38.1421 10"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M24 28.6292C26.5104 28.6292 28.5455 26.6004 28.5455 24.0979C28.5455 21.5954 26.5104 19.5667 24 19.5667C21.4897 19.5667 19.4546 21.5954 19.4546 24.0979C19.4546 26.6004 21.4897 28.6292 24 28.6292Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M16 15C10.6667 19.9706 10.6667 28.0294 16 33" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 33C37.3333 28.0294 37.3333 19.9706 32 15" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.85786 10C2.04738 17.7861 2.04738 30.4098 9.85786 38.1959" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.1421 38.1959C45.9526 30.4098 45.9526 17.7861 38.1421 10" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 28.6292C26.5104 28.6292 28.5455 26.6004 28.5455 24.0979C28.5455 21.5954 26.5104 19.5667 24 19.5667C21.4897 19.5667 19.4546 21.5954 19.4546 24.0979C19.4546 26.6004 21.4897 28.6292 24 28.6292Z"/><path d="M16 15C10.6667 19.9706 10.6667 28.0294 16 33"/><path d="M32 33C37.3333 28.0294 37.3333 19.9706 32 15"/><path d="M9.85786 10C2.04738 17.7861 2.04738 30.4098 9.85786 38.1959"/><path d="M38.1421 38.1959C45.9526 30.4098 45.9526 17.7861 38.1421 10"/>';
   }
@@ -23,11 +23,11 @@ function Broadcast(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

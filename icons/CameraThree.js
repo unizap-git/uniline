@@ -12,8 +12,8 @@ function CameraThree(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="6" y="14" width="36" height="26" rx="2"/><path d="M10 14L12.1667 8H19.8333L22 14H10Z" fill="__FILL_COLOR__"/><circle cx="29" cy="27" r="7" fill="__FILL_COLOR__"/><path d="M36 10V14"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<rect x="6" y="14" width="36" height="26" rx="2" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14L12.1667 8H19.8333L22 14H10Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="27" r="7" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 10V14" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="6" y="14" width="36" height="26" rx="2"/><path d="M10 14L12.1667 8H19.8333L22 14H10Z"/><circle cx="29" cy="27" r="7"/><path d="M36 10V14"/>';
   }
@@ -23,11 +23,11 @@ function CameraThree(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

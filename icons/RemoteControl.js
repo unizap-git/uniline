@@ -12,8 +12,8 @@ function RemoteControl(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="11" y="4" width="26" height="40" rx="2"/><circle cx="24" cy="34" r="4"/><rect x="18" y="10" width="12" height="8" fill="__FILL_COLOR__"/><path d="M23 24H25"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<rect x="11" y="4" width="26" height="40" rx="2" stroke="__STROKE_COLOR__" stroke-width="4"/><circle cx="24" cy="34" r="4" stroke="__STROKE_COLOR__" stroke-width="4"/><rect x="18" y="10" width="12" height="8" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 24H25" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="11" y="4" width="26" height="40" rx="2"/><circle cx="24" cy="34" r="4"/><rect x="18" y="10" width="12" height="8"/><path d="M23 24H25"/>';
   }
@@ -23,11 +23,11 @@ function RemoteControl(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

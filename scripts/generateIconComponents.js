@@ -1,9 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-// Directories
-const outlineDir = path.join(__dirname, '../public/icons/outline');
-const solidDir = path.join(__dirname, '../public/icons/solid');
+// Load icons from icons.json (the single source of truth)
+const iconsJsonPath = path.join(__dirname, '../lib/icons.json');
+const iconsData = JSON.parse(fs.readFileSync(iconsJsonPath, 'utf8'));
+
 const componentsDir = path.join(__dirname, '../icons');
 
 // Create icons directory if it doesn't exist
@@ -19,52 +20,68 @@ function toPascalCase(str) {
     .join('');
 }
 
-// Helper function to extract SVG path content from SVG file
-function extractSvgContent(svgFilePath, isSolid = false) {
-  const svgContent = fs.readFileSync(svgFilePath, 'utf8');
+// Helper function to process SVG content from icons.json
+function processSvgContent(svgString, isSolid = false) {
+  if (!svgString) return { innerContent: '', viewBox: '0 0 48 48', isStrokeBased: false };
 
   // Remove XML declaration and comments
-  let cleanedSvg = svgContent
+  let cleanedSvg = svgString
     .replace(/<\?xml.*?\?>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .trim();
 
+  // Extract viewBox attribute if it exists
+  const viewBoxMatch = cleanedSvg.match(/viewBox="([^"]*)"/);
+  let viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 48 48';
+
   // Extract content between <svg> tags
   const svgMatch = cleanedSvg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
   if (!svgMatch) {
-    console.warn(`Could not parse SVG: ${svgFilePath}`);
-    return '';
+    return { innerContent: '', viewBox, isStrokeBased: false };
   }
 
   let innerContent = svgMatch[1].trim();
 
   if (isSolid) {
-    // For solid/filled icons: preserve fill attributes but mark them for color replacement
-    // Check if the SVG has any fill attributes (not 'none')
-    const hasFills = /fill="(?!none)[^"]*"/.test(innerContent);
+    // For solid/filled icons: check if it's actually a fill-based or stroke-based icon
+    // Count fills (excluding 'none') vs strokes
+    const fillCount = (innerContent.match(/fill="(?!none)[^"]*"/g) || []).length;
+    const strokeCount = (innerContent.match(/stroke="[^"]*"/g) || []).length;
 
-    innerContent = innerContent
-      .replace(/\s+stroke="[^"]*"/g, '')
-      .replace(/\s+stroke-width="[^"]*"/g, '')
-      .replace(/\s+stroke-linecap="[^"]*"/g, '')
-      .replace(/\s+stroke-linejoin="[^"]*"/g, '');
+    // If more strokes than fills, this is a stroke-based "solid" icon
+    // Keep strokes but replace colors with placeholder
+    const isStrokeBased = strokeCount > fillCount;
 
-    if (hasFills) {
-      // Replace non-none fills with __FILL_COLOR__ placeholder
-      innerContent = innerContent.replace(/fill="(?!none)([^"]*)"/g, 'fill="__FILL_COLOR__"');
-    } else {
-      // No fills found - add fill attribute to all shape elements
-      // This handles icons that were designed as stroke-only but need to be filled
+    if (isStrokeBased) {
+      // This solid icon is actually stroke-based, keep strokes but mark for color replacement
       innerContent = innerContent
-        .replace(/<(path|rect|circle|polygon|ellipse|line|polyline)([^>]*?)(\/?>)/g, (_, tag, attrs, close) => {
-          // Don't add fill if element already has fill="none"
-          if (attrs.includes('fill="none"')) {
-            return '<' + tag + attrs.replace('fill="none"', 'fill="__FILL_COLOR__"') + close;
-          }
-          // Add fill attribute before the closing
-          return '<' + tag + attrs + ' fill="__FILL_COLOR__"' + close;
-        });
+        .replace(/stroke="[^"]*"/g, 'stroke="__STROKE_COLOR__"')
+        .replace(/fill="(?!none)([^"]*)"/g, 'fill="__FILL_COLOR__"');
+    } else {
+      // This is a proper fill-based icon
+      innerContent = innerContent
+        .replace(/\s+stroke="[^"]*"/g, '')
+        .replace(/\s+stroke-width="[^"]*"/g, '')
+        .replace(/\s+stroke-linecap="[^"]*"/g, '')
+        .replace(/\s+stroke-linejoin="[^"]*"/g, '');
+
+      // Replace non-none fills with __FILL_COLOR__ placeholder
+      const hasFills = /fill="(?!none)[^"]*"/.test(innerContent);
+      if (hasFills) {
+        innerContent = innerContent.replace(/fill="(?!none)([^"]*)"/g, 'fill="__FILL_COLOR__"');
+      } else {
+        // No fills found - add fill attribute to all shape elements
+        innerContent = innerContent
+          .replace(/<(path|rect|circle|polygon|ellipse|line|polyline)([^>]*?)(\/?>)/g, (_, tag, attrs, close) => {
+            if (attrs.includes('fill="none"')) {
+              return '<' + tag + attrs.replace('fill="none"', 'fill="__FILL_COLOR__"') + close;
+            }
+            return '<' + tag + attrs + ' fill="__FILL_COLOR__"' + close;
+          });
+      }
     }
+
+    return { innerContent, viewBox, isStrokeBased };
   } else {
     // For outline icons: remove all fill and stroke attributes
     // so they can be controlled by props
@@ -76,58 +93,11 @@ function extractSvgContent(svgFilePath, isSolid = false) {
       .replace(/\s+fill="[^"]*"/g, '');
   }
 
-  // Extract viewBox attribute if it exists
-  const viewBoxMatch = cleanedSvg.match(/viewBox="([^"]*)"/);
-  const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 24 24';
-
-  return { innerContent, viewBox };
-}
-
-// Get all icons from a directory
-function getAllIcons(baseDir, type = 'outline') {
-  const icons = [];
-
-  if (!fs.existsSync(baseDir)) {
-    console.log(`Directory ${baseDir} does not exist`);
-    return icons;
-  }
-
-  const entries = fs.readdirSync(baseDir, { withFileTypes: true });
-
-  entries.forEach(entry => {
-    if (entry.isDirectory()) {
-      // This is a category folder
-      const categoryId = entry.name;
-      const categoryPath = path.join(baseDir, categoryId);
-      const files = fs.readdirSync(categoryPath);
-
-      files
-        .filter(file => file.endsWith('.svg'))
-        .forEach(file => {
-          const iconName = file.replace('.svg', '');
-          const svgPath = path.join(categoryPath, file);
-          const isSolid = type === 'solid';
-          const { innerContent, viewBox } = extractSvgContent(svgPath, isSolid);
-
-          icons.push({
-            name: iconName,
-            category: categoryId,
-            componentName: toPascalCase(iconName),
-            outlineSvg: type === 'outline' ? innerContent : null,
-            solidSvg: type === 'solid' ? innerContent : null,
-            viewBox
-          });
-        });
-    }
-  });
-
-  return icons;
+  return { innerContent, viewBox, isStrokeBased: false };
 }
 
 // Generate component template with embedded SVG
-function generateComponent(icon, outlineSvg, solidSvg, viewBox) {
-  const componentName = icon.componentName;
-
+function generateComponent(componentName, outlineSvg, solidSvg, viewBox, isStrokeBased) {
   // Escape backticks, quotes, ${}, and newlines in SVG content
   const escapeSvg = (svg) => svg.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/`/g, '\\`').replace(/\$/g, '\\$').replace(/\n/g, ' ').replace(/\r/g, '');
 
@@ -137,7 +107,50 @@ function generateComponent(icon, outlineSvg, solidSvg, viewBox) {
   // Use a different variable name if component is named 'React' to avoid conflicts
   const reactVarName = componentName === 'React' ? 'ReactLib' : 'React';
 
-  return `'use strict';
+  // Generate different code based on whether the solid icon is stroke-based
+  if (isStrokeBased) {
+    // Stroke-based solid icon: replace both stroke and fill colors
+    return `'use strict';
+
+var ${reactVarName} = require('react');
+
+function ${componentName}(props) {
+  var size = props.size !== undefined ? props.size : 24;
+  var strokeWidth = props.strokeWidth !== undefined ? props.strokeWidth : 1.5;
+  var color = props.color !== undefined ? props.color : 'currentColor';
+  var fill = props.fill !== undefined ? props.fill : false;
+  var className = props.className !== undefined ? props.className : '';
+  var style = props.style !== undefined ? props.style : {};
+
+  var svgContent;
+  if (fill) {
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '${solidSvgEscaped}'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+  } else {
+    svgContent = '${outlineSvgEscaped}';
+  }
+
+  return ${reactVarName}.createElement('svg', {
+    xmlns: 'http://www.w3.org/2000/svg',
+    width: size,
+    height: size,
+    viewBox: '${viewBox}',
+    fill: 'none',
+    stroke: fill ? undefined : color,
+    strokeWidth: fill ? undefined : strokeWidth,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    className: className,
+    style: style,
+    dangerouslySetInnerHTML: { __html: svgContent }
+  });
+}
+
+module.exports = ${componentName};
+`;
+  } else {
+    // Fill-based solid icon: original behavior
+    return `'use strict';
 
 var ${reactVarName} = require('react');
 
@@ -175,35 +188,30 @@ function ${componentName}(props) {
 
 module.exports = ${componentName};
 `;
+  }
 }
 
-// Get all icons from outline directory
-const outlineIcons = getAllIcons(outlineDir, 'outline');
-console.log(`Found ${outlineIcons.length} outline icons`);
+console.log(`Loading icons from ${iconsJsonPath}...`);
+console.log(`Found ${iconsData.length} icons in icons.json`);
 
-// Get all icons from solid directory
-const solidIcons = getAllIcons(solidDir, 'solid');
-console.log(`Found ${solidIcons.length} solid icons`);
-
-// Create a map of solid icons by component name for lookup
-const solidIconsMap = new Map();
-solidIcons.forEach(icon => {
-  solidIconsMap.set(icon.componentName, icon.solidSvg);
-});
-
-// Deduplicate outline icons by component name (keep first occurrence)
+// Deduplicate icons by component name (keep first occurrence)
 const uniqueIcons = new Map();
 const duplicates = [];
 
-outlineIcons.forEach(icon => {
-  if (uniqueIcons.has(icon.componentName)) {
+iconsData.forEach(icon => {
+  const componentName = toPascalCase(icon.name);
+
+  if (uniqueIcons.has(componentName)) {
     duplicates.push({
-      componentName: icon.componentName,
-      first: uniqueIcons.get(icon.componentName),
+      componentName,
+      first: uniqueIcons.get(componentName),
       duplicate: icon
     });
   } else {
-    uniqueIcons.set(icon.componentName, icon);
+    uniqueIcons.set(componentName, {
+      ...icon,
+      componentName
+    });
   }
 });
 
@@ -220,12 +228,18 @@ let generatedCount = 0;
 const exportStatements = [];
 
 uniqueIcons.forEach((icon) => {
-  const { componentName, outlineSvg, viewBox } = icon;
+  const { componentName, outline, solid } = icon;
 
-  // Get corresponding solid SVG if it exists
-  const solidSvg = solidIconsMap.get(componentName) || null;
+  // Process outline and solid SVG content
+  const { innerContent: outlineSvg, viewBox } = processSvgContent(outline, false);
+  const { innerContent: solidSvg, isStrokeBased } = processSvgContent(solid, true);
 
-  const componentCode = generateComponent(icon, outlineSvg, solidSvg, viewBox);
+  if (!outlineSvg) {
+    console.warn(`Skipping ${componentName}: no outline SVG content`);
+    return;
+  }
+
+  const componentCode = generateComponent(componentName, outlineSvg, solidSvg, viewBox, isStrokeBased);
   const componentPath = path.join(componentsDir, `${componentName}.js`);
   const dtsPath = path.join(componentsDir, `${componentName}.d.ts`);
 

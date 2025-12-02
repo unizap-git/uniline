@@ -12,8 +12,8 @@ function PaperShip(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M4 24L12.5714 42L24 29L4 24Z" fill="__FILL_COLOR__"/><path d="M44 24L35.4286 42L24 29L44 24Z" fill="__FILL_COLOR__"/><path d="M13 42L35 42L24 29L13 42Z" fill="__FILL_COLOR__"/><path d="M12 26L24 4L36 26"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M4 24L12.5714 42L24 29L4 24Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 24L35.4286 42L24 29L44 24Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 42L35 42L24 29L13 42Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 26L24 4L36 26" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M4 24L12.5714 42L24 29L4 24Z"/><path d="M44 24L35.4286 42L24 29L44 24Z"/><path d="M13 42L35 42L24 29L13 42Z"/><path d="M12 26L24 4L36 26"/>';
   }
@@ -23,11 +23,11 @@ function PaperShip(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

@@ -12,8 +12,8 @@ function RecycleBin(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16 18L24 4.5L32 18" fill="__FILL_COLOR__"/><path d="M38 28.5L46 42H30" fill="__FILL_COLOR__"/><path d="M17.6914 41.6782L2.00006 41.8564L10.0001 28" fill="__FILL_COLOR__"/><path d="M17 29H30.8217" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M16 18L24 4.5L32 18" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 28.5L46 42H30" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.6914 41.6782L2.00006 41.8564L10.0001 28" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 29H30.8217" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M16 18L24 4.5L32 18"/><path d="M38 28.5L46 42H30"/><path d="M17.6914 41.6782L2.00006 41.8564L10.0001 28"/><path d="M17 29H30.8217"/>';
   }
@@ -23,11 +23,11 @@ function RecycleBin(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

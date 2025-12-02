@@ -12,8 +12,8 @@ function EnvelopeOne(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M36 16V8H20H4V20V32H12" fill="__FILL_COLOR__"/><path d="M12 40H44V28V16H28H12V28V40Z" fill="__FILL_COLOR__"/><path d="M12 16L28 28L44 16" fill="__FILL_COLOR__"/><path d="M32 16H12V31" fill="__FILL_COLOR__"/><path d="M44 31V16H24" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M36 16V8H20H4V20V32H12" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 40H44V28V16H28H12V28V40Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M12 16L28 28L44 16" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16H12V31" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 31V16H24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M36 16V8H20H4V20V32H12"/><path d="M12 40H44V28V16H28H12V28V40Z"/><path d="M12 16L28 28L44 16"/><path d="M32 16H12V31"/><path d="M44 31V16H24"/>';
   }
@@ -23,11 +23,11 @@ function EnvelopeOne(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

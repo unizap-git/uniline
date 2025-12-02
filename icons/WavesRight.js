@@ -12,8 +12,8 @@ function WavesRight(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 11V37" fill="__FILL_COLOR__"/><path d="M33 4V44" fill="__FILL_COLOR__"/><path d="M6 11V37" fill="__FILL_COLOR__"/><path d="M42 15V33" fill="__FILL_COLOR__"/><path d="M15 18V30" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M24 11V37" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M33 4V44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M6 11V37" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M42 15V33" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M15 18V30" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 11V37"/><path d="M33 4V44"/><path d="M6 11V37"/><path d="M42 15V33"/><path d="M15 18V30"/>';
   }
@@ -23,11 +23,11 @@ function WavesRight(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

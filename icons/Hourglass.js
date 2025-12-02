@@ -12,8 +12,8 @@ function Hourglass(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8 4H40" fill="__FILL_COLOR__"/><path d="M8 44H40" fill="__FILL_COLOR__"/><path d="M12 4V16L21 26" fill="__FILL_COLOR__"/><path d="M36 44V29.5L27 21" fill="__FILL_COLOR__"/><path d="M12 44V30L18.5 23.5" fill="__FILL_COLOR__"/><path d="M36 4V16L29.5 23.5" fill="__FILL_COLOR__"/><path d="M18 33H19" fill="__FILL_COLOR__"/><path d="M29.1465 32.6465L29.8536 33.3536" fill="__FILL_COLOR__"/><path d="M24 38H25" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M8 4H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 44H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4V16L21 26" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 44V29.5L27 21" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44V30L18.5 23.5" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 4V16L29.5 23.5" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 33H19" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.1465 32.6465L29.8536 33.3536" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 38H25" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M8 4H40"/><path d="M8 44H40"/><path d="M12 4V16L21 26"/><path d="M36 44V29.5L27 21"/><path d="M12 44V30L18.5 23.5"/><path d="M36 4V16L29.5 23.5"/><path d="M18 33H19"/><path d="M29.1465 32.6465L29.8536 33.3536"/><path d="M24 38H25"/>';
   }
@@ -23,11 +23,11 @@ function Hourglass(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

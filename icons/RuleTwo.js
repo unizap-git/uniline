@@ -12,8 +12,8 @@ function RuleTwo(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M24 13C11 13 4 22.8497 4 35H44C44 22.8497 37 13 24 13Z" fill="__FILL_COLOR__"/><path d="M10 31L10 35" fill="__FILL_COLOR__"/><path d="M17 31L17 35" fill="__FILL_COLOR__"/><path d="M24 31L24 35" fill="__FILL_COLOR__"/><path d="M31 31L31 35" fill="__FILL_COLOR__"/><path d="M38 31L38 35" fill="__FILL_COLOR__"/><path d="M24 20C19.4457 20 14 22.134 14 26H34C34 22.134 28.5543 20 24 20Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M24 13C11 13 4 22.8497 4 35H44C44 22.8497 37 13 24 13Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M10 31L10 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 31L17 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 31L24 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 31L31 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 31L38 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20C19.4457 20 14 22.134 14 26H34C34 22.134 28.5543 20 24 20Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M24 13C11 13 4 22.8497 4 35H44C44 22.8497 37 13 24 13Z"/><path d="M10 31L10 35"/><path d="M17 31L17 35"/><path d="M24 31L24 35"/><path d="M31 31L31 35"/><path d="M38 31L38 35"/><path d="M24 20C19.4457 20 14 22.134 14 26H34C34 22.134 28.5543 20 24 20Z"/>';
   }
@@ -23,11 +23,11 @@ function RuleTwo(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

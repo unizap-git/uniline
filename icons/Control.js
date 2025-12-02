@@ -12,8 +12,8 @@ function Control(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="9" y="4" width="30" height="40" rx="2"/><circle cx="24" cy="31" r="6" fill="__FILL_COLOR__"/><path d="M18 12H21"/><path d="M18 18H21"/><path d="M27 18H30"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<rect x="9" y="4" width="30" height="40" rx="2" stroke="__STROKE_COLOR__" stroke-width="4"/><circle cx="24" cy="31" r="6" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4"/><path d="M18 12H21" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18H21" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 18H30" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<rect x="9" y="4" width="30" height="40" rx="2"/><circle cx="24" cy="31" r="6"/><path d="M18 12H21"/><path d="M18 18H21"/><path d="M27 18H30"/>';
   }
@@ -23,11 +23,11 @@ function Control(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

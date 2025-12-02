@@ -12,8 +12,8 @@ function AddSubset(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10 28V35H18"/><path d="M18 28H42V42H18V35V28Z" fill="__FILL_COLOR__"/><line x1="6" y1="13.5" x2="6" y2="12.5"/><line x1="6" y1="20" x2="6" y2="19"/><line x1="6" y1="7" x2="6" y2="6"/><line x1="32" y1="13.5" x2="32" y2="12.5"/><line x1="32" y1="20" x2="32" y2="19"/><line x1="32" y1="7" x2="32" y2="6"/><line x1="32" y1="20" x2="31" y2="20"/><line x1="7" y1="20" x2="6" y2="20"/><line x1="7" y1="6" x2="6" y2="6"/><line x1="13" y1="6" x2="12" y2="6"/><line x1="19.5" y1="6" x2="18.5" y2="6"/><line x1="19.5" y1="20" x2="18.5" y2="20"/><line x1="26" y1="6" x2="25" y2="6"/><line x1="13" y1="20" x2="12" y2="20"/><line x1="26" y1="20" x2="25" y2="20"/><line x1="32" y1="6" x2="31" y2="6"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M10 28V35H18" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 28H42V42H18V35V28Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="6" y1="13.5" x2="6" y2="12.5" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="6" y1="20" x2="6" y2="19" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="6" y1="7" x2="6" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="13.5" x2="32" y2="12.5" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="20" x2="32" y2="19" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="7" x2="32" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="20" x2="31" y2="20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="7" y1="20" x2="6" y2="20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="7" y1="6" x2="6" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="6" x2="12" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="19.5" y1="6" x2="18.5" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="19.5" y1="20" x2="18.5" y2="20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="26" y1="6" x2="25" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="20" x2="12" y2="20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="26" y1="20" x2="25" y2="20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="6" x2="31" y2="6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M10 28V35H18"/><path d="M18 28H42V42H18V35V28Z"/><line x1="6" y1="13.5" x2="6" y2="12.5"/><line x1="6" y1="20" x2="6" y2="19"/><line x1="6" y1="7" x2="6" y2="6"/><line x1="32" y1="13.5" x2="32" y2="12.5"/><line x1="32" y1="20" x2="32" y2="19"/><line x1="32" y1="7" x2="32" y2="6"/><line x1="32" y1="20" x2="31" y2="20"/><line x1="7" y1="20" x2="6" y2="20"/><line x1="7" y1="6" x2="6" y2="6"/><line x1="13" y1="6" x2="12" y2="6"/><line x1="19.5" y1="6" x2="18.5" y2="6"/><line x1="19.5" y1="20" x2="18.5" y2="20"/><line x1="26" y1="6" x2="25" y2="6"/><line x1="13" y1="20" x2="12" y2="20"/><line x1="26" y1="20" x2="25" y2="20"/><line x1="32" y1="6" x2="31" y2="6"/>';
   }
@@ -23,11 +23,11 @@ function AddSubset(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }

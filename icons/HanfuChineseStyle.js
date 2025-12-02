@@ -12,8 +12,8 @@ function HanfuChineseStyle(props) {
 
   var svgContent;
   if (fill) {
-    // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M9 9L18 4H30L39 9L43 25L35 29V44H13V29L5 25L9 9Z" fill="__FILL_COLOR__"/><path d="M18 4L24 14.5" fill="__FILL_COLOR__"/><path d="M30 4L24 14.5L13 29" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    // For stroke-based solid icons, replace both stroke and fill colors
+    svgContent = '<path d="M9 9L18 4H30L39 9L43 25L35 29V44H13V29L5 25L9 9Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4L24 14.5" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 4L24 14.5L13 29" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
   } else {
     svgContent = '<path d="M9 9L18 4H30L39 9L43 25L35 29V44H13V29L5 25L9 9Z"/><path d="M18 4L24 14.5"/><path d="M30 4L24 14.5L13 29"/>';
   }
@@ -23,11 +23,11 @@ function HanfuChineseStyle(props) {
     width: size,
     height: size,
     viewBox: '0 0 48 48',
-    fill: fill ? undefined : 'none',
+    fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
-    strokeLinecap: fill ? undefined : 'round',
-    strokeLinejoin: fill ? undefined : 'round',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
     className: className,
     style: style,
     dangerouslySetInnerHTML: { __html: svgContent }
