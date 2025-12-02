@@ -11,11 +11,14 @@ function MenuUnfold(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M8 11H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 24H42" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 37H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.3433 29.6568L42.0001 23.9999L36.3433 18.343" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M8 11H40"/><path d="M8 24H42"/><path d="M8 37H40"/><path d="M36.3433 29.6568L42.0001 23.9999L36.3433 18.343"/>';
+    
   }
 
   return React.createElement('svg', {

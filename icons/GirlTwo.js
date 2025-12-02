@@ -11,11 +11,14 @@ function GirlTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<circle cx="24" cy="10" r="6" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 44V36H38L27.2308 16H20.7692L10 36H20V44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="10" r="6"/><path d="M28 44V36H38L27.2308 16H20.7692L10 36H20V44"/>';
+    
   }
 
   return React.createElement('svg', {

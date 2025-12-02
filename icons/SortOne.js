@@ -11,11 +11,14 @@ function SortOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M6 11.5H29" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24.5H29" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 11.5V37.5L42 30.5" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 37.5H29" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M6 11.5H29"/><path d="M6 24.5H29"/><path d="M36 11.5V37.5L42 30.5"/><path d="M6 37.5H29"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function BuildingFour(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8.5,23H2c-.6,0-1-.4-1-1v-10c0-.3.1-.6.4-.8l6.5-5c.4-.3,1.1-.3,1.4.2.3.4.3,1.1-.2,1.4l-6.1,4.7v8.5h5.5c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <g>     <path d="M22.3,11.1l-13.5-5c-.3-.1-.6,0-.9.1s-.4.5-.4.8v15c0,.6.4,1,1,1h4.5c-.6,0-1-.4-1-1v-7.5c0-.3.2-.6.4-.8.3-.2.6-.2.9-.1l4.5,1.5c.4.1.7.5.7.9v6c0,.6-.4,1-1,1h4.5c.6,0,1-.4,1-1v-10c0-.4-.3-.8-.7-.9Z" fill="__FILL_COLOR__"/>     <path d="M16.5,22v-5.3l-2.5-.8v6.1c0,.6-.4,1-1,1h4.5c-.6,0-1-.4-1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M22,23h-13.5c-.6,0-1-.4-1-1s.4-1,1-1h13.5c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M17,46H4c-1.2,0-2-0.8-2-2v-20c0-0.6 0.2-1.2 0.8-1.6l13-10c0.8-0.6,2.2-0.6,2.8 0.4 0.6 0.8 0.6,2.2-0.4,2.8l-12.2,9.4v17h11c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <g>     <path d="M44.6,22.2l-27-10c-0.6-0.2-1.2,0-1.8 0.2s-0.8 1-0.8 1.6v30c0,1.2 0.8,2,2,2h9c-1.2,0-2-0.8-2-2v-15c0-0.6 0.4-1.2 0.8-1.6 0.6-0.4 1.2-0.4 1.8-0.2l9,3c0.8 0.2 1.4 1 1.4 1.8v12c0,1.2-0.8,2-2,2h9c1.2,0,2-0.8,2-2v-20c0-0.8-0.6-1.6-1.4-1.8Z" fill="__FILL_COLOR__"/>     <path d="M33,44v-10.6l-5-1.6v12.2c0,1.2-0.8,2-2,2h9c-1.2,0-2-0.8-2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M44,46h-27c-1.2,0-2-0.8-2-2s0.8-2,2-2h27c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M17 14L44 24V44H17L17 14Z"/><path d="M17 14L4 24L4 44H17"/><path d="M35 44V32L26 29L26 44"/><path d="M44 44H17"/>';
+    
   }
 
   return React.createElement('svg', {

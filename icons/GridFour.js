@@ -11,11 +11,14 @@ function GridFour(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<rect x="5" y="5" width="38" height="38" rx="2" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 5V43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 24H43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="5" y="5" width="38" height="38" rx="2"/><path d="M24 5V43"/><path d="M5 24H43"/>';
+    
   }
 
   return React.createElement('svg', {

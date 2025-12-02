@@ -11,11 +11,14 @@ function MeasuringCup(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M18,3h4l-1,7h-3" fill="none"/>   <path d="M18,2H4.5c-.7,0-3,0-3.6,1.5-.4,1.2.3,2.6,2.3,4.3.1.1.2.3.2.5v11.8c0,1.1.9,2,2,2h11.5c1.1,0,2-.9,2-2V3c0-.6-.4-1-1-1ZM15,16.5h-2c-.6,0-1-.4-1-1s.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1ZM15,12.5h-2c-.6,0-1-.4-1-1s.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1ZM15,8.5h-2c-.6,0-1-.4-1-1s.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M36,6h8l-2,14h-6" fill="none"/>   <path d="M36,4H9c-1.4,0-6,0-7.2,3-0.8,2.4 0.6,5.2,4.6,8.6 0.2 0.2 0.4 0.6 0.4 1v23.6c0,2.2 1.8,4,4,4h23c2.2,0,4-1.8,4-4V6c0-1.2-0.8-2-2-2ZM30,33h-4c-1.2,0-2-0.8-2-2s0.8-2,2-2h4c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM30,25h-4c-1.2,0-2-0.8-2-2s0.8-2,2-2h4c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM30,17h-4c-1.2,0-2-0.8-2-2s0.8-2,2-2h4c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M36 6H43.9996L42.0641 20H36"/><path d="M8.99939 6H35.9996V40C35.9996 41.1046 35.1042 42 33.9996 42H10.9993C9.89478 42 8.99936 41.1046 8.99932 40.0001L8.9986 16.4999C8.99857 15.5557 8.55544 14.672 7.8388 14.0572C5.14776 11.7488 -0.590926 6 8.99939 6Z"/><path d="M26 15H30"/><path d="M26 23H30"/><path d="M26 31H30"/>';
+    
   }
 
   return React.createElement('svg', {

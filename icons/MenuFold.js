@@ -11,11 +11,14 @@ function MenuFold(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M8 11H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 24H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 37H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.6568 29.6568L8 23.9999L13.6568 18.343" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M8 11H40"/><path d="M8 24H40"/><path d="M8 37H40"/><path d="M13.6568 29.6568L8 23.9999L13.6568 18.343"/>';
+    
   }
 
   return React.createElement('svg', {

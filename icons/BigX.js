@@ -11,11 +11,14 @@ function BigX(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M33 6H44L15 42H4L33 6Z" fill="__FILL_COLOR__"/><path d="M15 6H4L33 42H44L15 6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M33 6H44L15 42H4L33 6Z"/><path d="M15 6H4L33 42H44L15 6Z"/>';
+    
   }
 
   return React.createElement('svg', {

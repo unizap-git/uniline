@@ -11,11 +11,14 @@ function SalesReport(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M21,6.1L12.5,1.1c-.3-.2-.7-.2-1,0L3,6.1c-.3.2-.5.5-.5.9v10c0,.4.2.7.5.9l8.5,5c.2,0,.3.1.5.1s.4,0,.5-.1l8.5-5c.3-.2.5-.5.5-.9V7c0-.4-.2-.7-.5-.9ZM9,15c0,.6-.4,1-1,1s-1-.4-1-1v-2c0-.6.4-1,1-1s1,.4,1,1v2ZM13,15c0,.6-.4,1-1,1s-1-.4-1-1v-4c0-.6.4-1,1-1s1,.4,1,1v4ZM17,15c0,.6-.4,1-1,1s-1-.4-1-1v-6c0-.6.4-1,1-1s1,.4,1,1v6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42,12.2L25,2.2c-0.6-0.4-1.4-0.4-2,0L6,12.2c-0.6 0.4-1 1-1 1.8v20c0,0.8 0.4 1.4 1 1.8l17,10c0.4,0,0.6 0.2 1 0.2s0.8,0,1-0.2l17-10c0.6-0.4 1-1 1-1.8V14c0-0.8-0.4-1.4-1-1.8ZM18,30c0,1.2-0.8,2-2,2s-2-0.8-2-2v-4c0-1.2 0.8-2,2-2s2,0.8,2,2v4ZM26,30c0,1.2-0.8,2-2,2s-2-0.8-2-2v-8c0-1.2 0.8-2,2-2s2,0.8,2,2v8ZM34,30c0,1.2-0.8,2-2,2s-2-0.8-2-2v-12c0-1.2 0.8-2,2-2s2,0.8,2,2v12Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M41 13.9997L24 4L7 13.9997V33.9998L24 44L41 33.9998V13.9997Z"/><path d="M24 22V30"/><path d="M32 18V30"/><path d="M16 26V30"/>';
+    
   }
 
   return React.createElement('svg', {

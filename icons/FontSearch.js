@@ -11,11 +11,14 @@ function FontSearch(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M17.5,17.5l3,3" fill="none" stroke-miterlimit="2"/>   <path d="M11.4,1.9C6.2,1.9,1.9,6.2,1.9,11.4s4.3,9.5,9.5,9.5,9.5-4.3,9.5-9.5S16.7,1.9,11.4,1.9ZM14,9.5h-1.5v6c0,.6-.4,1-1,1s-1-.4-1-1v-6h-1.5c-.6,0-1-.4-1-1s.4-1,1-1h5c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M35,35l6,6" fill="none" stroke-miterlimit="2"/>   <path d="M22.8,3.8C12.4,3.8,3.8,12.4,3.8,22.8s8.6,19,19,19,19-8.6,19-19S33.4,3.8,22.8,3.8ZM28,19h-3v12c0,1.2-0.8,2-2,2s-2-0.8-2-2v-12h-3c-1.2,0-2-0.8-2-2s0.8-2,2-2h10c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="22.8345" cy="22.8345" r="17"/><path d="M35 35L41 41"/><path d="M23 17V31"/><path d="M18 17H23H28"/>';
+    
   }
 
   return React.createElement('svg', {

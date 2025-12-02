@@ -11,11 +11,14 @@ function PlusCross(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M30 4H18V18H4V30H18V44H30V30H44V18H30V4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M30 4H18V18H4V30H18V44H30V30H44V18H30V4Z"/>';
+    
   }
 
   return React.createElement('svg', {

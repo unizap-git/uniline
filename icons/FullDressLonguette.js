@@ -11,11 +11,14 @@ function FullDressLonguette(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M10,2v3" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M14,2v3" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <g>     <path d="M21.1,21.5l-5.1-9.8v-1.3c0,.6-.4,1-1,1h-6c-.6,0-1-.4-1-1v1.2l-5.4,9.8c-.2.3-.2.7,0,1,.2.3.5.5.9.5h16.8c.4,0,.7-.2.9-.5.2-.3.2-.7,0-1Z" fill="__FILL_COLOR__"/>     <path d="M9,9.5h6c.6,0,1,.4,1,1v-1.3l1.9-3.8c.2-.3.1-.7,0-1-.2-.3-.5-.5-.9-.5H7c-.3,0-.7.2-.9.5-.2.3-.2.7,0,1l1.9,3.8v1.3c0-.6.4-1,1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M9,9.5v2" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M15,9.5v2" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M20,4v6" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M28,4v6" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <g>     <path d="M42.2,43l-10.2-19.6v-2.6c0,1.2-0.8,2-2,2h-12c-1.2,0-2-0.8-2-2v2.4l-10.8,19.6c-0.4 0.6-0.4 1.4,0,2,0.4 0.6 1 1 1.8 1h33.6c0.8,0,1.4-0.4 1.8-1 0.4-0.6 0.4-1.4,0-2Z" fill="__FILL_COLOR__"/>     <path d="M18,19h12c1.2,0,2,0.8,2,2v-2.6l3.8-7.6c0.4-0.6 0.2-1.4,0-2-0.4-0.6-1-1-1.8-1H14c-0.6,0-1.4 0.4-1.8 1-0.4 0.6-0.4 1.4,0,2l3.8,7.6v2.6c0-1.2 0.8-2,2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M18,19v4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M30,19v4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M18 18L14 10H34L30 18V24L40.5 44H7L18 24V18Z"/><path d="M20 4V10"/><path d="M28 4V10"/><path d="M18 21L30 21"/><path d="M18 19V23"/><path d="M30 19V23"/>';
+    
   }
 
   return React.createElement('svg', {

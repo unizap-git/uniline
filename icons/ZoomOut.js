@@ -11,11 +11,14 @@ function ZoomOut(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10.5,1C5.3,1,1,5.3,1,10.5s4.3,9.5,9.5,9.5,9.5-4.3,9.5-9.5S15.7,1,10.5,1ZM13.5,11.5h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M16.6,16.6l4.2,4.2" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M21,2C10.6,2,2,10.6,2,21s8.6,19,19,19,19-8.6,19-19S31.4,2,21,2ZM27,23h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M33.2,33.2l8.4,8.4" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z"/><path d="M15 21L27 21"/><path d="M33.2216 33.2217L41.7069 41.707"/>';
+    
   }
 
   return React.createElement('svg', {

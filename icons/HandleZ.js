@@ -11,11 +11,14 @@ function HandleZ(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM17,17H7c-.4,0-.8-.3-.9-.7-.1-.4,0-.8.3-1.1l7.8-6.2h-7.1c-.6,0-1-.4-1-1s.4-1,1-1h10c.4,0,.8.3.9.7s0,.8-.3,1.1l-7.8,6.2h7.1c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM34,34H14c-0.8,0-1.6-0.6-1.8-1.4-0.2-0.8,0-1.6 0.6-2.2l15.6-12.4h-14.2c-1.2,0-2-0.8-2-2s0.8-2,2-2h20c0.8,0,1.6 0.6 1.8 1.4s0,1.6-0.6,2.2l-15.6,12.4h14.2c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="24" r="20"/><path d="M14 16H34L14 32H34"/>';
+    
   }
 
   return React.createElement('svg', {

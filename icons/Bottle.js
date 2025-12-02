@@ -11,11 +11,14 @@ function Bottle(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M9.9,5.5h4.1c.9,0,1.6.6,1.9,1.4l.7,2.1H7.3l.7-2.1c.3-.8,1-1.4,1.9-1.4Z" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M10.5,5.5v-2c0-.8.7-1.5,1.5-1.5s1.5.7,1.5,1.5v2" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-miterlimit="2" stroke-width="2"/>   <path d="M18,8H6c-.6,0-1,.4-1,1v13c0,.6.4,1,1,1h12c.6,0,1-.4,1-1v-13c0-.6-.4-1-1-1ZM10.2,18c0,.6-.4,1-1,1s-1-.4-1-1v-5c0-.6.4-1,1-1s1,.4,1,1v5Z" fill="__FILL_COLOR__"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M19.8,11h8.2c1.8,0,3.2 1.2,3.8,2.8l1.4,4.2H14.6l1.4-4.2c0.6-1.6,2-2.8,3.8-2.8Z" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M21,11v-4c0-1.6 1.4-3,3-3s3 1.4,3,3v4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-miterlimit="2" stroke-width="4"/>   <path d="M36,16H12c-1.2,0-2,0.8-2,2v26c0,1.2 0.8,2,2,2h24c1.2,0,2-0.8,2-2v-26c0-1.2-0.8-2-2-2ZM20.4,36c0,1.2-0.8,2-2,2s-2-0.8-2-2v-10c0-1.2 0.8-2,2-2s2,0.8,2,2v10Z" fill="__FILL_COLOR__"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M36 18H12V44H36V18Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M19.8943 11H28.1057C29.8329 11 31.365 12.1086 31.9051 13.7492L33.3045 18H14.6953L16.0949 13.7491C16.635 12.1086 18.1671 11 19.8943 11Z"/><path d="M21 11V7C21 5.34315 22.3431 4 24 4C25.6569 4 27 5.34315 27 7V11"/><path d="M18.5 26V36"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Slide(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M8,20.8l4-4,4,4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M20.5,1.8H3.5c-.6,0-1,.4-1,1v14c0,.6.4,1,1,1h17c.6,0,1-.4,1-1V2.8c0-.6-.4-1-1-1ZM17.7,7.5l-5,5c-.4.4-1,.4-1.4,0l-1.5-1.5-2.1,2.1c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.4-.4-.4-1,0-1.4l2.8-2.8c.4-.4,1-.4,1.4,0l1.5,1.5,4.3-4.3c.4-.4,1-.4,1.4,0,.4.4.4,1,0,1.4Z" fill="__FILL_COLOR__"/>   <path d="M2,2.8h20" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M16,41.6l8-8,8,8" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M41,3.6H7c-1.2,0-2,0.8-2,2v28c0,1.2 0.8,2,2,2h34c1.2,0,2-0.8,2-2V5.6c0-1.2-0.8-2-2-2ZM35.4,15l-10,10c-0.8 0.8-2,0.8-2.8,0l-3-3-4.2,4.2c-0.4 0.4-0.8 0.6-1.4 0.6s-1-0.2-1.4-0.6c-0.8-0.8-0.8-2,0-2.8l5.6-5.6c0.8-0.8,2-0.8,2.8,0l3,3,8.6-8.6c0.8-0.8,2-0.8,2.8,0,0.8 0.8 0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>   <path d="M4,5.6h40" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M41 5.5H7V33.5H41V5.5Z"/><path d="M16 41.5L24 33.5L32 41.5"/><path d="M13.9239 24.6628L19.5664 19.155L24.0083 23.4999L33.9669 13.5208"/><path d="M4 5.5H44"/>';
+    
   }
 
   return React.createElement('svg', {

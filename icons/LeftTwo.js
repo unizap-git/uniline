@@ -11,11 +11,14 @@ function LeftTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M24 5L6 24L24 43L24 31L42 31V17H24V5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 5L6 24L24 43L24 31L42 31V17H24V5Z"/>';
+    
   }
 
   return React.createElement('svg', {

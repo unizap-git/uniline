@@ -11,11 +11,14 @@ function Spoon(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<rect x="14" y="4" width="20" height="20" rx="10" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 24L24 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="36" width="6" height="8" rx="3" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="14" y="4" width="20" height="20" rx="10"/><path d="M24 24L24 36"/><rect x="21" y="36" width="6" height="8" rx="3"/>';
+    
   }
 
   return React.createElement('svg', {

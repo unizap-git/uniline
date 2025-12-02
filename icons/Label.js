@@ -11,11 +11,14 @@ function Label(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M9 4H39V44L24 33.4286L9 44V4Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="4" width="30" height="12" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M9 4H39V44L24 33.4286L9 44V4Z"/><rect x="9" y="4" width="30" height="12"/>';
+    
   }
 
   return React.createElement('svg', {

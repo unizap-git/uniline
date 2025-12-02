@@ -11,11 +11,14 @@ function GreenHouse(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M42 20V44H24H6V20L24 4L42 20Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M6 24L42 24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 14L13 44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 14L35 44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="32" width="8" height="12" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M42 20V44H24H6V20L24 4L42 20Z"/><path d="M6 24L42 24"/><path d="M13 14L13 44"/><path d="M35 14L35 44"/><rect x="20" y="32" width="8" height="12"/>';
+    
   }
 
   return React.createElement('svg', {

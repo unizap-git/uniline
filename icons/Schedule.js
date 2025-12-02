@@ -11,11 +11,14 @@ function Schedule(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M7,3v4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-miterlimit="2" stroke-width="2"/>   <path d="M21,4H3c-1.1,0-2,.9-2,2v13c0,1.1.9,2,2,2h18c1.1,0,2-.9,2-2V6c0-1.1-.9-2-2-2ZM7,10.5h5.5c.6,0,1,.4,1,1s-.4,1-1,1h-5.5c-.6,0-1-.4-1-1s.4-1,1-1ZM17,16.5H7c-.6,0-1-.4-1-1s.4-1,1-1h10c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M17,3v4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-miterlimit="2" stroke-width="2"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M14,6v8" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-miterlimit="2" stroke-width="4"/>   <path d="M42,8H6c-2.2,0-4,1.8-4,4v26c0,2.2 1.8,4,4,4h36c2.2,0,4-1.8,4-4V12c0-2.2-1.8-4-4-4ZM14,21h11c1.2,0,2,0.8,2,2s-0.8,2-2,2h-11c-1.2,0-2-0.8-2-2s0.8-2,2-2ZM34,33H14c-1.2,0-2-0.8-2-2s0.8-2,2-2h20c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M34,6v8" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-miterlimit="2" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="10" width="40" height="30" rx="2"/><path d="M14 6V14"/><path d="M25 23L14 23"/><path d="M34 31L14 31"/><path d="M34 6V14"/>';
+    
   }
 
   return React.createElement('svg', {

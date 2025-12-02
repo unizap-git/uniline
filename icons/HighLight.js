@@ -11,11 +11,14 @@ function HighLight(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M6 44L6 25H12V17H36V25H42V44H6Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M17 17V8L31 4V17" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M6 44L6 25H12V17H36V25H42V44H6Z"/><path d="M17 17V8L31 4V17"/>';
+    
   }
 
   return React.createElement('svg', {

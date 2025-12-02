@@ -11,11 +11,14 @@ function DownTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M5 24L24 42L43 24H31V6H17V24H5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M5 24L24 42L43 24H31V6H17V24H5Z"/>';
+    
   }
 
   return React.createElement('svg', {

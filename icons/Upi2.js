@@ -11,11 +11,14 @@ function Upi2(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g id="g138">     <path id="path140" d="M19.3,12.2l-10.9,10L13.8,1.8l5.4,10.4h0Z" fill="__FILL_COLOR__"/>   </g>   <g id="g142">     <path id="path144" d="M15.6,12.2l-10.9,10L10.2,1.8l5.4,10.4Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g id="g138">     <path id="path140" d="M38.6,24.4l-21.8,20L27.6,3.6l10.8,20.8h0Z" fill="__FILL_COLOR__"/>   </g>   <g id="g142">     <path id="path144" d="M31.2,24.4l-21.8,20L20.4,3.6l10.8,20.8Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<polygon points="30.5 24.4 20.8 5.9 11.1 42.1 30.5 24.4" stroke-miterlimit="10"/>   <polygon points="36.9 24.4 27.2 5.9 17.5 42.1 36.9 24.4" stroke-miterlimit="10"/>';
+    
   }
 
   return React.createElement('svg', {

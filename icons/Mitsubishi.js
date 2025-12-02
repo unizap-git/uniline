@@ -11,11 +11,14 @@ function Mitsubishi(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M17 19L24 30L31 19L24 8L17 19Z" fill="__FILL_COLOR__"/><path d="M30.6667 40L24 30H37.3333L44 40H30.6667Z" fill="__FILL_COLOR__"/><path d="M17.3333 40L24 30H10.6667L4 40H17.3333Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M17 19L24 30L31 19L24 8L17 19Z"/><path d="M30.6667 40L24 30H37.3333L44 40H30.6667Z"/><path d="M17.3333 40L24 30H10.6667L4 40H17.3333Z"/>';
+    
   }
 
   return React.createElement('svg', {

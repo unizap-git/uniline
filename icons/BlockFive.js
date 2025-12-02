@@ -11,11 +11,14 @@ function BlockFive(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M6 30H18V42H6V30Z" fill="__FILL_COLOR__"/><path d="M18 18H30V30H18V18Z" fill="__FILL_COLOR__"/><path d="M30 6H42V18H30V6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M6 30H18V42H6V30Z"/><path d="M18 18H30V30H18V18Z"/><path d="M30 6H42V18H30V6Z"/>';
+    
   }
 
   return React.createElement('svg', {

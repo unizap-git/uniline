@@ -11,11 +11,14 @@ function Log(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M17.5,5v-3H4c-.3,0-.5.2-.5.5v16.5h3" fill="none"/>   <path d="M20.5,4H6.5c-.6,0-1,.4-1,1v17c0,.6.4,1,1,1h14c.6,0,1-.4,1-1V5c0-.6-.4-1-1-1ZM16.5,16h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1ZM16.5,12h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M35,10v-6H8c-0.6,0-1 0.4-1 1v33h6" fill="none"/>   <path d="M41,8H13c-1.2,0-2,0.8-2,2v34c0,1.2 0.8,2,2,2h28c1.2,0,2-0.8,2-2V10c0-1.2-0.8-2-2-2ZM33,32h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM33,24h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="13" y="10" width="28" height="34"/><path d="M35 10V4H8C7.44772 4 7 4.44772 7 5V38H13"/><path d="M21 22H33"/><path d="M21 30H33"/>';
+    
   }
 
   return React.createElement('svg', {

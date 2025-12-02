@@ -11,11 +11,14 @@ function ExcelOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM14,11c.6,0,1,.4,1,1s-.4,1-1,1h-4v2h5c.6,0,1,.4,1,1s-.4,1-1,1h-6c-.6,0-1-.4-1-1v-8c0-.6.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1h-5v2h4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM28,22c1.2,0,2,0.8,2,2s-0.8,2-2,2h-8v4h10c1.2,0,2,0.8,2,2s-0.8,2-2,2h-12c-1.2,0-2-0.8-2-2v-16c0-1.2 0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2h-10v4h8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M30 16H18"/><path d="M18 32L18 16"/><path d="M28 24H18"/><path d="M30 32H18"/>';
+    
   }
 
   return React.createElement('svg', {

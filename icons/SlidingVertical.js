@@ -11,11 +11,14 @@ function SlidingVertical(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM14.7,14.7l-2,2c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-2-2c-.4-.4-.4-1,0-1.4s1-.4,1.4,0l1.3,1.3,1.3-1.3c.4-.4,1-.4,1.4,0s.4,1,0,1.4ZM14.7,10.7c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-1.3-1.3-1.3,1.3c-.4.4-1,.4-1.4,0s-.4-1,0-1.4l2-2c.4-.4,1-.4,1.4,0l2,2c.4.4.4,1,0,1.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM29.4,29.4l-4,4c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-4-4c-0.8-0.8-0.8-2,0-2.8s2-0.8,2.8,0l2.6,2.6,2.6-2.6c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8ZM29.4,21.4c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-2.6-2.6-2.6,2.6c-0.8 0.8-2,0.8-2.8,0s-0.8-2,0-2.8l4-4c0.8-0.8,2-0.8,2.8,0l4,4c0.8 0.8 0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M20 20L24 16L28 20"/><path d="M20 28L24 32L28 28"/>';
+    
   }
 
   return React.createElement('svg', {

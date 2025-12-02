@@ -11,11 +11,14 @@ function LeftSquare(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM15.2,16.3c.4.4.4,1,0,1.4s-.5.3-.7.3-.5,0-.7-.3l-5-5c-.4-.4-.4-1,0-1.4l5-5c.4-.4,1-.4,1.4,0s.4,1,0,1.4l-4.3,4.3,4.3,4.3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM30.4,32.6c0.8 0.8 0.8,2,0,2.8s-1 0.6-1.4 0.6-1,0-1.4-0.6l-10-10c-0.8-0.8-0.8-2,0-2.8l10-10c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8l-8.6,8.6,8.6,8.6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M29 34L19 24L29 14"/>';
+    
   }
 
   return React.createElement('svg', {

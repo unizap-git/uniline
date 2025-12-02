@@ -11,11 +11,14 @@ function SdCard(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20,1H7c-.3,0-.6.1-.8.4l-3,4c-.1.2-.2.4-.2.6v16c0,.6.4,1,1,1h16c.6,0,1-.4,1-1V2c0-.6-.4-1-1-1ZM8.5,10.5c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3ZM11.5,9c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3ZM14.5,9c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3ZM17.5,9c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40,2H14c-0.6,0-1.2 0.2-1.6 0.8l-6,8c-0.2 0.4-0.4 0.8-0.4 1.2v32c0,1.2 0.8,2,2,2h32c1.2,0,2-0.8,2-2V4c0-1.2-0.8-2-2-2ZM17,21c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6ZM23,18c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6ZM29,18c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6ZM35,18c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M8 12V44H40V4H14L8 12Z"/><path d="M15 15V21"/><path d="M21 12V18"/><path d="M33 12V18"/><path d="M27 12V18"/>';
+    
   }
 
   return React.createElement('svg', {

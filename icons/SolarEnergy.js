@@ -11,11 +11,14 @@ function SolarEnergy(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<rect x="4" y="8" width="40" height="24" rx="2" stroke="__STROKE_COLOR__" stroke-width="4"/><path d="M30 32L30 8" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 32L18 8" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 20L6 20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 41V32" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 41H17" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="8" width="40" height="24" rx="2"/><path d="M30 32L30 8"/><path d="M18 32L18 8"/><path d="M42 20L6 20"/><path d="M24 41V32"/><path d="M31 41H17"/>';
+    
   }
 
   return React.createElement('svg', {

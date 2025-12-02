@@ -11,11 +11,14 @@ function PowerSupplyOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M9,2v2.5" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M15,2v2.5" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M12,17v5h8v-3.7" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M21,8.7l-1-4.4c-.1-.5-.5-.8-1-.8H5c-.5,0-.9.3-1,.8l-1,4.4c0,.2,0,.4,0,.6l3.5,8.1c.2.4.5.6.9.6h9c.4,0,.8-.2.9-.6l3.5-8.1c0-.2.1-.4,0-.6ZM15,11.5h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M18,4v5" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M30,4v5" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M24,34v10h16v-7.4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M42,17.4l-2-8.8c-0.2-1-1-1.6-2-1.6H10c-1,0-1.8 0.6-2,1.6l-2,8.8c0,0.4,0,0.8,0,1.2l7,16.2c0.4 0.8 1 1.2 1.8 1.2h18c0.8,0,1.6-0.4 1.8-1.2l7-16.2c0-0.4 0.2-0.8,0-1.2ZM30,23h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M33 34H15L8 17.75L10 9H38L40 17.75L33 34Z"/><path d="M18 4V9"/><path d="M30 4V9"/><path d="M24 34V44H40V36.6316"/><path d="M18 21H30"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function BoyOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<circle cx="24" cy="11" r="7" fill="__FILL_COLOR__"/><path d="M27 44H21L8 24H40L27 44Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="11" r="7"/><path d="M27 44H21L8 24H40L27 44Z"/>';
+    
   }
 
   return React.createElement('svg', {

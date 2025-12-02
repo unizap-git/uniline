@@ -11,11 +11,14 @@ function SoapBubble(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M11,7c-5,0-9,3.6-9,8s4,8,9,8,9-3.6,9-8S16,7,11,7ZM15.7,15.5c0,0-.2,0-.2,0-.4,0-.9-.3-1-.8-.3-1.3-1.1-1.7-1.7-1.8-.5,0-.9-.6-.9-1.1,0-.5.6-.9,1.1-.9.8,0,2.7.6,3.3,3.2.1.5-.2,1.1-.7,1.2Z" fill="__FILL_COLOR__"/>   <circle cx="4" cy="4" r="2" fill="__FILL_COLOR__"/>   <circle cx="20.5" cy="6.5" r="1.5" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M22,14c-10,0-18,7.2-18,16s8,16,18,16,18-7.2,18-16S32,14,22,14ZM31.4,31c0,0-0.4,0-0.4,0-0.8,0-1.8-0.6-2-1.6-0.6-2.6-2.2-3.4-3.4-3.6-1,0-1.8-1.2-1.8-2.2,0-1 1.2-1.8,2.2-1.8 1.6,0,5.4 1.2,6.6,6.4 0.2 1-0.4,2.2-1.4,2.4Z" fill="__FILL_COLOR__"/>   <circle cx="8" cy="8" r="4" fill="__FILL_COLOR__"/>   <circle cx="41" cy="13" r="3" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<ellipse cx="22" cy="30" rx="16" ry="14"/><path d="M26 24C27.3333 24.1667 30 25 31 29"/><circle cx="8" cy="8" r="4"/><circle cx="41" cy="13" r="3"/>';
+    
   }
 
   return React.createElement('svg', {

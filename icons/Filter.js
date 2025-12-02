@@ -11,11 +11,14 @@ function Filter(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M6 9L20.4 25.8178V38.4444L27.6 42V25.8178L42 9H6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M6 9L20.4 25.8178V38.4444L27.6 42V25.8178L42 9H6Z"/>';
+    
   }
 
   return React.createElement('svg', {

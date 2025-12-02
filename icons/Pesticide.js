@@ -11,11 +11,14 @@ function Pesticide(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16.5,6.8H7.5c-.6,0-1-.4-1-1s.4-1,1-1h9c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <g>     <path d="M20.2,8l-2.7-2.8v-3.3c0-.6-.4-1-1-1H7.5c-.6,0-1,.4-1,1v3.3l-2.7,2.8c-.2.2-.3.4-.3.7v2.8c0-.6.4-1,1-1h4c.6,0,1,.4,1,1v6c0,.6-.4,1-1,1h-4c-.6,0-1-.4-1-1v3.5c0,1.1.9,2,2,2h13c1.1,0,2-.9,2-2v-12.3c0-.3-.1-.5-.3-.7ZM16.5,17.5c0,.6-.4,1-1,1s-1-.4-1-1v-.5c0-.6.4-1,1-1s1,.4,1,1v.5ZM16.5,14.5c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3Z" fill="__FILL_COLOR__"/>     <path d="M4.5,16.5h3v-4h-3c-.6,0-1-.4-1-1v6c0-.6.4-1,1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M4.5,20c-.6,0-1-.4-1-1v-9c0-.6.4-1,1-1s1,.4,1,1v9c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M33,13.6H15c-1.2,0-2-0.8-2-2s0.8-2,2-2h18c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <g>     <path d="M40.4,16l-5.4-5.6v-6.6c0-1.2-0.8-2-2-2H15c-1.2,0-2,0.8-2,2v6.6l-5.4,5.6c-0.4 0.4-0.6 0.8-0.6 1.4v5.6c0-1.2 0.8-2,2-2h8c1.2,0,2,0.8,2,2v12c0,1.2-0.8,2-2,2h-8c-1.2,0-2-0.8-2-2v7c0,2.2 1.8,4,4,4h26c2.2,0,4-1.8,4-4v-24.6c0-0.6-0.2-1-0.6-1.4ZM33,35c0,1.2-0.8,2-2,2s-2-0.8-2-2v-1c0-1.2 0.8-2,2-2s2,0.8,2,2v1ZM33,29c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6Z" fill="__FILL_COLOR__"/>     <path d="M9,33h6v-8h-6c-1.2,0-2-0.8-2-2v12c0-1.2 0.8-2,2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M9,40c-1.2,0-2-0.8-2-2v-18c0-1.2 0.8-2,2-2s2,0.8,2,2v18c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M15 11.3684V4H24H33V11.3684L39 17.4868V19.5263V27.6842V42C39 43.1046 38.1046 44 37 44H11C9.89543 44 9 43.1046 9 42V27.6842V19.5263V17.4868L15 11.3684Z"/><path d="M9 23H17V35H9"/><path d="M15 11.5H33"/><path d="M31 23V29"/><path d="M31 34V35"/><path d="M9 38V20"/>';
+    
   }
 
   return React.createElement('svg', {

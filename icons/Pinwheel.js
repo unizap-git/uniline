@@ -11,11 +11,14 @@ function Pinwheel(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M21 4V21H11L21 4Z" fill="__FILL_COLOR__"/><path d="M27 44V27H37L27 44Z" fill="__FILL_COLOR__"/><path d="M27 11L44 21H27V11Z" fill="__FILL_COLOR__"/><path d="M21 37L4 27H21V37Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M21 4V21H11L21 4Z"/><path d="M27 44V27H37L27 44Z"/><path d="M27 11L44 21H27V11Z"/><path d="M21 37L4 27H21V37Z"/>';
+    
   }
 
   return React.createElement('svg', {

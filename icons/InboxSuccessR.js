@@ -11,11 +11,14 @@ function InboxSuccessR(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M21,18v-5" fill="none"/>   <path d="M3,18v-5" fill="none"/>   <g>     <path d="M8.4,15.1l.7,1.4h5.8l.7-1.4c.2-.3.5-.6.9-.6h5.5V4.5c0-1.4-1.1-2.5-2.5-2.5H4.5c-1.4,0-2.5,1.1-2.5,2.5v10h5.5c.4,0,.7.2.9.6ZM7.8,8.6c.4-.4,1-.4,1.4,0l2.1,2,4.5-4.3c.4-.4,1-.4,1.4,0s.4,1,0,1.4l-5.2,5c-.2.2-.4.3-.7.3s-.5,0-.7-.3l-2.8-2.7c-.4-.4-.4-1,0-1.4Z" fill="__FILL_COLOR__"/>     <path d="M16.4,17.9c-.2.3-.5.6-.9.6h-7c-.4,0-.7-.2-.9-.6l-.7-1.4H2v3c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5v-3h-4.9l-.7,1.4Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42,36v-10" fill="none"/>   <path d="M6,36v-10" fill="none"/>   <g>     <path d="M16.8,30.2l1.4,2.8h11.6l1.4-2.8c0.4-0.6 1-1.2 1.8-1.2h11V9c0-2.8-2.2-5-5-5H9c-2.8,0-5,2.2-5,5v20h11c0.8,0,1.4 0.4 1.8 1.2ZM15.6,17.2c0.8-0.8,2-0.8,2.8,0l4.2,4,9-8.6c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8l-10.4,10c-0.4 0.4-0.8 0.6-1.4 0.6s-1,0-1.4-0.6l-5.6-5.4c-0.8-0.8-0.8-2,0-2.8Z" fill="__FILL_COLOR__"/>     <path d="M32.8,35.8c-0.4 0.6-1 1.2-1.8 1.2h-14c-0.8,0-1.4-0.4-1.8-1.2l-1.4-2.8H4v6c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5v-6h-9.8l-1.4,2.8Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="5.9" y="5.9" width="36.2" height="36.2" rx="3" ry="3"/>   <path d="M42.1,36.1v-10.1"/>   <path d="M5.9,36.1v-10.1"/>   <path d="M17,18.6l5.6,5.4,10.5-10.1"/>   <path d="M5.9,31.2h9.9l1.8,3.6h12.6l1.8-3.6h9.9"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function ShoppingCartDel(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,17H6.5c-.5,0-.9-.3-1-.8L2.5,4h-1c-.6,0-1-.4-1-1s.4-1,1-1h1.8c.5,0,.9.3,1,.8l.6,2.2h17.2c.3,0,.6.1.8.4s.3.6.2.9l-2.5,10c-.1.4-.5.8-1,.8ZM7.3,15h11.4l2-8H5.3l2,8Z" fill="__FILL_COLOR__"/>   <circle cx="6.5" cy="19.5" r="1.5" fill="none"/>   <circle cx="19.5" cy="19.5" r="1.5" fill="none"/>   <path d="M4,6l2.5,10h13l2.5-10H4ZM15,12h-4c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,34H13c-1,0-1.8-0.6-2-1.6L5,8h-2c-1.2,0-2-0.8-2-2s0.8-2,2-2h3.6c1,0,1.8 0.6,2,1.6l1.2,4.4h34.4c0.6,0,1.2 0.2 1.6 0.8s0.6 1.2 0.4 1.8l-5,20c-0.2 0.8-1 1.6-2,1.6ZM14.6,30h22.8l4-16H10.6l4,16Z" fill="__FILL_COLOR__"/>   <circle cx="13" cy="39" r="3" fill="none"/>   <circle cx="39" cy="39" r="3" fill="none"/>   <path d="M8,12l5,20h26l5-20H8ZM30,24h-8c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M39 32H13L8 12H44L39 32Z"/><path d="M3 6H6.5L8 12M8 12L13 32H39L44 12H8Z"/><circle cx="13" cy="39" r="3"/><circle cx="39" cy="39" r="3"/><path d="M22 22H30"/>';
+    
   }
 
   return React.createElement('svg', {

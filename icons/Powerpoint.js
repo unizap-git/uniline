@@ -11,11 +11,14 @@ function Powerpoint(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<rect x="10.5" y="8.5" width="3" height="3" fill="__FILL_COLOR__"/>   <path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM15.5,12.5c0,.6-.4,1-1,1h-4v3c0,.6-.4,1-1,1s-1-.4-1-1V7.5c0-.6.4-1,1-1h5c.6,0,1,.4,1,1v5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="21" y="17" width="6" height="6" fill="__FILL_COLOR__"/>   <path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM31,25c0,1.2-0.8,2-2,2h-8v6c0,1.2-0.8,2-2,2s-2-0.8-2-2V15c0-1.2 0.8-2,2-2h10c1.2,0,2,0.8,2,2v10Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><rect x="19" y="15" width="10" height="10"/><path d="M19 33L19 15"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function FileProtection(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M15,2l5,5" fill="none"/>   <path d="M20,6h-4V2c0-.6-.4-1-1-1H5c-1.1,0-2,.9-2,2v18c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-.6-.4-1-1-1ZM12.5,18.9c-.2,0-.3.1-.5.1s-.4,0-.5-.1c-.2,0-4-2.5-4-7.3s0-1.3,4.2-2.6c.2,0,.4,0,.6,0,4.2,1.3,4.2,2,4.2,2.6,0,4.8-3.8,7.2-4,7.3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M30,4l10,10" fill="none"/>   <path d="M40,12h-8V4c0-1.2-0.8-2-2-2H10c-2.2,0-4,1.8-4,4v36c0,2.2 1.8,4,4,4h28c2.2,0,4-1.8,4-4V14c0-1.2-0.8-2-2-2ZM25,37.8c-0.4,0-0.6 0.2-1 0.2s-0.8,0-1-0.2c-0.4,0-8-5-8-14.6s0-2.6,8.4-5.2c0.4,0,0.8,0,1.2,0,8.4,2.6,8.4,4,8.4,5.2,0,9.6-7.6,14.4-8,14.6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M10 44H38C39.1046 44 40 43.1046 40 42V14H30V4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44Z"/><path d="M30 4L40 14"/><path d="M17 23.2C17 22.1333 24 20 24 20C24 20 31 22.1333 31 23.2C31 31.7333 24 36 24 36C24 36 17 31.7333 17 23.2Z"/>';
+    
   }
 
   return React.createElement('svg', {

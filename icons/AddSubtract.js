@@ -11,11 +11,14 @@ function AddSubtract(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM5.5,8.5c0-.6.4-1,1-1h1v-1c0-.6.4-1,1-1s1,.4,1,1v1h1c.6,0,1,.4,1,1s-.4,1-1,1h-1v1c0,.6-.4,1-1,1s-1-.4-1-1v-1h-1c-.6,0-1-.4-1-1ZM7,18c-.3,0-.5,0-.7-.3-.4-.4-.4-1,0-1.4l10-10c.4-.4,1-.4,1.4,0s.4,1,0,1.4l-10,10c-.2.2-.5.3-.7.3ZM17.5,16.5h-4c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM11,17c0-1.2 0.8-2,2-2h2v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2h2c1.2,0,2,0.8,2,2s-0.8,2-2,2h-2v2c0,1.2-0.8,2-2,2s-2-0.8-2-2v-2h-2c-1.2,0-2-0.8-2-2ZM14,36c-0.6,0-1,0-1.4-0.6-0.8-0.8-0.8-2,0-2.8l20-20c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8l-20,20c-0.4 0.4-1 0.6-1.4 0.6ZM35,33h-8c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M27 31H35"/><path d="M17 13V21"/><path d="M21 17H13"/><path d="M34 14L14 34"/>';
+    
   }
 
   return React.createElement('svg', {

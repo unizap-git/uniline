@@ -11,11 +11,14 @@ function BusOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M7,19.5v2" fill="none"/>   <path d="M17,19.5v2" fill="none"/>   <path d="M4,13.5c-.6,0-1-.4-1-1v-2c0-.6.4-1,1-1s1,.4,1,1v2c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M20,13.5c-.6,0-1-.4-1-1v-2c0-.6.4-1,1-1s1,.4,1,1v2c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <g>     <path d="M20,12.5H4c-.6,0-1-.4-1-1v6.5c0,1.4,1.1,2.5,2.5,2.5h13c1.4,0,2.5-1.1,2.5-2.5v-6.5c0,.6-.4,1-1,1ZM7,17.5c-.6,0-1-.4-1-1s.4-1,1-1,1,.4,1,1-.4,1-1,1ZM17,17.5c-.6,0-1-.4-1-1s.4-1,1-1,1,.4,1,1-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M18.5,1.5H5.5c-1.4,0-2.5,1.1-2.5,2.5v7.5c0-.6.4-1,1-1h16c.6,0,1,.4,1,1v-7.5c0-1.4-1.1-2.5-2.5-2.5ZM15,7.5h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M14,39v4" fill="none"/>   <path d="M34,39v4" fill="none"/>   <path d="M8,27c-1.2,0-2-0.8-2-2v-4c0-1.2 0.8-2,2-2s2,0.8,2,2v4c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M40,27c-1.2,0-2-0.8-2-2v-4c0-1.2 0.8-2,2-2s2,0.8,2,2v4c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <g>     <path d="M40,25H8c-1.2,0-2-0.8-2-2v13c0,2.8,2.2,5,5,5h26c2.8,0,5-2.2,5-5v-13c0,1.2-0.8,2-2,2ZM14,35c-1.2,0-2-0.8-2-2s0.8-2,2-2,2,0.8,2,2-0.8,2-2,2ZM34,35c-1.2,0-2-0.8-2-2s0.8-2,2-2,2,0.8,2,2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M37,3H11c-2.8,0-5,2.2-5,5v15c0-1.2 0.8-2,2-2h32c1.2,0,2,0.8,2,2v-15c0-2.8-2.2-5-5-5ZM30,15h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="8" y="5" width="32" height="34" rx="3"/><path d="M14 39L14 43"/><path d="M34 39L34 43"/><circle cx="34" cy="33" r="2"/><circle cx="14" cy="33" r="2"/><path d="M8 23H40"/><path d="M8 21L8 25"/><path d="M40 21L40 25"/><path d="M18 13H30"/>';
+    
   }
 
   return React.createElement('svg', {

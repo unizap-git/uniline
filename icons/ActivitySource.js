@@ -11,11 +11,14 @@ function ActivitySource(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M42 5H6V13H42V5Z" fill="__FILL_COLOR__"/><path d="M42 20H6V28H42V20Z" fill="__FILL_COLOR__"/><path d="M42 35H6V43H42V35Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M42 5H6V13H42V5Z"/><path d="M42 20H6V28H42V20Z"/><path d="M42 35H6V43H42V35Z"/>';
+    
   }
 
   return React.createElement('svg', {

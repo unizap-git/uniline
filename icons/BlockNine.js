@@ -11,11 +11,14 @@ function BlockNine(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M18 14H30V26H18V14Z" fill="__FILL_COLOR__"/><path d="M18 26H30V38H18V26Z" fill="__FILL_COLOR__"/><path d="M30 14H42V26H30V14Z" fill="__FILL_COLOR__"/><path d="M6 26H18V38H6V26Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M18 14H30V26H18V14Z"/><path d="M18 26H30V38H18V26Z"/><path d="M30 14H42V26H30V14Z"/><path d="M6 26H18V38H6V26Z"/>';
+    
   }
 
   return React.createElement('svg', {

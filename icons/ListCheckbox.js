@@ -11,11 +11,14 @@ function ListCheckbox(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M20 24H44H20Z" fill="__FILL_COLOR__"/><path d="M20 24H44"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 38H44H20Z" fill="__FILL_COLOR__"/><path d="M20 38H44"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 10H44H20Z" fill="__FILL_COLOR__"/><path d="M20 10H44"/><rect x="4" y="34" width="8" height="8" fill="__FILL_COLOR__"/><rect x="4" y="20" width="8" height="8" fill="__FILL_COLOR__"/><rect x="4" y="6" width="8" height="8" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M20 24H44H20Z"/><path d="M20 24H44"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 38H44H20Z"/><path d="M20 38H44"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 10H44H20Z"/><path d="M20 10H44"/><rect x="4" y="34" width="8" height="8"/><rect x="4" y="20" width="8" height="8"/><rect x="4" y="6" width="8" height="8"/>';
+    
   }
 
   return React.createElement('svg', {

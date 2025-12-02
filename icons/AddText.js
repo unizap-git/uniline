@@ -11,11 +11,14 @@ function AddText(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M4 8H32" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M28 21H44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M18 42L18 8" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M36 42L36 21" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 8H32"/><path d="M28 21H44"/><path d="M18 42L18 8"/><path d="M36 42L36 21"/>';
+    
   }
 
   return React.createElement('svg', {

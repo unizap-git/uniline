@@ -11,11 +11,14 @@ function ArrowCircleLeft(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM16.2,13.2h-6.6l2.8,2.8c.4.4.4,1,0,1.4s-.5.3-.7.3-.5,0-.7-.3l-4.5-4.5c0,0-.2-.2-.2-.3-.1-.2-.1-.5,0-.8,0-.1.1-.2.2-.3l4.5-4.5c.4-.4,1-.4,1.4,0s.4,1,0,1.4l-2.8,2.8h6.6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM32.4,26.4h-13.2l5.6,5.6c0.8 0.8 0.8,2,0,2.8s-1 0.6-1.4 0.6-1,0-1.4-0.6l-9-9c0,0-0.4-0.4-0.4-0.6-0.2-0.4-0.2-1,0-1.6,0-0.2 0.2-0.4 0.4-0.6l9-9c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8l-5.6,5.6h13.2c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M32.4917 24.5H14.4917"/><path d="M23.4917 15.5L14.4917 24.5L23.4917 33.5"/>';
+    
   }
 
   return React.createElement('svg', {

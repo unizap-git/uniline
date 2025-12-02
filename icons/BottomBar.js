@@ -11,11 +11,14 @@ function BottomBar(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M21,17H3c-.6,0-1-.4-1-1v3.5c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5v-3.5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v11.5c0-.6.4-1,1-1h18c.6,0,1,.4,1,1V4.5c0-1.4-1.1-2.5-2.5-2.5Z" fill="__FILL_COLOR__"/>   </g>   <path d="M3,18.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M21,18.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M42,34H6c-1.2,0-2-0.8-2-2v7c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5v-7c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M39,4H9c-2.8,0-5,2.2-5,5v23c0-1.2 0.8-2,2-2h36c1.2,0,2,0.8,2,2V9c0-2.8-2.2-5-5-5Z" fill="__FILL_COLOR__"/>   </g>   <path d="M6,37c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M42,37c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 32H42"/><path d="M6 29V35"/><path d="M42 29V35"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function GobletCracking(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16.5,22H6.5" fill="none"/>   <path d="M11.5,14v8" fill="none"/>   <path d="M16.3,1.4c-.2-.3-.5-.4-.8-.4H7.5c-.3,0-.6.2-.8.4,0,.1-2.2,3.1-2.2,6.6s3.1,7,7,7,7-3.1,7-7-2.1-6.5-2.2-6.6ZM13.4,5.8l-1,3c-.1.4-.5.7-.9.7s-.2,0-.3,0c-.5-.2-.8-.7-.6-1.3l.7-2-1-.2c-.3,0-.5-.2-.6-.5-.1-.2-.2-.5,0-.8l1-3c.2-.5.7-.8,1.3-.6.5.2.8.7.6,1.3l-.7,2,1,.2c.3,0,.5.2.6.5.1.2.2.5,0,.8Z" fill="__FILL_COLOR__"/>   <path d="M15.5,3H7.5c-.6,0-1-.4-1-1s.4-1,1-1h8c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M33,44H13" fill="none"/>   <path d="M23,28v16" fill="none"/>   <path d="M32.6,2.8c-0.4-0.6-1-0.8-1.6-0.8H15c-0.6,0-1.2 0.4-1.6 0.8,0,0.2-4.4,6.2-4.4,13.2s6.2,14,14,14,14-6.2,14-14-4.2-13-4.4-13.2ZM26.8,11.6l-2,6c-0.2 0.8-1 1.4-1.8 1.4s-0.4,0-0.6,0c-1-0.4-1.6-1.4-1.2-2.6l1.4-4-2-0.4c-0.6,0-1-0.4-1.2-1-0.2-0.4-0.4-1,0-1.6l2-6c0.4-1 1.4-1.6,2.6-1.2 1 0.4 1.6 1.4 1.2,2.6l-1.4,4,2,0.4c0.6,0,1 0.4 1.2 1 0.2 0.4 0.4 1,0,1.6Z" fill="__FILL_COLOR__"/>   <path d="M31,6H15c-1.2,0-2-0.8-2-2s0.8-2,2-2h16c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M33 44H23H13"/><path d="M23 28V44"/><path d="M35 16C35 22.5 29.6274 28 23 28C16.3726 28 11 22.6274 11 16C11 9.5 15 4 15 4H31C31 4 35 9.5 35 16Z"/><path d="M23 4L21 10L25 11L23 17"/><path d="M15 4H31"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Sunbath(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M11 36V40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M6 36L40 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30H24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 11L34 16" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 36V40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M44 10L29 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 19L44 28" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M11 36V40"/><path d="M6 36L40 36"/><path d="M8 30H24"/><path d="M37 11L34 16"/><path d="M35 36V40"/><path d="M44 10L29 36"/><path d="M39 19L44 28"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Average(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M4 4V44H44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 38C10 38 15.3125 4 27 4C38.6875 4 44 38 44 38" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 24L44 24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 4V44H44"/><path d="M10 38C10 38 15.3125 4 27 4C38.6875 4 44 38 44 38"/><path d="M10 24L44 24" stroke-dasharray="2 6"/>';
+    
   }
 
   return React.createElement('svg', {

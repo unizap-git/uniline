@@ -11,11 +11,14 @@ function Renault(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M30 4H18L8 24H17L22 14H26L31 24H40L30 4Z" fill="__FILL_COLOR__"/><path d="M30 44H18L8 24H17L22 34H26L31 24H40L30 44Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M30 4H18L8 24H17L22 14H26L31 24H40L30 4Z"/><path d="M30 44H18L8 24H17L22 34H26L31 24H40L30 44Z"/>';
+    
   }
 
   return React.createElement('svg', {

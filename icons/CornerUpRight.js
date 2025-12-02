@@ -11,11 +11,14 @@ function CornerUpRight(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M32 14L40 22L32 30" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 38V25C8 23.3431 9.34315 22 11 22H40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M32 14L40 22L32 30"/><path d="M8 38V25C8 23.3431 9.34315 22 11 22H40"/>';
+    
   }
 
   return React.createElement('svg', {

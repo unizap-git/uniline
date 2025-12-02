@@ -11,11 +11,14 @@ function School(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M6,10.5l-2.3.6c-.4.1-.7.5-.7,1v7.9c0,.6.4,1,1,1h2v-10.5ZM18,10.5l2.3.6c.4.1.7.5.7,1v7.9c0,.6-.4,1-1,1h-2v-10.5Z" fill="__FILL_COLOR__"/>   <path d="M12.6,3.2c-.3-.2-.8-.2-1.1,0l-6,4c-.5.3-.6.9-.3,1.4.3.5.9.6,1.4.3l1.4-1v13.1h8V7.9l1.4,1s0,0,0,0c.2,0,.3.1.5.1.3,0,.6-.2.8-.4.3-.5.2-1.1-.3-1.4,0,0-6-4-6-4ZM10,12c0-.6.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1h-2c-.6,0-1-.4-1-1ZM11,8c-.6,0-1,.4-1,1s.4,1,1,1h2c.6,0,1-.4,1-1s-.4-1-1-1h-2Z" fill="__FILL_COLOR__" fill-rule="evenodd"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M12,21l-4.6 1.2c-0.8 0.2-1.4 1-1.4,2v15.8c0,1.2 0.8,2,2,2h4v-21ZM36,21l4.6 1.2c0.8 0.2 1.4 1 1.4,2v15.8c0,1.2-0.8,2-2,2h-4v-21Z" fill="__FILL_COLOR__"/>   <path d="M25.2,6.4c-0.6-0.4-1.6-0.4-2.2,0l-12,8c-1 0.6-1.2 1.8-0.6,2.8 0.6 1 1.8 1.2,2.8 0.6l2.8-2v26.2h16V15.8l2.8,2s0,0,0,0c0.4,0,0.6 0.2 1 0.2 0.6,0,1.2-0.4 1.6-0.8 0.6-1 0.4-2.2-0.6-2.8,0,0-12-8-12-8ZM20,24c0-1.2 0.8-2,2-2h4c1.2,0,2,0.8,2,2s-0.8,2-2,2h-4c-1.2,0-2-0.8-2-2ZM22,16c-1.2,0-2,0.8-2,2s0.8,2,2,2h4c1.2,0,2-0.8,2-2s-0.8-2-2-2h-4Z" fill="__FILL_COLOR__" fill-rule="evenodd"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M14.9,42.1v-20.4l-9.1,2.5v17.8h9.1ZM14.9,42.1h18.1M14.9,42.1V11.9M33.1,42.1v-20.4l9.1,2.5v17.8h-9.1ZM33.1,42.1V11.9M37.6,14.9l-13.6-9.1-13.6,9.1M21.7,17.2h4.5M21.7,24h4.5"/>';
+    
   }
 
   return React.createElement('svg', {

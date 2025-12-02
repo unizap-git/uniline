@@ -11,11 +11,14 @@ function Aquarius(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M4 20L14 8L20 17L28 8L35 19L44 9.04348" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 40L14 28L20 37L28 28L35 39L44 29.0435" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 20L14 8L20 17L28 8L35 19L44 9.04348"/><path d="M4 40L14 28L20 37L28 28L35 39L44 29.0435"/>';
+    
   }
 
   return React.createElement('svg', {

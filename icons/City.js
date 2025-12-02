@@ -11,11 +11,14 @@ function City(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M2,21h20" fill="none"/>   <path d="M19,1h-10c-1.1,0-2,.9-2,2v9h-2c-1.1,0-2,.9-2,2v6c0,1.1.9,2,2,2h2c.4,0,.7-.1,1-.3.3.2.6.3,1,.3h10c1.1,0,2-.9,2-2V3c0-1.1-.9-2-2-2ZM6.5,18h-.5c-.6,0-1-.4-1-1s.4-1,1-1h.5c.6,0,1,.4,1,1s-.4,1-1,1ZM13,10.5h-2v-2h2v2ZM13,7h-2v-2h2v2ZM17,17.5h-2v-2h2v2ZM17,14h-2v-2h2v2ZM17,10.5h-2v-2h2v2ZM17,7h-2v-2h2v2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4,42h40" fill="none"/>   <path d="M38,2h-20c-2.2,0-4,1.8-4,4v18h-4c-2.2,0-4,1.8-4,4v12c0,2.2 1.8,4,4,4h4c0.8,0,1.4-0.2,2-0.6 0.6 0.4 1.2 0.6,2,0.6h20c2.2,0,4-1.8,4-4V6c0-2.2-1.8-4-4-4ZM13,36h-1c-1.2,0-2-0.8-2-2s0.8-2,2-2h1c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM26,21h-4v-4h4v4ZM26,14h-4v-4h4v4ZM34,35h-4v-4h4v4ZM34,28h-4v-4h4v4ZM34,21h-4v-4h4v4ZM34,14h-4v-4h4v4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 42H44"/><rect x="8" y="26" width="8" height="16" rx="2"/><path d="M12 34H13"/><rect x="16" y="4" width="24" height="38" rx="2"/><rect x="22" y="10" width="4" height="4"/><rect x="30" y="10" width="4" height="4"/><rect x="22" y="17" width="4" height="4"/><rect x="30" y="17" width="4" height="4"/><rect x="30" y="24" width="4" height="4"/><rect x="30" y="31" width="4" height="4"/>';
+    
   }
 
   return React.createElement('svg', {

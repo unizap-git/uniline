@@ -11,11 +11,14 @@ function DataServer(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M22,17H2c-.6,0-1-.4-1-1v4.5c0,1.4,1.1,2.5,2.5,2.5h17c1.4,0,2.5-1.1,2.5-2.5v-4.5c0,.6-.4,1-1,1ZM5.5,20h-.5c-.6,0-1-.4-1-1s.4-1,1-1h.5c.6,0,1,.4,1,1s-.4,1-1,1ZM19,20h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M20.5,1H3.5c-1.4,0-2.5,1.1-2.5,2.5v12.5c0-.6.4-1,1-1h20c.6,0,1,.4,1,1V3.5c0-1.4-1.1-2.5-2.5-2.5Z" fill="__FILL_COLOR__"/>   </g>   <path d="M22,19.5c-.6,0-1-.4-1-1v-5c0-.6.4-1,1-1s1,.4,1,1v5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M2,19.5c-.6,0-1-.4-1-1v-5c0-.6.4-1,1-1s1,.4,1,1v5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M44,34H4c-1.2,0-2-0.8-2-2v9c0,2.8,2.2,5,5,5h34c2.8,0,5-2.2,5-5v-9c0,1.2-0.8,2-2,2ZM11,40h-1c-1.2,0-2-0.8-2-2s0.8-2,2-2h1c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM38,40h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M41,2H7c-2.8,0-5,2.2-5,5v25c0-1.2 0.8-2,2-2h40c1.2,0,2,0.8,2,2V7c0-2.8-2.2-5-5-5Z" fill="__FILL_COLOR__"/>   </g>   <path d="M44,39c-1.2,0-2-0.8-2-2v-10c0-1.2 0.8-2,2-2s2,0.8,2,2v10c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M4,39c-1.2,0-2-0.8-2-2v-10c0-1.2 0.8-2,2-2s2,0.8,2,2v10c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M41 4H7C5.34315 4 4 5.34315 4 7V41C4 42.6569 5.34315 44 7 44H41C42.6569 44 44 42.6569 44 41V7C44 5.34315 42.6569 4 41 4Z"/><path d="M4 32H44"/><path d="M10 38H11"/><path d="M26 38H38"/><path d="M44 37V27"/><path d="M4 37V27"/>';
+    
   }
 
   return React.createElement('svg', {

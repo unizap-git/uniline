@@ -11,11 +11,14 @@ function FlipCamera(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M18,4.5h-1.9l-.7-1.4c-.2-.3-.5-.6-.9-.6h-5c-.4,0-.7.2-.9.6l-.7,1.4h-1.9c-.6,0-1,.4-1,1v8c0,.6.4,1,1,1h12c.6,0,1-.4,1-1V5.5c0-.6-.4-1-1-1ZM12,12c-1.7,0-3-1.3-3-3s1.3-3,3-3,3,1.3,3,3-1.3,3-3,3Z" fill="__FILL_COLOR__"/>   <path d="M12,19c-5.5,0-10-2.2-10-5s.3-1.4.8-2M12,19l-2-2M12,19l-2,2" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M16,18.6c3.5-.8,6-2.5,6-4.6s-.3-1.4-.8-2" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M36,9h-3.8l-1.4-2.8c-0.4-0.6-1-1.2-1.8-1.2h-10c-0.8,0-1.4 0.4-1.8 1.2l-1.4,2.8h-3.8c-1.2,0-2,0.8-2,2v16c0,1.2 0.8,2,2,2h24c1.2,0,2-0.8,2-2V11c0-1.2-0.8-2-2-2ZM24,24c-3.4,0-6-2.6-6-6s2.6-6,6-6,6,2.6,6,6-2.6,6-6,6Z" fill="__FILL_COLOR__"/>   <path d="M24,38c-11,0-20-4.4-20-10s0.6-2.8 1.6-4M24,38l-4-4M24,38l-4,4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M32,37.2c7-1.6,12-5,12-9.2s-0.6-2.8-1.6-4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M12 11H17L19 7H29L31 11H36V27H12V11Z"/><circle cx="24" cy="18" r="4"/><path d="M24 38C12.9543 38 4 33.5228 4 28C4 26.5778 4.59379 25.2249 5.66417 24M24 38L20 34M24 38L20 42"/><path d="M32 37.1679C39.0636 35.6248 44 32.1006 44 28C44 26.5778 43.4062 25.2249 42.3358 24"/>';
+    
   }
 
   return React.createElement('svg', {

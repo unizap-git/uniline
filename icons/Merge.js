@@ -11,11 +11,14 @@ function Merge(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<rect x="4" y="24" width="20" height="22" rx="2" transform="rotate(-45 4 24)" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="24" width="20" height="20" rx="2" transform="rotate(-45 16 24)" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="24" width="20" height="22" rx="2" transform="rotate(-45 4 24)"/><rect x="16" y="24" width="20" height="20" rx="2" transform="rotate(-45 16 24)"/>';
+    
   }
 
   return React.createElement('svg', {

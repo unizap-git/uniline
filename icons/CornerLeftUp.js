@@ -11,11 +11,14 @@ function CornerLeftUp(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M12 16L20 8L28 16" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 40H23C21.3431 40 20 38.6569 20 37V8" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M12 16L20 8L28 16"/><path d="M36 40H23C21.3431 40 20 38.6569 20 37V8"/>';
+    
   }
 
   return React.createElement('svg', {

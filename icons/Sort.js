@@ -11,11 +11,14 @@ function Sort(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M24 42L15 29H33L24 42Z" fill="__FILL_COLOR__"/><path d="M24 6L15 19H33L24 6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 42L15 29H33L24 42Z"/><path d="M24 6L15 19H33L24 6Z"/>';
+    
   }
 
   return React.createElement('svg', {

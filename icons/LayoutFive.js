@@ -11,11 +11,14 @@ function LayoutFive(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M3,10.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M21,10.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <g>     <path d="M21,16h-11.5v5c0,.6-.4,1-1,1h11c1.4,0,2.5-1.1,2.5-2.5v-4.5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M21,9h-11.5v5h11.5c.6,0,1,.4,1,1v-7c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M7.5,21v-12H3c-.6,0-1-.4-1-1v11.5c0,1.4,1.1,2.5,2.5,2.5h4c-.6,0-1-.4-1-1Z" fill="__FILL_COLOR__"/>     <path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v3.5c0-.6.4-1,1-1h18c.6,0,1,.4,1,1v-3.5c0-1.4-1.1-2.5-2.5-2.5Z" fill="__FILL_COLOR__"/>   </g>   <path d="M10,22h-3c-.6,0-1-.4-1-1s.4-1,1-1h3c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M21,17.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M6,21c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M42,21c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <g>     <path d="M42,32h-23v10c0,1.2-0.8,2-2,2h22c2.8,0,5-2.2,5-5v-9c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M42,18h-23v10h23c1.2,0,2,0.8,2,2v-14c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M15,42v-24H6c-1.2,0-2-0.8-2-2v23c0,2.8,2.2,5,5,5h8c-1.2,0-2-0.8-2-2Z" fill="__FILL_COLOR__"/>     <path d="M39,4H9c-2.8,0-5,2.2-5,5v7c0-1.2 0.8-2,2-2h36c1.2,0,2,0.8,2,2v-7c0-2.8-2.2-5-5-5Z" fill="__FILL_COLOR__"/>   </g>   <path d="M20,44h-6c-1.2,0-2-0.8-2-2s0.8-2,2-2h6c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M42,35c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 16H42"/><path d="M6 13V19"/><path d="M42 13V19"/><path d="M17 30L42 30"/><path d="M17 16V42"/><path d="M14 42H20"/><path d="M42 27V33"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function ElectronicLocksClose(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<path d="M9,10v-3c0-1.8,1.3-3,3-3s3,1.2,3,3v3" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M17,9H7c-1.1,0-2,.9-2,2v7c0,1.1.9,2,2,2h10c1.1,0,2-.9,2-2v-7c0-1.1-.9-2-2-2ZM13,15c0,.6-.4,1-1,1s-1-.4-1-1v-1c0-.6.4-1,1-1s1,.4,1,1v1Z" fill="__FILL_COLOR__"/>   <path d="M3,9v6" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M21,9v6" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M18,20v-6c0-3.6,2.6-6,6-6s6,2.4,6,6v6" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M34,18H14c-2.2,0-4,1.8-4,4v14c0,2.2 1.8,4,4,4h20c2.2,0,4-1.8,4-4v-14c0-2.2-1.8-4-4-4ZM26,30c0,1.2-0.8,2-2,2s-2-0.8-2-2v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2Z" fill="__FILL_COLOR__"/>   <path d="M6,18v12" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M42,18v12" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="12" y="20" width="24" height="18" rx="2"/><path d="M18 20V14C18 10.3181 20.6863 8 24 8C27.3137 8 30 10.3181 30 14V20"/><path d="M24 28V30"/><path d="M6 18V30"/><path d="M42 18V30"/>';
+    
   }
 
   return React.createElement('svg', {

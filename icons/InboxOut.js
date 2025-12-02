@@ -11,11 +11,14 @@ function InboxOut(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M4 30L9 6H39L44 30" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 30H14.9091L16.7273 36H31.2727L33.0909 30H44V43H4V30Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M18 20L24 14L30 20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26V14" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 30L9 6H39L44 30"/><path d="M4 30H14.9091L16.7273 36H31.2727L33.0909 30H44V43H4V30Z"/><path d="M18 20L24 14L30 20"/><path d="M24 26V14"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Bitcoin(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M14.5,13h-3.5v2h3.5c.6,0,1-.4,1-1s-.4-1-1-1Z" fill="__FILL_COLOR__"/>   <path d="M14.5,10c0-.6-.4-1-1-1h-2.5v2h2.5c.6,0,1-.4,1-1Z" fill="__FILL_COLOR__"/>   <path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM14.5,17h-1v1c0,.6-.4,1-1,1s-1-.4-1-1v-1h-.5v1c0,.6-.4,1-1,1s-1-.4-1-1v-1h-1c-.6,0-1-.4-1-1s.4-1,1-1h1v-6h-1c-.6,0-1-.4-1-1s.4-1,1-1h1v-1c0-.6.4-1,1-1s1,.4,1,1v1h.5v-1c0-.6.4-1,1-1s1,.4,1,1v1c1.7,0,3,1.3,3,3s-.2,1-.4,1.5c.8.5,1.4,1.5,1.4,2.5,0,1.7-1.3,3-3,3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M29,26h-7v4h7c1.2,0,2-0.8,2-2s-0.8-2-2-2Z" fill="__FILL_COLOR__"/>   <path d="M29,20c0-1.2-0.8-2-2-2h-5v4h5c1.2,0,2-0.8,2-2Z" fill="__FILL_COLOR__"/>   <path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM29,34h-2v2c0,1.2-0.8,2-2,2s-2-0.8-2-2v-2h-1v2c0,1.2-0.8,2-2,2s-2-0.8-2-2v-2h-2c-1.2,0-2-0.8-2-2s0.8-2,2-2h2v-12h-2c-1.2,0-2-0.8-2-2s0.8-2,2-2h2v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2h1v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2c3.4,0,6,2.6,6,6s-0.4,2-0.8,3c1.6 1,2.8,3,2.8,5,0,3.4-2.6,6-6,6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="24" r="20"/><path d="M20 16H25H27C29.2091 16 31 17.7909 31 20C31 22.2091 29.2091 24 27 24H20V16Z"/><path d="M20 16V24H27C29.2091 24 31 22.2091 31 20V20C31 17.7909 29.2091 16 27 16H25M20 16H16M20 16V12M20 16H25M25 16V12"/><path d="M20 24H29C31.2091 24 33 25.7909 33 28C33 30.2091 31.2091 32 29 32H25H20V24Z"/><path d="M20 32V24H29C31.2091 24 33 25.7909 33 28V28C33 30.2091 31.2091 32 29 32H25M20 32V36M20 32H16H25M20 32H25M25 32V36"/>';
+    
   }
 
   return React.createElement('svg', {

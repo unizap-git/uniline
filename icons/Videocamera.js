@@ -11,11 +11,14 @@ function Videocamera(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<rect x="4" y="11" width="32" height="26" rx="2" stroke="__STROKE_COLOR__" stroke-width="4"/><circle cx="20" cy="24" r="6" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 29L44 33V15L36 19" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="11" width="32" height="26" rx="2"/><circle cx="20" cy="24" r="6"/><path d="M36 29L44 33V15L36 19"/>';
+    
   }
 
   return React.createElement('svg', {

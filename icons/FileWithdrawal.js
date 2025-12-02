@@ -11,11 +11,14 @@ function FileWithdrawal(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M15,2l5,5" fill="none"/>   <path d="M20,6h-4V2c0-.6-.4-1-1-1H5c-1.1,0-2,.9-2,2v18c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-.6-.4-1-1-1ZM17,15c0,.6-.4,1-1,1h-5.6l.8.8c.4.4.4,1,0,1.4s-.5.3-.7.3-.5,0-.7-.3l-2.5-2.5c0,0-.2-.2-.2-.3-.1-.2-.1-.5,0-.8,0-.1.1-.2.2-.3l2.5-2.5c.4-.4,1-.4,1.4,0s.4,1,0,1.4l-.8.8h4.6v-3c0-.6.4-1,1-1s1,.4,1,1v4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M30,4l10,10" fill="none"/>   <path d="M40,12h-8V4c0-1.2-0.8-2-2-2H10c-2.2,0-4,1.8-4,4v36c0,2.2 1.8,4,4,4h28c2.2,0,4-1.8,4-4V14c0-1.2-0.8-2-2-2ZM34,30c0,1.2-0.8,2-2,2h-11.2l1.6 1.6c0.8 0.8 0.8,2,0,2.8s-1 0.6-1.4 0.6-1,0-1.4-0.6l-5-5c0,0-0.4-0.4-0.4-0.6-0.2-0.4-0.2-1,0-1.6,0-0.2 0.2-0.4 0.4-0.6l5-5c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8l-1.6 1.6h9.2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M10 44H38C39.1046 44 40 43.1046 40 42V14H30V4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44Z"/><path d="M30 4L40 14"/><path d="M21 25L16 30L21 35"/><path d="M16 30H32V22"/>';
+    
   }
 
   return React.createElement('svg', {

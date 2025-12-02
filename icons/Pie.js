@@ -11,11 +11,14 @@ function Pie(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<circle cx="24" cy="24" r="20" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4C26.5207 4 29.0188 4.47652 31.3625 5.40447L24 24V4Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="24" r="20"/><path d="M24 4C26.5207 4 29.0188 4.47652 31.3625 5.40447L24 24V4Z"/>';
+    
   }
 
   return React.createElement('svg', {

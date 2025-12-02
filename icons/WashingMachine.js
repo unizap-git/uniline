@@ -11,11 +11,14 @@ function WashingMachine(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<rect x="8.77783" y="4" width="32" height="40" rx="2"/><path d="M8.77783 15.5H40.7778"/><circle cx="28.7778" cy="10" r="2" fill="__FILL_COLOR__"/><circle cx="34.7778" cy="10" r="2" fill="__FILL_COLOR__"/><circle cx="24.7778" cy="30" r="7" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="8.77783" y="4" width="32" height="40" rx="2"/><path d="M8.77783 15.5H40.7778"/><circle cx="28.7778" cy="10" r="2"/><circle cx="34.7778" cy="10" r="2"/><circle cx="24.7778" cy="30" r="7"/>';
+    
   }
 
   return React.createElement('svg', {

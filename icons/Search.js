@@ -11,11 +11,14 @@ function Search(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M10.5,1C5.3,1,1,5.3,1,10.5s4.3,9.5,9.5,9.5,9.5-4.3,9.5-9.5S15.7,1,10.5,1ZM14,7.9c-.2.2-.5.3-.7.3s-.5,0-.7-.3c-1.1-1.1-3.1-1.1-4.2,0s-1,.4-1.4,0-.4-1,0-1.4c.9-.9,2.2-1.5,3.5-1.5s2.6.5,3.5,1.5.4,1,0,1.4Z" fill="__FILL_COLOR__"/>   <path d="M16.6,16.6l4.2,4.2" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M21,2C10.6,2,2,10.6,2,21s8.6,19,19,19,19-8.6,19-19S31.4,2,21,2ZM28,15.8c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6c-2.2-2.2-6.2-2.2-8.4,0s-2,0.8-2.8,0-0.8-2,0-2.8c1.8-1.8,4.4-3,7-3s5.2 1,7,3 0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>   <path d="M33.2,33.2l8.4,8.4" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z"/><path d="M26.657 14.3431C25.2093 12.8954 23.2093 12 21.0001 12C18.791 12 16.791 12.8954 15.3433 14.3431"/><path d="M33.2216 33.2217L41.7069 41.707"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Appointment(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<circle cx="12" cy="5.5" r="3.5" fill="__FILL_COLOR__"/>   <path d="M2,20.5c0-4.4,4-8,9-8" fill="none"/>   <path d="M17,11.5c-3,0-5.5,2.5-5.5,5.5s2.5,5.5,5.5,5.5,5.5-2.5,5.5-5.5-2.5-5.5-5.5-5.5ZM18.5,18.5h-2c-.6,0-1-.4-1-1v-2c0-.6.4-1,1-1s1,.4,1,1v1h1c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<circle cx="24" cy="11" r="7" fill="__FILL_COLOR__"/>   <path d="M4,41c0-8.8,8-16,18-16" fill="none"/>   <path d="M34,23c-6,0-11,5-11,11s5,11,11,11,11-5,11-11-5-11-11-11ZM37,37h-4c-1.2,0-2-0.8-2-2v-4c0-1.2 0.8-2,2-2s2,0.8,2,2v2h2c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="11" r="7"/><path d="M4 41C4 32.1634 12.0589 25 22 25"/><circle cx="34" cy="34" r="9"/><path d="M33 31V35H37"/>';
+    
   }
 
   return React.createElement('svg', {

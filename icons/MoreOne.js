@@ -11,11 +11,14 @@ function MoreOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<circle cx="24" cy="12" r="3" fill="__FILL_COLOR__"/><circle cx="24" cy="24" r="3" fill="__FILL_COLOR__"/><circle cx="24" cy="35" r="3" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="12" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="35" r="3"/>';
+    
   }
 
   return React.createElement('svg', {

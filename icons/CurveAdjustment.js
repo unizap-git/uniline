@@ -11,11 +11,14 @@ function CurveAdjustment(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M22,1H2c-.6,0-1,.4-1,1v20c0,.6.4,1,1,1h20c.6,0,1-.4,1-1V2c0-.6-.4-1-1-1ZM19,6c-2.8,0-4.8,2.1-6,6.3-1.5,5.1-4.2,7.7-8,7.7s-1-.4-1-1,.4-1,1-1c2.8,0,4.8-2.1,6-6.3,1.5-5.1,4.2-7.7,8-7.7s1,.4,1,1-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44,2H4c-1.2,0-2,0.8-2,2v40c0,1.2 0.8,2,2,2h40c1.2,0,2-0.8,2-2V4c0-1.2-0.8-2-2-2ZM38,12c-5.6,0-9.6,4.2-12,12.6-3,10.2-8.4,15.4-16,15.4s-2-0.8-2-2,0.8-2,2-2c5.6,0,9.6-4.2,12-12.6,3-10.2,8.4-15.4,16-15.4s2,0.8,2,2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M44 4H4V44H44V4Z"/><path d="M38 10C32 10 27 14 24 24C21 34 16 38 10 38"/>';
+    
   }
 
   return React.createElement('svg', {

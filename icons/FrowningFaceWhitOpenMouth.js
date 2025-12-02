@@ -11,11 +11,14 @@ function FrowningFaceWhitOpenMouth(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM7.5,10c0-.6.4-1,1-1s1,.4,1,1v.5c0,.6-.4,1-1,1s-1-.4-1-1v-.5ZM16.4,17c-.2.3-.5.5-.9.5h-7c-.3,0-.7-.2-.9-.5s-.2-.7,0-1,1.3-2.6,4.4-2.6,4.3,2.4,4.4,2.6c.2.3.1.7,0,1ZM16.5,10.5c0,.6-.4,1-1,1s-1-.4-1-1v-.5c0-.6.4-1,1-1s1,.4,1,1v.5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM15,20c0-1.2 0.8-2,2-2s2,0.8,2,2v1c0,1.2-0.8,2-2,2s-2-0.8-2-2v-1ZM32.8,34c-0.4 0.6-1 1-1.8 1h-14c-0.6,0-1.4-0.4-1.8-1s-0.4-1.4,0-2,2.6-5.2,8.8-5.2,8.6,4.8,8.8,5.2c0.4 0.6 0.2 1.4,0,2ZM33,21c0,1.2-0.8,2-2,2s-2-0.8-2-2v-1c0-1.2 0.8-2,2-2s2,0.8,2,2v1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M24 29C29 29 31 33 31 33H17C17 33 19 29 24 29Z"/><path d="M31 20V21"/><path d="M17 20V21"/>';
+    
   }
 
   return React.createElement('svg', {

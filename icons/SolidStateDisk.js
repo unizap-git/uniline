@@ -11,11 +11,14 @@ function SolidStateDisk(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M2,14.5L4.5,2.5h15l2.5,12" fill="none"/>   <path d="M22,13.5H2c-.6,0-1,.4-1,1v6.5c0,.6.4,1,1,1h20c.6,0,1-.4,1-1v-6.5c0-.6-.4-1-1-1ZM13.5,18.8H5c-.6,0-1-.4-1-1s.4-1,1-1h8.5c.6,0,1,.4,1,1s-.4,1-1,1ZM17.8,19c-.7,0-1.2-.6-1.2-1.2s.6-1.2,1.2-1.2,1.2.6,1.2,1.2-.6,1.2-1.2,1.2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4,29L9,5h30l5,24" fill="none"/>   <path d="M44,27H4c-1.2,0-2,0.8-2,2v13c0,1.2 0.8,2,2,2h40c1.2,0,2-0.8,2-2v-13c0-1.2-0.8-2-2-2ZM27,37.6H10c-1.2,0-2-0.8-2-2s0.8-2,2-2h17c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM35.6,38c-1.4,0-2.4-1.2-2.4-2.4s1.2-2.4,2.4-2.4,2.4 1.2,2.4,2.4-1.2,2.4-2.4,2.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M44 29H4V42H44V29Z"/><path d="M35.5 38C36.8807 38 38 36.8807 38 35.5C38 34.1193 36.8807 33 35.5 33C34.1193 33 33 34.1193 33 35.5C33 36.8807 34.1193 38 35.5 38Z"/><path d="M4 28.9998L9.03837 4.99902H39.0205L44 28.9998"/><path d="M10 35.5H27"/>';
+    
   }
 
   return React.createElement('svg', {

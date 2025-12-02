@@ -11,11 +11,14 @@ function ExpandUp(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v3.5c0-.6.4-1,1-1h18c.6,0,1,.4,1,1v-3.5c0-1.4-1.1-2.5-2.5-2.5Z" fill="__FILL_COLOR__"/>     <path d="M21,9H3c-.6,0-1-.4-1-1v11.5c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5v-11.5c0,.6-.4,1-1,1ZM14.7,16.7c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-1.3-1.3-1.3,1.3c-.4.4-1,.4-1.4,0s-.4-1,0-1.4l2-2c.4-.4,1-.4,1.4,0l2,2c.4.4.4,1,0,1.4Z" fill="__FILL_COLOR__"/>   </g>   <path d="M3,12c-.6,0-1-.4-1-1v-6c0-.6.4-1,1-1s1,.4,1,1v6c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M21,12c-.6,0-1-.4-1-1v-6c0-.6.4-1,1-1s1,.4,1,1v6c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M39,4H9c-2.8,0-5,2.2-5,5v7c0-1.2 0.8-2,2-2h36c1.2,0,2,0.8,2,2v-7c0-2.8-2.2-5-5-5Z" fill="__FILL_COLOR__"/>     <path d="M42,18H6c-1.2,0-2-0.8-2-2v23c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5v-23c0,1.2-0.8,2-2,2ZM29.4,33.4c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-2.6-2.6-2.6,2.6c-0.8 0.8-2,0.8-2.8,0s-0.8-2,0-2.8l4-4c0.8-0.8,2-0.8,2.8,0l4,4c0.8 0.8 0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>   </g>   <path d="M6,24c-1.2,0-2-0.8-2-2v-12c0-1.2 0.8-2,2-2s2,0.8,2,2v12c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M42,24c-1.2,0-2-0.8-2-2v-12c0-1.2 0.8-2,2-2s2,0.8,2,2v12c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 16H42"/><path d="M20 32L24 28L28 32"/><path d="M6 10V22"/><path d="M42 10V22"/>';
+    
   }
 
   return React.createElement('svg', {

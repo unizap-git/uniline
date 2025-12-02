@@ -11,11 +11,14 @@ function TwoDimensionalCode(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M20 6H6V20H20V6Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M20 28H6V42H20V28Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M42 6H28V20H42V6Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M29 28V42" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M41 28V42" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M20 6H6V20H20V6Z"/><path d="M20 28H6V42H20V28Z"/><path d="M42 6H28V20H42V6Z"/><path d="M29 28V42"/><path d="M41 28V42"/>';
+    
   }
 
   return React.createElement('svg', {

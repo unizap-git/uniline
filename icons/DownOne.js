@@ -11,11 +11,14 @@ function DownOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M36 19L24 31L12 19H36Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M36 19L24 31L12 19H36Z"/>';
+    
   }
 
   return React.createElement('svg', {

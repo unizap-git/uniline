@@ -11,11 +11,14 @@ function LockOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M15.5,9v-3.5c0-1.9-1.6-3.5-3.5-3.5h0c-1.9,0-3.5,1.6-3.5,3.5v3.5" fill="none"/>   <path d="M12,7c-4.4,0-8,3.6-8,8s3.6,8,8,8,8-3.6,8-8-3.6-8-8-8ZM13,17c0,.6-.4,1-1,1s-1-.4-1-1v-4c0-.6.4-1,1-1s1,.4,1,1v4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M31,18v-7c0-3.8-3.2-7-7-7h0c-3.8,0-7,3.2-7,7v7" fill="none"/>   <path d="M24,14c-8.8,0-16,7.2-16,16s7.2,16,16,16,16-7.2,16-16-7.2-16-16-16ZM26,34c0,1.2-0.8,2-2,2s-2-0.8-2-2v-8c0-1.2 0.8-2,2-2s2,0.8,2,2v8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="30" r="14"/><path d="M31 18V11C31 7.13401 27.866 4 24 4V4C20.134 4 17 7.13401 17 11V18"/><path d="M24 26L24 34"/>';
+    
   }
 
   return React.createElement('svg', {

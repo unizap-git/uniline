@@ -11,11 +11,14 @@ function DataArrival(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M21,2h-6c-.4,0-.8.2-.9.6-.7,1.6-1.5,1.8-2.1,1.8s-1.4-.2-2.1-1.8c-.2-.4-.5-.6-.9-.6H3c-.6,0-1,.4-1,1v18c0,.6.4,1,1,1h18c.6,0,1-.4,1-1V3c0-.6-.4-1-1-1ZM17.2,9.7l-6,6c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-3-3c-.4-.4-.4-1,0-1.4s1-.4,1.4,0l2.3,2.3,5.3-5.3c.4-.4,1-.4,1.4,0s.4,1,0,1.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42,4h-12c-0.8,0-1.6 0.4-1.8 1.2-1.4,3.2-3,3.6-4.2,3.6s-2.8-0.4-4.2-3.6c-0.4-0.8-1-1.2-1.8-1.2H6c-1.2,0-2,0.8-2,2v36c0,1.2 0.8,2,2,2h36c1.2,0,2-0.8,2-2V6c0-1.2-0.8-2-2-2ZM34.4,19.4l-12,12c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-6-6c-0.8-0.8-0.8-2,0-2.8s2-0.8,2.8,0l4.6,4.6,10.6-10.6c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M6 42H42V6H32H30C28.6758 9.15854 26.6758 10.7378 24 10.7378C21.3242 10.7378 19.3242 9.15854 18 6H16H6V42Z"/><path d="M15 24L21 30L33 18"/>';
+    
   }
 
   return React.createElement('svg', {

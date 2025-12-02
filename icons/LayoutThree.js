@@ -11,11 +11,14 @@ function LayoutThree(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M21,12H3c-.6,0-1-.4-1-1v8.5c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5v-8.5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M19.5,2h-5c.6,0,1,.4,1,1v7h5.5c.6,0,1,.4,1,1v-6.5c0-1.4-1.1-2.5-2.5-2.5Z" fill="__FILL_COLOR__"/>     <path d="M3,10h10.5V3c0-.6.4-1,1-1H4.5c-1.4,0-2.5,1.1-2.5,2.5v6.5c0-.6.4-1,1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M13,3h3" fill="none"/>   <path d="M3,13.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M21,13.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M42,24H6c-1.2,0-2-0.8-2-2v17c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5v-17c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M39,4h-10c1.2,0,2,0.8,2,2v14h11c1.2,0,2,0.8,2,2v-13c0-2.8-2.2-5-5-5Z" fill="__FILL_COLOR__"/>     <path d="M6,20h21V6c0-1.2 0.8-2,2-2H9c-2.8,0-5,2.2-5,5v13c0-1.2 0.8-2,2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M26,6h6" fill="none"/>   <path d="M6,27c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M42,27c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 22L42 22"/><path d="M29 22V6"/><path d="M26 6H32"/><path d="M6 19V25"/><path d="M42 19V25"/>';
+    
   }
 
   return React.createElement('svg', {

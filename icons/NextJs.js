@@ -11,11 +11,14 @@ function NextJs(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,.7C5.7.7.7,5.7.7,12s5.1,11.3,11.3,11.3,11.3-5.1,11.3-11.3S18.3.7,12,.7ZM15.1,7.5h1.5v6h-1.5v-6ZM18.2,21.4l-9.2-12v7.1h-1.5V7.5h1.9l10.1,13c-.4.3-.8.6-1.2.9h0Z" fill="__FILL_COLOR__" fill-rule="evenodd"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,1.4C11.4 1.4 1.4,11.4 1.4,24s10.2,22.6,22.6,22.6,22.6-10.2,22.6-22.6S36.6 1.4,24,1.4ZM30.2,15h3v12h-3v-12ZM36.4,42.8l-18.4-24v14.2h-3V15h3.8l20.2,26c-0.8 0.6-1.6 1.2-2.4 1.8h0Z" fill="__FILL_COLOR__" fill-rule="evenodd"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<polyline points="17.8 31.2 17.8 15.8 35 38.4"/>   <line x1="30.3" y1="26.1" x2="30.3" y2="15.8" stroke-miterlimit="10"/>   <circle cx="24" cy="24" r="18.1" stroke-miterlimit="10"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -97,7 +97,7 @@ function processSvgContent(svgString, isSolid = false) {
 }
 
 // Generate component template with embedded SVG
-function generateComponent(componentName, outlineSvg, solidSvg, viewBox, isStrokeBased) {
+function generateComponent(componentName, outlineSvg, solidSvg, outlineViewBox, solidViewBox, isStrokeBased) {
   // Escape backticks, quotes, ${}, and newlines in SVG content
   const escapeSvg = (svg) => svg.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/`/g, '\\`').replace(/\$/g, '\\$').replace(/\n/g, ' ').replace(/\r/g, '');
 
@@ -106,6 +106,9 @@ function generateComponent(componentName, outlineSvg, solidSvg, viewBox, isStrok
 
   // Use a different variable name if component is named 'React' to avoid conflicts
   const reactVarName = componentName === 'React' ? 'ReactLib' : 'React';
+
+  // Check if viewBox differs between outline and solid
+  const hasDifferentViewBox = outlineViewBox !== solidViewBox;
 
   // Generate different code based on whether the solid icon is stroke-based
   if (isStrokeBased) {
@@ -123,18 +126,21 @@ function ${componentName}(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  ${hasDifferentViewBox ? `var viewBox;` : ''}
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '${solidSvgEscaped}'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    ${hasDifferentViewBox ? `viewBox = '${solidViewBox}';` : ''}
   } else {
     svgContent = '${outlineSvgEscaped}';
+    ${hasDifferentViewBox ? `viewBox = '${outlineViewBox}';` : ''}
   }
 
   return ${reactVarName}.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
-    viewBox: '${viewBox}',
+    viewBox: ${hasDifferentViewBox ? 'viewBox' : `'${outlineViewBox}'`},
     fill: 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
@@ -163,18 +169,21 @@ function ${componentName}(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  ${hasDifferentViewBox ? `var viewBox;` : ''}
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '${solidSvgEscaped}'.replace(/__FILL_COLOR__/g, color);
+    ${hasDifferentViewBox ? `viewBox = '${solidViewBox}';` : ''}
   } else {
     svgContent = '${outlineSvgEscaped}';
+    ${hasDifferentViewBox ? `viewBox = '${outlineViewBox}';` : ''}
   }
 
   return ${reactVarName}.createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
     width: size,
     height: size,
-    viewBox: '${viewBox}',
+    viewBox: ${hasDifferentViewBox ? 'viewBox' : `'${outlineViewBox}'`},
     fill: fill ? undefined : 'none',
     stroke: fill ? undefined : color,
     strokeWidth: fill ? undefined : strokeWidth,
@@ -231,15 +240,15 @@ uniqueIcons.forEach((icon) => {
   const { componentName, outline, solid } = icon;
 
   // Process outline and solid SVG content
-  const { innerContent: outlineSvg, viewBox } = processSvgContent(outline, false);
-  const { innerContent: solidSvg, isStrokeBased } = processSvgContent(solid, true);
+  const { innerContent: outlineSvg, viewBox: outlineViewBox } = processSvgContent(outline, false);
+  const { innerContent: solidSvg, viewBox: solidViewBox, isStrokeBased } = processSvgContent(solid, true);
 
   if (!outlineSvg) {
     console.warn(`Skipping ${componentName}: no outline SVG content`);
     return;
   }
 
-  const componentCode = generateComponent(componentName, outlineSvg, solidSvg, viewBox, isStrokeBased);
+  const componentCode = generateComponent(componentName, outlineSvg, solidSvg, outlineViewBox, solidViewBox, isStrokeBased);
   const componentPath = path.join(componentsDir, `${componentName}.js`);
   const dtsPath = path.join(componentsDir, `${componentName}.d.ts`);
 

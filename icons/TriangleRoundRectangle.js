@@ -11,11 +11,14 @@ function TriangleRoundRectangle(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M20 29H6V43H20V29Z" fill="__FILL_COLOR__"/><path d="M24 4L34 21H14L24 4Z" fill="__FILL_COLOR__"/><path d="M36 44C40.4183 44 44 40.4183 44 36C44 31.5817 40.4183 28 36 28C31.5817 28 28 31.5817 28 36C28 40.4183 31.5817 44 36 44Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M20 29H6V43H20V29Z"/><path d="M24 4L34 21H14L24 4Z"/><path d="M36 44C40.4183 44 44 40.4183 44 36C44 31.5817 40.4183 28 36 28C31.5817 28 28 31.5817 28 36C28 40.4183 31.5817 44 36 44Z"/>';
+    
   }
 
   return React.createElement('svg', {

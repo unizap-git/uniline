@@ -11,11 +11,14 @@ function BlockTen(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M24 6H36V18H24V6Z" fill="__FILL_COLOR__"/><path d="M24 6H36V18H24V6Z" fill="__FILL_COLOR__"/><path d="M12 6H24V18H12V6Z" fill="__FILL_COLOR__"/><path d="M12 30H24V42H12V30Z" fill="__FILL_COLOR__"/><path d="M12 18H24V30H12V18Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 6H36V18H24V6Z"/><path d="M24 6H36V18H24V6Z"/><path d="M12 6H24V18H12V6Z"/><path d="M12 30H24V42H12V30Z"/><path d="M12 18H24V30H12V18Z"/>';
+    
   }
 
   return React.createElement('svg', {

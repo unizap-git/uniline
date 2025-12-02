@@ -11,11 +11,14 @@ function WhiskeyGlass(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path fill="__FILL_COLOR__" fill-rule="evenodd" d="M6 6c-.27965 0-.54652.1171-.73588.32289-.18935.20579-.28389.48147-.26066.76016l.84717 10.16605C5.9802 18.804 7.28 20 8.84027 20h6.31943c1.5603 0 2.8601-1.196 2.9897-2.7509l.8471-10.16605c.0233-.27869-.0713-.55437-.2606-.76016C18.5465 6.1171 18.2797 6 18 6H6Zm1.50347 7L7.0868 8h9.8264l-.4167 5H7.50347Z" clip-rule="evenodd"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path fill="__FILL_COLOR__" fill-rule="evenodd" d="M12 12c-0.5593 0-1.09304 0.2342-1.47176 0.64578-0.3787 0.41158-0.56778 0.96294-0.52132 1.52032l1.69434 20.3321C11.9604 37.608 14.56 40 17.68054 40h12.63886c3.1206 0 5.7202-2.392 5.9794-5.5018l1.6942-20.3321c0.0466-0.55738-0.1426-1.10874-0.5212-1.52032C37.093 12.2342 36.5594 12 36 12H12Zm3.00694 14L14.1736 16h19.6528l-0.8334 10H15.00694Z" clip-rule="evenodd"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M9,28h30M6,7l2.5,30.5c.3,3.1,2.9,5.5,6,5.5h19c3.1,0,5.7-2.4,6-5.5l2.5-30.5H6Z"/>';
+    
   }
 
   return React.createElement('svg', {

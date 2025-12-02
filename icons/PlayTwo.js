@@ -11,11 +11,14 @@ function PlayTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM16.5,12.9l-6.8,3.9c-.2,0-.3.1-.5.1s-.3,0-.5-.1c-.3-.2-.5-.5-.5-.9v-7.8c0-.4.2-.7.5-.9s.7-.2,1,0l6.8,3.9c.3.2.5.5.5.9s-.2.7-.5.9Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM33,25.8l-13.6,7.8c-0.4,0-0.6 0.2-1 0.2s-0.6,0-1-0.2c-0.6-0.4-1-1-1-1.8v-15.6c0-0.8 0.4-1.4 1-1.8s1.4-0.4,2,0l13.6,7.8c0.6 0.4 1 1 1 1.8s-0.4 1.4-1 1.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M18.5 24V16.2058L25.25 20.1029L32 24L25.25 27.8971L18.5 31.7942V24Z"/>';
+    
   }
 
   return React.createElement('svg', {

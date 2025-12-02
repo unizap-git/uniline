@@ -11,11 +11,14 @@ function CalendarThirtyTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M8.5,2v4" fill="none"/>   <path d="M15.5,2v4" fill="none"/>   <g>     <rect x="15" y="11" width="2" height="5" fill="__FILL_COLOR__"/>     <path d="M22,3H2c-.6,0-1,.4-1,1v18c0,.6.4,1,1,1h20c.6,0,1-.4,1-1V4c0-.6-.4-1-1-1ZM11,17c0,.6-.4,1-1,1h-4c-.6,0-1-.4-1-1s.4-1,1-1h3v-1.5h-2c-.6,0-1-.4-1-1s.4-1,1-1h2v-1.5h-3c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1v7ZM19,17c0,.6-.4,1-1,1h-4c-.6,0-1-.4-1-1v-7c0-.6.4-1,1-1h4c.6,0,1,.4,1,1v7Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M17,4v8" fill="none"/>   <path d="M31,4v8" fill="none"/>   <g>     <rect x="30" y="22" width="4" height="10" fill="__FILL_COLOR__"/>     <path d="M44,6H4c-1.2,0-2,0.8-2,2v36c0,1.2 0.8,2,2,2h40c1.2,0,2-0.8,2-2V8c0-1.2-0.8-2-2-2ZM22,34c0,1.2-0.8,2-2,2h-8c-1.2,0-2-0.8-2-2s0.8-2,2-2h6v-3h-4c-1.2,0-2-0.8-2-2s0.8-2,2-2h4v-3h-6c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2v14ZM38,34c0,1.2-0.8,2-2,2h-8c-1.2,0-2-0.8-2-2v-14c0-1.2 0.8-2,2-2h8c1.2,0,2,0.8,2,2v14Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="8" width="40" height="36"/><path fill-rule="evenodd" clip-rule="evenodd" d="M28 20V34H36V20H28Z"/><path d="M17 4V12"/><path d="M31 4V12"/><path d="M12 20H20V34H12"/><path d="M20 27H14"/>';
+    
   }
 
   return React.createElement('svg', {

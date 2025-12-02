@@ -11,11 +11,14 @@ function EngineeringVehicle(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M32 6H38" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 36H6V28H32V36H18" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 36V12H38.5L44 24V36H41" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8L26 8L26 22L7 22L4 8Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><circle cx="37" cy="38" r="4" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4"/><circle cx="14" cy="38" r="4" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M32 6H38"/><path d="M10 36H6V28H32V36H18"/><path d="M32 36V12H38.5L44 24V36H41"/><path d="M4 8L26 8L26 22L7 22L4 8Z"/><circle cx="37" cy="38" r="4"/><circle cx="14" cy="38" r="4"/>';
+    
   }
 
   return React.createElement('svg', {

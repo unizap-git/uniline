@@ -11,11 +11,14 @@ function AutoLineHeight(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M6 7H42" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M6 41H42" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M24 13L14 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 28L30 28" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 13L34 35" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M6 7H42"/><path d="M6 41H42"/><path d="M24 13L14 35"/><path d="M18 28L30 28"/><path d="M24 13L34 35"/>';
+    
   }
 
   return React.createElement('svg', {

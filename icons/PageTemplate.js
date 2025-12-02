@@ -11,11 +11,14 @@ function PageTemplate(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M23 4H4V26H23V4Z" fill="__FILL_COLOR__"/><path d="M44 34H4V43H44V34Z" fill="__FILL_COLOR__"/><path d="M44 4H31V12H44V4Z" fill="__FILL_COLOR__"/><path d="M44 18H31V26H44V18Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M23 4H4V26H23V4Z"/><path d="M44 34H4V43H44V34Z"/><path d="M44 4H31V12H44V4Z"/><path d="M44 18H31V26H44V18Z"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Mountain(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M14,14.5l2.8-3.5,5.2,8h-6" fill="none"/>   <path d="M16.9,18.6l-7-14c-.3-.7-1.5-.7-1.8,0L1.1,18.6c-.2.3-.1.7,0,1s.5.5.9.5h14c.3,0,.7-.2.9-.5s.2-.7,0-1ZM12,12h-6c-.6,0-1-.4-1-1s.4-1,1-1h6c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M5,14c-.1,0-.3,0-.4-.1-.5-.2-.7-.8-.4-1.3l2-4c.2-.5.8-.7,1.3-.4.5.2.7.8.4,1.3l-2,4c-.2.4-.5.6-.9.6Z" fill="__FILL_COLOR__"/>   <path d="M11,9l2,4" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M28,29l5.6-7,10.4,16h-12" fill="none"/>   <path d="M33.8,37.2l-14-28c-0.6-1.4-3-1.4-3.6,0L2.2,37.2c-0.4 0.6-0.2 1.4,0,2s1 1 1.8 1h28c0.6,0,1.4-0.4 1.8-1s0.4-1.4,0-2ZM24,24h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h12c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M10,28c-0.2,0-0.6,0-0.8-0.2-1-0.4-1.4-1.6-0.8-2.6l4-8c0.4-1 1.6-1.4,2.6-0.8 1 0.4 1.4 1.6 0.8,2.6l-4,8c-0.4 0.8-1 1.2-1.8 1.2Z" fill="__FILL_COLOR__"/>   <path d="M22,18l4,8" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M18 10L32 38H4L18 10Z"/><path d="M28 29L33.6471 22L44 38H32"/><path d="M12 22L24 22"/><path d="M14 18L10 26"/><path d="M22 18L26 26"/>';
+    
   }
 
   return React.createElement('svg', {

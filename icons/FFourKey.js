@@ -11,11 +11,14 @@ function FFourKey(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM10.5,11c.6,0,1,.4,1,1s-.4,1-1,1h-2.5v3c0,.6-.4,1-1,1s-1-.4-1-1v-8c0-.6.4-1,1-1h3.5c.6,0,1,.4,1,1s-.4,1-1,1h-2.5v2h2.5ZM17.5,15h-.1v1c0,.6-.4,1-1,1s-1-.4-1-1v-1h-2.4c-.6,0-1-.4-1-1v-.8c0-.2,0-.4.2-.5l3.4-5.2c.2-.4.7-.5,1.1-.4.4.1.7.5.7,1v5h.1c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <polygon points="15.4 13 15.4 11.4 14.3 13 15.4 13" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM21,22c1.2,0,2,0.8,2,2s-0.8,2-2,2h-5v6c0,1.2-0.8,2-2,2s-2-0.8-2-2v-16c0-1.2 0.8-2,2-2h7c1.2,0,2,0.8,2,2s-0.8,2-2,2h-5v4h5ZM35,30h-0.2v2c0,1.2-0.8,2-2,2s-2-0.8-2-2v-2h-4.8c-1.2,0-2-0.8-2-2v-1.6c0-0.4,0-0.8 0.4-1l6.8-10.4c0.4-0.8 1.4-1,2.2-0.8 0.8 0.2 1.4 1 1.4,2v10h0.2c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <polygon points="30.8 26 30.8 22.8 28.6 26 30.8 26" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M32.7325 32V16L26 26.3974V28.0159H35"/><path d="M21 16H14V32"/><path d="M14 24H21"/>';
+    
   }
 
   return React.createElement('svg', {

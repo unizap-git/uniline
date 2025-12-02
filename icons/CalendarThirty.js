@@ -11,11 +11,14 @@ function CalendarThirty(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M2,12.5c-.6,0-1-.4-1-1v-6c0-.6.4-1,1-1s1,.4,1,1v6c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M22,12.5c-.6,0-1-.4-1-1v-6c0-.6.4-1,1-1s1,.4,1,1v6c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <g>     <path d="M22,8H2c-.6,0-1-.4-1-1v14c0,1.1.9,2,2,2h18c1.1,0,2-.9,2-2V7c0,.6-.4,1-1,1ZM11,18c0,.6-.4,1-1,1h-4c-.6,0-1-.4-1-1s.4-1,1-1h3v-1.5h-2c-.6,0-1-.4-1-1s.4-1,1-1h2v-1.5h-3c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1v7ZM19,18c0,.6-.4,1-1,1h-4c-.6,0-1-.4-1-1v-7c0-.6.4-1,1-1h4c.6,0,1,.4,1,1v7Z" fill="__FILL_COLOR__"/>     <rect x="15" y="12" width="2" height="5" fill="__FILL_COLOR__"/>     <path d="M21,1H3c-1.1,0-2,.9-2,2v4c0-.6.4-1,1-1h20c.6,0,1,.4,1,1V3c0-1.1-.9-2-2-2Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M4,25c-1.2,0-2-0.8-2-2v-12c0-1.2 0.8-2,2-2s2,0.8,2,2v12c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M44,25c-1.2,0-2-0.8-2-2v-12c0-1.2 0.8-2,2-2s2,0.8,2,2v12c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <g>     <path d="M44,16H4c-1.2,0-2-0.8-2-2v28c0,2.2 1.8,4,4,4h36c2.2,0,4-1.8,4-4V14c0,1.2-0.8,2-2,2ZM22,36c0,1.2-0.8,2-2,2h-8c-1.2,0-2-0.8-2-2s0.8-2,2-2h6v-3h-4c-1.2,0-2-0.8-2-2s0.8-2,2-2h4v-3h-6c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2v14ZM38,36c0,1.2-0.8,2-2,2h-8c-1.2,0-2-0.8-2-2v-14c0-1.2 0.8-2,2-2h8c1.2,0,2,0.8,2,2v14Z" fill="__FILL_COLOR__"/>     <rect x="30" y="24" width="4" height="10" fill="__FILL_COLOR__"/>     <path d="M42,2H6c-2.2,0-4,1.8-4,4v8c0-1.2 0.8-2,2-2h40c1.2,0,2,0.8,2,2V6c0-2.2-1.8-4-4-4Z" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="4" width="40" height="40" rx="2"/><path d="M4 14H44"/><line x1="4" y1="11" x2="4" y2="23"/><line x1="44" y1="11" x2="44" y2="23"/><path fill-rule="evenodd" clip-rule="evenodd" d="M28 22V36H36V22H28Z"/><path d="M12 22H20V36H12"/><path d="M20 29H14"/>';
+    
   }
 
   return React.createElement('svg', {

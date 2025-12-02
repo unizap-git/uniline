@@ -11,11 +11,14 @@ function Necktie(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M15 36L21 13H27L33 36L24 44L15 36Z" fill="__FILL_COLOR__"/><path d="M21 4H27L30 6L27 13H21L18 6L21 4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M15 36L21 13H27L33 36L24 44L15 36Z"/><path d="M21 4H27L30 6L27 13H21L18 6L21 4Z"/>';
+    
   }
 
   return React.createElement('svg', {

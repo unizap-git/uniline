@@ -11,11 +11,14 @@ function TheSingleShoulderBag(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M28 27C28 18.1813 26.7806 4 24 4C20.5714 4 20 18.1813 20 27" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="27" width="18" height="17" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 27H33L27.7059 36H19.7647L15 27Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M28 27C28 18.1813 26.7806 4 24 4C20.5714 4 20 18.1813 20 27"/><rect x="15" y="27" width="18" height="17"/><path d="M15 27H33L27.7059 36H19.7647L15 27Z"/>';
+    
   }
 
   return React.createElement('svg', {

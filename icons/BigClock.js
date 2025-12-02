@@ -11,11 +11,14 @@ function BigClock(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,11.9v10.1c0,.6.4,1,1,1h20c.6,0,1-.4,1-1v-10.1c0-6-4.9-10.9-11-10.9ZM12,19c-3.9,0-7-3.1-7-7s3.1-7,7-7,7,3.1,7,7-3.1,7-7,7Z" fill="__FILL_COLOR__"/>   <path d="M14,15c-.3,0-.5,0-.7-.3l-2-2c-.2-.2-.3-.4-.3-.7v-3c0-.6.4-1,1-1s1,.4,1,1v2.6l1.7,1.7c.4.4.4,1,0,1.4s-.5.3-.7.3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,23.8v20.2c0,1.2 0.8,2,2,2h40c1.2,0,2-0.8,2-2v-20.2c0-12-9.8-21.8-22-21.8ZM24,38c-7.8,0-14-6.2-14-14s6.2-14,14-14,14,6.2,14,14-6.2,14-14,14Z" fill="__FILL_COLOR__"/>   <path d="M28,30c-0.6,0-1,0-1.4-0.6l-4-4c-0.4-0.4-0.6-0.8-0.6-1.4v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v5.2l3.4,3.4c0.8 0.8 0.8,2,0,2.8s-1 0.6-1.4 0.6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 4C12.9543 4 4 12.8648 4 23.8V44H44V23.8C44 12.8648 35.0457 4 24 4Z"/><circle cx="24" cy="24" r="12"/><path d="M24 18V24L28 28"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function TwoTriangles(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M24.0002 4L41.3207 34H6.67969L24.0002 4Z" fill="__FILL_COLOR__"/><path d="M24.0002 44L41.3207 14H6.67969L24.0002 44Z" fill="__FILL_COLOR__"/><path d="M24.0002 4L41.3207 34H6.67969L24.0002 4Z"/><path d="M24.0002 44L41.3207 14H6.67969L24.0002 44Z"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24.0002 4L41.3207 34H6.67969L24.0002 4Z"/><path d="M24.0002 44L41.3207 14H6.67969L24.0002 44Z"/><path d="M24.0002 4L41.3207 34H6.67969L24.0002 4Z"/><path d="M24.0002 44L41.3207 14H6.67969L24.0002 44Z"/>';
+    
   }
 
   return React.createElement('svg', {

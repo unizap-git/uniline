@@ -11,11 +11,14 @@ function DeleteTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M22,4.5H7c-.3,0-.6.1-.8.4L1.2,11.4c-.3.4-.3.9,0,1.2l5,6.5c.2.2.5.4.8.4h15c.6,0,1-.4,1-1V5.5c0-.6-.4-1-1-1ZM16.2,13.8c.4.4.4,1,0,1.4s-.5.3-.7.3-.5,0-.7-.3l-1.8-1.8-1.8,1.8c-.2.2-.5.3-.7.3s-.5,0-.7-.3c-.4-.4-.4-1,0-1.4l1.8-1.8-1.8-1.8c-.4-.4-.4-1,0-1.4s1-.4,1.4,0l1.8,1.8,1.8-1.8c.4-.4,1-.4,1.4,0s.4,1,0,1.4l-1.8,1.8,1.8,1.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44,9H14c-0.6,0-1.2 0.2-1.6 0.8L2.4,22.8c-0.6 0.8-0.6 1.8,0,2.4l10,13c0.4 0.4 1 0.8 1.6 0.8h30c1.2,0,2-0.8,2-2V11c0-1.2-0.8-2-2-2ZM32.4,27.6c0.8 0.8 0.8,2,0,2.8s-1 0.6-1.4 0.6-1,0-1.4-0.6l-3.6-3.6-3.6,3.6c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6c-0.8-0.8-0.8-2,0-2.8l3.6-3.6-3.6-3.6c-0.8-0.8-0.8-2,0-2.8s2-0.8,2.8,0l3.6,3.6,3.6-3.6c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8l-3.6,3.6,3.6,3.6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M14 11L4 24L14 37H44V11H14Z"/><path d="M21 19L31 29"/><path d="M31 19L21 29"/>';
+    
   }
 
   return React.createElement('svg', {

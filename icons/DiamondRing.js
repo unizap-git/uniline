@@ -11,11 +11,14 @@ function DiamondRing(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<circle cx="25" cy="29" r="15" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8L21 4H25.1339H29.0536L32 8L25 14L18 8Z" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="25" cy="29" r="15"/><path d="M18 8L21 4H25.1339H29.0536L32 8L25 14L18 8Z"/>';
+    
   }
 
   return React.createElement('svg', {

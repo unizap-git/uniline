@@ -11,11 +11,14 @@ function MailPackage(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M4 42H44V30V18H24H4V30V42Z" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M4 18L24 33L44 18" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 18H4V33" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 33V18H24" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12H36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6H32" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 42H44V30V18H24H4V30V42Z"/><path d="M4 18L24 33L44 18"/><path d="M24 18H4V33"/><path d="M44 33V18H24"/><path d="M12 12H36"/><path d="M16 6H32"/>';
+    
   }
 
   return React.createElement('svg', {

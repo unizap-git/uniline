@@ -11,11 +11,14 @@ function DataSheet(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M21,3H3c-1.1,0-2,.9-2,2v14c0,1.1.9,2,2,2h18c1.1,0,2-.9,2-2V5c0-1.1-.9-2-2-2ZM9,16c0,.6-.4,1-1,1s-1-.4-1-1v-6c0-.6.4-1,1-1s1,.4,1,1v6ZM13,16c0,.6-.4,1-1,1s-1-.4-1-1v-8c0-.6.4-1,1-1s1,.4,1,1v8ZM17,16c0,.6-.4,1-1,1s-1-.4-1-1v-3.5c0-.6.4-1,1-1s1,.4,1,1v3.5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42,6H6c-2.2,0-4,1.8-4,4v28c0,2.2 1.8,4,4,4h36c2.2,0,4-1.8,4-4V10c0-2.2-1.8-4-4-4ZM18,32c0,1.2-0.8,2-2,2s-2-0.8-2-2v-12c0-1.2 0.8-2,2-2s2,0.8,2,2v12ZM26,32c0,1.2-0.8,2-2,2s-2-0.8-2-2v-16c0-1.2 0.8-2,2-2s2,0.8,2,2v16ZM34,32c0,1.2-0.8,2-2,2s-2-0.8-2-2v-7c0-1.2 0.8-2,2-2s2,0.8,2,2v7Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="8" width="40" height="32" rx="2"/><path d="M32 25V32"/><path d="M24 16V32"/><path d="M16 20V32"/>';
+    
   }
 
   return React.createElement('svg', {

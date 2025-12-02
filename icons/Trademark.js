@@ -11,11 +11,14 @@ function Trademark(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM10,10.5h-1v4c0,.6-.4,1-1,1s-1-.4-1-1v-4h-1c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1s-.4,1-1,1ZM19,14.5c0,.6-.4,1-1,1s-1-.4-1-1v-2.2l-.7.9c-.4.5-1.2.5-1.5,0l-.7-.9v2.2c0,.6-.4,1-1,1s-1-.4-1-1v-5c0-.4.3-.8.7-.9.4-.1.8,0,1.1.3l1.7,2.1,1.7-2.1c.3-.3.7-.4,1.1-.3.4.1.7.5.7.9v5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM20,21h-2v8c0,1.2-0.8,2-2,2s-2-0.8-2-2v-8h-2c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM38,29c0,1.2-0.8,2-2,2s-2-0.8-2-2v-4.4l-1.4 1.8c-0.8 1-2.4 1-3,0l-1.4-1.8v4.4c0,1.2-0.8,2-2,2s-2-0.8-2-2v-10c0-0.8 0.6-1.6 1.4-1.8 0.8-0.2 1.6,0,2.2 0.6l3.4,4.2,3.4-4.2c0.6-0.6 1.4-0.8,2.2-0.6 0.8 0.2 1.4 1 1.4 1.8v10Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="24" r="20"/><path d="M12 19H16L20 19"/><path d="M16 19L16 29"/><path d="M26 29V19L31 25L36 19V29"/>';
+    
   }
 
   return React.createElement('svg', {

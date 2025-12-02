@@ -11,11 +11,14 @@ function VideoOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M22.4,5.6c-.3-.2-.7-.1-1,0l-2.4,1.8v-2.5c0-1.1-.9-2-2-2H3c-1.1,0-2,.9-2,2v14c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2v-2l2.4,1.8c.3.2.7.3,1,0,.3-.2.6-.5.6-.9V6.5c0-.4-.2-.7-.6-.9ZM8.5,14c-1.9,0-3.5-1.6-3.5-3.5s1.6-3.5,3.5-3.5,3.5,1.6,3.5,3.5-1.6,3.5-3.5,3.5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44.8,11.2c-0.6-0.4-1.4-0.2-2,0l-4.8,3.6v-5c0-2.2-1.8-4-4-4H6c-2.2,0-4,1.8-4,4v28c0,2.2 1.8,4,4,4h28c2.2,0,4-1.8,4-4v-4l4.8,3.6c0.6 0.4 1.4 0.6,2,0,0.6-0.4 1.2-1 1.2-1.8V13c0-0.8-0.4-1.4-1.2-1.8ZM17,28c-3.8,0-7-3.2-7-7s3.2-7,7-7,7,3.2,7,7-3.2,7-7,7Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 10C4 8.89543 4.89543 8 6 8H34C35.1046 8 36 8.89543 36 10V19L44 13V36L36 30V38C36 39.1046 35.1046 40 34 40H6C4.89543 40 4 39.1046 4 38V10Z"/><circle cx="17" cy="21" r="5"/>';
+    
   }
 
   return React.createElement('svg', {

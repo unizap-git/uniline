@@ -11,11 +11,14 @@ function CircleDoubleDown(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM16.2,13.7l-3.5,3.5c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-3.5-3.5c-.4-.4-.4-1,0-1.4s1-.4,1.4,0l2.8,2.8,2.8-2.8c.4-.4,1-.4,1.4,0s.4,1,0,1.4ZM16.2,9.2l-3.5,3.5c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-3.5-3.5c-.4-.4-.4-1,0-1.4s1-.4,1.4,0l2.8,2.8,2.8-2.8c.4-.4,1-.4,1.4,0s.4,1,0,1.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM32.4,27.4l-7,7c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-7-7c-0.8-0.8-0.8-2,0-2.8s2-0.8,2.8,0l5.6,5.6,5.6-5.6c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8ZM32.4,18.4l-7,7c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-7-7c-0.8-0.8-0.8-2,0-2.8s2-0.8,2.8,0l5.6,5.6,5.6-5.6c0.8-0.8,2-0.8,2.8,0s0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M31 17L24 24L17 17"/><path d="M31 26L24 33L17 26"/>';
+    
   }
 
   return React.createElement('svg', {

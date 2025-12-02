@@ -11,11 +11,14 @@ function MoreFour(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<rect x="17" y="11" width="10" height="9.99975" transform="rotate(-45 17 11)" fill="__FILL_COLOR__"/><rect x="30" y="24" width="10" height="9.99975" transform="rotate(-45 30 24)" fill="__FILL_COLOR__"/><rect x="4" y="24" width="10" height="9.99975" transform="rotate(-45 4 24)" fill="__FILL_COLOR__"/><rect x="17" y="37" width="10" height="9.99975" transform="rotate(-45 17 37)" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="17" y="11" width="10" height="9.99975" transform="rotate(-45 17 11)"/><rect x="30" y="24" width="10" height="9.99975" transform="rotate(-45 30 24)"/><rect x="4" y="24" width="10" height="9.99975" transform="rotate(-45 4 24)"/><rect x="17" y="37" width="10" height="9.99975" transform="rotate(-45 17 37)"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function FeelgoodOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M22,2H2c-.6,0-1,.4-1,1v15c0,.6.4,1,1,1h10.3l4.8,2.4c.1,0,.3.1.4.1s.4,0,.5-.1c.3-.2.5-.5.5-.9v-1.5h3.5c.6,0,1-.4,1-1V3c0-.6-.4-1-1-1ZM18.2,12.2c0,0-2.3,2.3-6.2,2.3s-6.1-2.2-6.2-2.3c-.4-.4-.4-1,0-1.4.4-.4,1-.4,1.4,0,0,0,1.8,1.7,4.8,1.7s4.7-1.6,4.8-1.7c.4-.4,1-.4,1.4,0,.4.4.4,1,0,1.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M44,4H4c-1.2,0-2,0.8-2,2v30c0,1.2 0.8,2,2,2h20.6l9.6,4.8c0.2,0,0.6 0.2 0.8 0.2s0.8,0,1-0.2c0.6-0.4 1-1 1-1.8v-3h7c1.2,0,2-0.8,2-2V6c0-1.2-0.8-2-2-2ZM36.4,24.4c0,0-4.6,4.6-12.4,4.6s-12.2-4.4-12.4-4.6c-0.8-0.8-0.8-2,0-2.8 0.8-0.8,2-0.8,2.8,0,0,0,3.6,3.4,9.6,3.4s9.4-3.2,9.6-3.4c0.8-0.8,2-0.8,2.8,0,0.8 0.8 0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M44 6H4V36H25L35 41V36H44V6Z"/><path d="M13 23C13 23 17 27 24 27C31 27 35 23 35 23"/>';
+    
   }
 
   return React.createElement('svg', {

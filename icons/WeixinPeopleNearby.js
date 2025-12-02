@@ -11,11 +11,14 @@ function WeixinPeopleNearby(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<circle cx="15" cy="10" r="4" fill="__FILL_COLOR__"/><circle cx="33" cy="10" r="4" fill="__FILL_COLOR__"/><path d="M10 20H20L18 42H12L10 20Z" fill="__FILL_COLOR__"/><path d="M28 20H38L36 42H30L28 20Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="15" cy="10" r="4"/><circle cx="33" cy="10" r="4"/><path d="M10 20H20L18 42H12L10 20Z"/><path d="M28 20H38L36 42H30L28 20Z"/>';
+    
   }
 
   return React.createElement('svg', {

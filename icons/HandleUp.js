@@ -11,11 +11,14 @@ function HandleUp(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM17.9,14.4c-.2.4-.5.6-.9.6H7c-.4,0-.8-.2-.9-.6s0-.8.2-1.1l5-5c.4-.4,1-.4,1.4,0l5,5c.3.3.4.7.2,1.1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM35.8,28.8c-0.4 0.8-1 1.2-1.8 1.2H14c-0.8,0-1.6-0.4-1.8-1.2s0-1.6 0.4-2.2l10-10c0.8-0.8,2-0.8,2.8,0l10,10c0.6 0.6 0.8 1.4 0.4,2.2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M14 28L24 18L34 28H14Z"/>';
+    
   }
 
   return React.createElement('svg', {

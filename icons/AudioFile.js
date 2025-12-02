@@ -11,11 +11,14 @@ function AudioFile(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20.8,6.6l-4.5-5.2c-.2-.2-.5-.3-.8-.3H4c-.6,0-1,.4-1,1v20c0,.6.4,1,1,1h16c.6,0,1-.4,1-1V7.2c0-.2,0-.5-.2-.7ZM16.4,7.9l-2.4,1.2v6.6c0,2.1-1.7,3.8-3.8,3.8s-3.8-1.7-3.8-3.8,1.7-3.8,3.8-3.8,1.2.2,1.8.5v-4c0-.4.2-.7.6-.9l3-1.5c.5-.2,1.1,0,1.3.5.2.5,0,1.1-.5,1.3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M41.6,13.2l-9-10.4c-0.4-0.4-1-0.6-1.6-0.6H8c-1.2,0-2,0.8-2,2v40c0,1.2 0.8,2,2,2h32c1.2,0,2-0.8,2-2V14.4c0-0.4,0-1-0.4-1.4ZM32.8,15.8l-4.8,2.4v13.2c0,4.2-3.4,7.6-7.6,7.6s-7.6-3.4-7.6-7.6,3.4-7.6,7.6-7.6,2.4 0.4,3.6 1v-8c0-0.8 0.4-1.4 1.2-1.8l6-3c1-0.4,2.2,0,2.6 1 0.4 1,0,2.2-1,2.6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M8 44V4H31L40 14.5V44H8Z"/><path d="M32 14L26 16.9688V31.5"/><circle cx="20.5" cy="31.5" r="5.5"/>';
+    
   }
 
   return React.createElement('svg', {

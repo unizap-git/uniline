@@ -11,11 +11,14 @@ function MaterialTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM12,19c-.6,0-1-.4-1-1s.4-1,1-1c2.8,0,5-2.2,5-5s.4-1,1-1,1,.4,1,1c0,3.9-3.1,7-7,7Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM24,38c-1.2,0-2-0.8-2-2s0.8-2,2-2c5.6,0,10-4.4,10-10s0.8-2,2-2,2,0.8,2,2c0,7.8-6.2,14-14,14Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M24 36C30.6274 36 36 30.6274 36 24"/>';
+    
   }
 
   return React.createElement('svg', {

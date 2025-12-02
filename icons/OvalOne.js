@@ -11,11 +11,14 @@ function OvalOne(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<ellipse cx="24" cy="24" rx="14" ry="20" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<ellipse cx="24" cy="24" rx="14" ry="20"/>';
+    
   }
 
   return React.createElement('svg', {

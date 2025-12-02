@@ -11,11 +11,14 @@ function TrendingUp(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M40.9999 27.0005V15.0005H29" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 37L16.3385 24.5L26.1846 30.5L41 15" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M40.9999 27.0005V15.0005H29"/><path d="M6 37L16.3385 24.5L26.1846 30.5L41 15"/>';
+    
   }
 
   return React.createElement('svg', {

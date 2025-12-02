@@ -11,11 +11,14 @@ function FourKey(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<polygon points="12.5 13.5 12.5 10.2 10.2 13.5 12.5 13.5" fill="__FILL_COLOR__"/>   <path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM15,15.5h-.5v1.5c0,.6-.4,1-1,1s-1-.4-1-1v-1.5h-3.5c-.6,0-1-.4-1-1v-1c0-.2,0-.4.2-.6l4.5-6.5c.2-.4.7-.5,1.1-.4s.7.5.7,1v6.5h.5c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<polygon points="25 27 25 20.4 20.4 27 25 27" fill="__FILL_COLOR__"/>   <path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM30,31h-1v3c0,1.2-0.8,2-2,2s-2-0.8-2-2v-3h-7c-1.2,0-2-0.8-2-2v-2c0-0.4,0-0.8 0.4-1.2l9-13c0.4-0.8 1.4-1,2.2-0.8s1.4 1 1.4,2v13h1c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><path d="M26.9767 34V14L18 26.9967V29.0199H30"/>';
+    
   }
 
   return React.createElement('svg', {

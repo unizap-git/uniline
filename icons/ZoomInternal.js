@@ -11,11 +11,14 @@ function ZoomInternal(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M22,1h-14c.6,0,1,.4,1,1v6c0,.6-.4,1-1,1H2c-.6,0-1-.4-1-1v14c0,.6.4,1,1,1h20c.6,0,1-.4,1-1V2c0-.6-.4-1-1-1ZM19,18c0,.1,0,.3,0,.4-.1.2-.3.4-.5.5-.1,0-.3,0-.4,0h-6c-.6,0-1-.4-1-1s.4-1,1-1h3.6l-4.3-4.3c-.4-.4-.4-1,0-1.4s1-.4,1.4,0l4.3,4.3v-3.6c0-.6.4-1,1-1s1,.4,1,1v6Z" fill="__FILL_COLOR__"/>     <path d="M2,7h5V2c0-.6.4-1,1-1H2c-.6,0-1,.4-1,1v6c0-.6.4-1,1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M2,14c-.6,0-1-.4-1-1V3c0-.6.4-1,1-1s1,.4,1,1v10c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M13.5,3H3.5c-.6,0-1-.4-1-1s.4-1,1-1h10c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M44,2h-28c1.2,0,2,0.8,2,2v12c0,1.2-0.8,2-2,2H4c-1.2,0-2-0.8-2-2v28c0,1.2 0.8,2,2,2h40c1.2,0,2-0.8,2-2V4c0-1.2-0.8-2-2-2ZM38,36c0,0.2,0,0.6,0,0.8-0.2 0.4-0.6 0.8-1 1-0.2,0-0.6,0-0.8,0h-12c-1.2,0-2-0.8-2-2s0.8-2,2-2h7.2l-8.6-8.6c-0.8-0.8-0.8-2,0-2.8s2-0.8,2.8,0l8.6,8.6v-7.2c0-1.2 0.8-2,2-2s2,0.8,2,2v12Z" fill="__FILL_COLOR__"/>     <path d="M4,14h10V4c0-1.2 0.8-2,2-2H4c-1.2,0-2,0.8-2,2v12c0-1.2 0.8-2,2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M4,28c-1.2,0-2-0.8-2-2V6c0-1.2 0.8-2,2-2s2,0.8,2,2v20c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M27,6H7c-1.2,0-2-0.8-2-2s0.8-2,2-2h20c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M44 4H4V44H44V4Z"/><path d="M16 4V16H4"/><path d="M36 24V36H24"/><path d="M36 36L24 24"/><path d="M4 6V26"/><path d="M7 4H27"/>';
+    
   }
 
   return React.createElement('svg', {

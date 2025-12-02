@@ -11,11 +11,14 @@ function Lightning(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M19 4H37L26 18H41L17 44L22 25H8L19 4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M19 4H37L26 18H41L17 44L22 25H8L19 4Z"/>';
+    
   }
 
   return React.createElement('svg', {

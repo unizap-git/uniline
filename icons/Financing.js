@@ -11,11 +11,14 @@ function Financing(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM15.5,13.4l-2.1,2.1c-.4.4-.9.6-1.4.6s-1-.2-1.4-.6l-2.1-2.1c-.8-.8-.8-2,0-2.8l2.1-2.1c.8-.8,2-.8,2.8,0l2.1,2.1c.4.4.6.9.6,1.4s-.2,1-.6,1.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM31,26.8l-4.2,4.2c-0.8 0.8-1.8 1.2-2.8 1.2s-2-0.4-2.8-1.2l-4.2-4.2c-1.6-1.6-1.6-4,0-5.6l4.2-4.2c1.6-1.6,4-1.6,5.6,0l4.2,4.2c0.8 0.8 1.2 1.8 1.2,2.8s-0.4,2-1.2,2.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><rect x="24" y="16.9287" width="10" height="10" rx="2" transform="rotate(45 24 16.9287)"/>';
+    
   }
 
   return React.createElement('svg', {

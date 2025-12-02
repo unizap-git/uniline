@@ -11,11 +11,14 @@ function DistributeVerticalSpacing(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M5 8H43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M5 40H43" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><rect x="14" y="20" width="20" height="8" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M5 8H43"/><path d="M5 40H43"/><rect x="14" y="20" width="20" height="8"/>';
+    
   }
 
   return React.createElement('svg', {

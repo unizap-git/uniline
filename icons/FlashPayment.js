@@ -11,11 +11,14 @@ function FlashPayment(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20.9,7.6c-.2-.4-.5-.6-.9-.6h-4.7l1.2-4.8c0-.3,0-.6-.2-.9s-.5-.4-.8-.4h-7.5c-.5,0-.9.3-1,.7l-3,11.5c0,.3,0,.6.2.9.2.2.5.4.8.4h2.7l-1.7,7.3c-.1.4.1.9.5,1.1.1,0,.3.1.5.1.3,0,.5-.1.7-.3l13-14c.3-.3.3-.7.2-1.1ZM11.5,5.7l-1,4c-.1.5-.5.8-1,.8s-.2,0-.2,0c-.5-.1-.9-.7-.7-1.2l1-4c.1-.5.7-.9,1.2-.7.5.1.9.7.7,1.2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M41.8,15.2c-0.4-0.8-1-1.2-1.8-1.2h-9.4l2.4-9.6c0-0.6,0-1.2-0.4-1.8s-1-0.8-1.6-0.8h-15c-1,0-1.8 0.6-2,1.4l-6,23c0,0.6,0,1.2 0.4 1.8 0.4 0.4 1 0.8 1.6 0.8h5.4l-3.4,14.6c-0.2 0.8 0.2 1.8 1,2.2 0.2,0,0.6 0.2 1 0.2 0.6,0,1-0.2 1.4-0.6l26-28c0.6-0.6 0.6-1.4 0.4-2.2ZM23,11.4l-2,8c-0.2 1-1 1.6-2,1.6s-0.4,0-0.4,0c-1-0.2-1.8-1.4-1.4-2.4l2-8c0.2-1 1.4-1.8,2.4-1.4 1 0.2 1.8 1.4 1.4,2.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M31 4H16L10 27H18L14 44L40 16H28L31 4Z"/><path d="M21 11L19 19"/>';
+    
   }
 
   return React.createElement('svg', {

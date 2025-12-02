@@ -11,11 +11,14 @@ function Mascara(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
-    svgContent = '<rect x="14" y="8" width="6" height="14" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M7,2v12" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <g>     <path d="M10,19h-6c-.6,0-1-.4-1-1v4.2c0,.6.4,1,1,1h6c.6,0,1-.4,1-1v-4.2c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M10,13.2h-6c-.6,0-1,.4-1,1v3.8c0-.6.4-1,1-1h6c.6,0,1,.4,1,1v-3.8c0-.6-.4-1-1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M10,21c-.6,0-1-.4-1-1v-4c0-.6.4-1,1-1s1,.4,1,1v4c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M4,21c-.6,0-1-.4-1-1v-4c0-.6.4-1,1-1s1,.4,1,1v4c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M9,4.5h-4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M10,7.5h-6" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>   <path d="M9,10.5h-4" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    svgContent = '<rect x="28" y="16" width="12" height="28" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M14,4v24" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <g>     <path d="M20,38h-12c-1.2,0-2-0.8-2-2v8.4c0,1.2 0.8,2,2,2h12c1.2,0,2-0.8,2-2v-8.4c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M20,26.4h-12c-1.2,0-2,0.8-2,2v7.6c0-1.2 0.8-2,2-2h12c1.2,0,2,0.8,2,2v-7.6c0-1.2-0.8-2-2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M20,42c-1.2,0-2-0.8-2-2v-8c0-1.2 0.8-2,2-2s2,0.8,2,2v8c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M8,42c-1.2,0-2-0.8-2-2v-8c0-1.2 0.8-2,2-2s2,0.8,2,2v8c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M18,9h-8" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M20,15h-12" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>   <path d="M18,21h-8" fill="none" stroke="__STROKE_COLOR__" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="28" y="16" width="12" height="28"/><rect x="8" y="28" width="12" height="16"/><path d="M14 4V28"/><path d="M20 36H8"/><path d="M20 32V40"/><path d="M8 32V40"/><path d="M18 9H10"/><path d="M20 15L8 15"/><path d="M18 21H10"/>';
+    
   }
 
   return React.createElement('svg', {

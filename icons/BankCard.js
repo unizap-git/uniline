@@ -11,11 +11,14 @@ function BankCard(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M22,9H2c-.6,0-1-.4-1-1v11c0,1.1.9,2,2,2h18c1.1,0,2-.9,2-2v-11c0,.6-.4,1-1,1ZM18,17h-4.5c-.6,0-1-.4-1-1s.4-1,1-1h4.5c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M21,3H3c-1.1,0-2,.9-2,2v3c0-.6.4-1,1-1h20c.6,0,1,.4,1,1v-3c0-1.1-.9-2-2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M22,5v8" fill="none"/>   <path d="M2,5v8" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M44,18H4c-1.2,0-2-0.8-2-2v22c0,2.2 1.8,4,4,4h36c2.2,0,4-1.8,4-4v-22c0,1.2-0.8,2-2,2ZM36,34h-9c-1.2,0-2-0.8-2-2s0.8-2,2-2h9c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M42,6H6c-2.2,0-4,1.8-4,4v6c0-1.2 0.8-2,2-2h40c1.2,0,2,0.8,2,2v-6c0-2.2-1.8-4-4-4Z" fill="__FILL_COLOR__"/>   </g>   <path d="M44,10v16" fill="none"/>   <path d="M4,10v16" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 10C4 8.89543 4.89543 8 6 8H42C43.1046 8 44 8.89543 44 10V38C44 39.1046 43.1046 40 42 40H6C4.89543 40 4 39.1046 4 38V10Z"/><path d="M4 16H44"/><path d="M27 32H36"/><path d="M44 10V26"/><path d="M4 10V26"/>';
+    
   }
 
   return React.createElement('svg', {

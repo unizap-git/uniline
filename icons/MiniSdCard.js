@@ -11,11 +11,14 @@ function MiniSdCard(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20,1H7c-.6,0-1,.4-1,1v6.8l-2.5,1.3c-.3.2-.5.5-.5.9v11c0,.6.4,1,1,1h16c.6,0,1-.4,1-1V2c0-.6-.4-1-1-1ZM11.5,9c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3ZM14.5,9c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3ZM17.5,9c0,.6-.4,1-1,1s-1-.4-1-1v-3c0-.6.4-1,1-1s1,.4,1,1v3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M40,2H14c-1.2,0-2,0.8-2,2v13.6l-5,2.6c-0.6 0.4-1 1-1 1.8v22c0,1.2 0.8,2,2,2h32c1.2,0,2-0.8,2-2V4c0-1.2-0.8-2-2-2ZM23,18c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6ZM29,18c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6ZM35,18c0,1.2-0.8,2-2,2s-2-0.8-2-2v-6c0-1.2 0.8-2,2-2s2,0.8,2,2v6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path fill-rule="evenodd" clip-rule="evenodd" d="M13.9979 18.7386L8 21.9228V44H40V4H13.9979V18.7386Z"/><path d="M21 12V18"/><path d="M33 12V18"/><path d="M27 12V18"/>';
+    
   }
 
   return React.createElement('svg', {

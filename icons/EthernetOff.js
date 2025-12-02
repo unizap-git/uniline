@@ -11,11 +11,14 @@ function EthernetOff(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19.5,2H4.5c-1.4,0-2.5,1.1-2.5,2.5v15c0,1.4,1.1,2.5,2.5,2.5h15c1.4,0,2.5-1.1,2.5-2.5V4.5c0-1.4-1.1-2.5-2.5-2.5ZM18,13.5c0,.6-.4,1-1,1h-1.5v2c0,.6-.4,1-1,1h-5c-.6,0-1-.4-1-1v-2h-1.5c-.6,0-1-.4-1-1v-4c0-.4.2-.7.5-.8v-1.2c0-.6.4-1,1-1s1,.4,1,1v1h1v-1c0-.6.4-1,1-1s1,.4,1,1v1h1v-1c0-.6.4-1,1-1s1,.4,1,1v1h1v-1c0-.6.4-1,1-1s1,.4,1,1v1.2c.3.2.5.5.5.8v4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M39,4H9c-2.8,0-5,2.2-5,5v30c0,2.8,2.2,5,5,5h30c2.8,0,5-2.2,5-5V9c0-2.8-2.2-5-5-5ZM36,27c0,1.2-0.8,2-2,2h-3v4c0,1.2-0.8,2-2,2h-10c-1.2,0-2-0.8-2-2v-4h-3c-1.2,0-2-0.8-2-2v-8c0-0.8 0.4-1.4 1-1.6v-2.4c0-1.2 0.8-2,2-2s2,0.8,2,2v2h2v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2h2v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2h2v-2c0-1.2 0.8-2,2-2s2,0.8,2,2v2.4c0.6 0.4 1 1 1 1.6v8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="6" y="6" width="36" height="36" rx="3"/><rect x="19" y="27" width="10" height="6"/><rect x="14" y="19" width="20" height="8"/><path d="M33 19V15"/><path d="M27 19V15"/><path d="M21 19V15"/><path d="M15 19V15"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function Bookmark(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M19,1h-2.5c.6,0,1,.4,1,1v9c0,.4-.2.8-.6.9-.1,0-.2,0-.4,0-.3,0-.5-.1-.7-.3l-2.3-2.4-2.3,2.4c-.3.3-.7.4-1.1.2-.4-.2-.6-.5-.6-.9V2c0-.6.4-1,1-1h-5.5c-1.1,0-2,.9-2,2v18c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V3c0-1.1-.9-2-2-2Z" fill="__FILL_COLOR__"/>   <path d="M19,3H5c-.6,0-1-.4-1-1s.4-1,1-1h14c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M38,2h-5c1.2,0,2,0.8,2,2v18c0,0.8-0.4 1.6-1.2 1.8-0.2,0-0.4,0-0.8,0-0.6,0-1-0.2-1.4-0.6l-4.6-4.8-4.6,4.8c-0.6 0.6-1.4 0.8-2.2 0.4-0.8-0.4-1.2-1-1.2-1.8V4c0-1.2 0.8-2,2-2h-11c-2.2,0-4,1.8-4,4v36c0,2.2 1.8,4,4,4h28c2.2,0,4-1.8,4-4V6c0-2.2-1.8-4-4-4Z" fill="__FILL_COLOR__"/>   <path d="M38,6H10c-1.2,0-2-0.8-2-2s0.8-2,2-2h28c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M10 44C8.89543 44 8 43.1046 8 42V6C8 4.89543 8.89543 4 10 4H38C39.1046 4 40 4.89543 40 6V42C40 43.1046 39.1046 44 38 44H10Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 22V4H33V22L27 15.7273L21 22Z"/><path d="M10 4H38"/>';
+    
   }
 
   return React.createElement('svg', {

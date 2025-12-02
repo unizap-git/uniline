@@ -11,11 +11,14 @@ function HospitalTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M16,5.5h4l2,5H2l2-5h4" fill="none"/>   <g>     <rect x="13" y="15.5" width="2" height="5" fill="__FILL_COLOR__"/>     <rect x="9" y="15.5" width="2" height="5" fill="__FILL_COLOR__"/>     <path d="M20,9.5H4c-.6,0-1,.4-1,1v11c0,.6.4,1,1,1h4c-.6,0-1-.4-1-1v-7c0-.6.4-1,1-1h8c.6,0,1,.4,1,1v7c0,.6-.4,1-1,1h4c.6,0,1-.4,1-1v-11c0-.6-.4-1-1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M18,21.5H6" fill="none"/>   <path d="M16,1.5h-8c-.6,0-1,.4-1,1v8c0,.6.4,1,1,1h8c.6,0,1-.4,1-1V2.5c0-.6-.4-1-1-1ZM13.5,7.5h-.5v.5c0,.6-.4,1-1,1s-1-.4-1-1v-.5h-.5c-.6,0-1-.4-1-1s.4-1,1-1h.5v-.5c0-.6.4-1,1-1s1,.4,1,1v.5h.5c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M32,11h8l4,10H4l4-10h8" fill="none"/>   <g>     <rect x="26" y="31" width="4" height="10" fill="__FILL_COLOR__"/>     <rect x="18" y="31" width="4" height="10" fill="__FILL_COLOR__"/>     <path d="M40,19H8c-1.2,0-2,0.8-2,2v22c0,1.2 0.8,2,2,2h8c-1.2,0-2-0.8-2-2v-14c0-1.2 0.8-2,2-2h16c1.2,0,2,0.8,2,2v14c0,1.2-0.8,2-2,2h8c1.2,0,2-0.8,2-2v-22c0-1.2-0.8-2-2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M36,43H12" fill="none"/>   <path d="M32,3h-16c-1.2,0-2,0.8-2,2v16c0,1.2 0.8,2,2,2h16c1.2,0,2-0.8,2-2V5c0-1.2-0.8-2-2-2ZM27,15h-1v1c0,1.2-0.8,2-2,2s-2-0.8-2-2v-1h-1c-1.2,0-2-0.8-2-2s0.8-2,2-2h1v-1c0-1.2 0.8-2,2-2s2,0.8,2,2v1h1c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M32 11H40L44 21H4L8 11H16"/><path d="M8 21H40V43H8V21Z"/><rect x="16" y="5" width="16" height="16"/><rect x="16" y="29" width="8" height="14"/><rect x="24" y="29" width="8" height="14"/><path d="M21 13H27"/><path d="M36 43H12"/><path d="M24 16L24 10"/>';
+    
   }
 
   return React.createElement('svg', {

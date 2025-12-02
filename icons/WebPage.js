@@ -11,11 +11,14 @@ function WebPage(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M20.5,21H3.5c-1.4,0-2.5-1.1-2.5-2.5V5.5c0-1.4,1.1-2.5,2.5-2.5h17c1.4,0,2.5,1.1,2.5,2.5v13c0,1.4-1.1,2.5-2.5,2.5ZM3.5,5c-.3,0-.5.2-.5.5v13c0,.3.2.5.5.5h17c.3,0,.5-.2.5-.5V5.5c0-.3-.2-.5-.5-.5H3.5Z" fill="__FILL_COLOR__"/>   <path d="M20.5,3H3.5c-1.4,0-2.5,1.1-2.5,2.5v5.5h22v-5.5c0-1.4-1.1-2.5-2.5-2.5ZM5,8c-.6,0-1-.4-1-1s.4-1,1-1,1,.4,1,1-.4,1-1,1ZM8,8c-.6,0-1-.4-1-1s.4-1,1-1,1,.4,1,1-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M41,42H7c-2.8,0-5-2.2-5-5V11c0-2.8,2.2-5,5-5h34c2.8,0,5,2.2,5,5v26c0,2.8-2.2,5-5,5ZM7,10c-0.6,0-1 0.4-1 1v26c0,0.6 0.4 1 1 1h34c0.6,0,1-0.4 1-1V11c0-0.6-0.4-1-1-1H7Z" fill="__FILL_COLOR__"/>   <path d="M41,6H7c-2.8,0-5,2.2-5,5v11h44v-11c0-2.8-2.2-5-5-5ZM10,16c-1.2,0-2-0.8-2-2s0.8-2,2-2,2,0.8,2,2-0.8,2-2,2ZM16,16c-1.2,0-2-0.8-2-2s0.8-2,2-2,2,0.8,2,2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 11C4 9.34315 5.34315 8 7 8H41C42.6569 8 44 9.34315 44 11V20H4V11Z"/><circle r="2" transform="matrix(-1.31134e-07 -1 -1 1.31134e-07 10 14)"/><circle r="2" transform="matrix(-1.31134e-07 -1 -1 1.31134e-07 16 14)"/>';
+    
   }
 
   return React.createElement('svg', {

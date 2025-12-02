@@ -11,11 +11,14 @@ function CarBattery(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M5.5,3H1.5v3h4v-3Z" fill="__FILL_COLOR__"/>   <path d="M21.5,3h-4v3h4v-3Z" fill="__FILL_COLOR__"/>   <path d="M21.5,5H1.5c-.6,0-1,.4-1,1v15c0,.6.4,1,1,1h20c.6,0,1-.4,1-1V6c0-.6-.4-1-1-1ZM7.5,11.5h-.5v.5c0,.6-.4,1-1,1s-1-.4-1-1v-.5h-.5c-.6,0-1-.4-1-1s.4-1,1-1h.5v-.5c0-.6.4-1,1-1s1,.4,1,1v.5h.5c.6,0,1,.4,1,1s-.4,1-1,1ZM18.5,11.5h-3c-.6,0-1-.4-1-1s.4-1,1-1h3c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M11,6H3v6h8v-6Z" fill="__FILL_COLOR__"/>   <path d="M43,6h-8v6h8v-6Z" fill="__FILL_COLOR__"/>   <path d="M43,10H3c-1.2,0-2,0.8-2,2v30c0,1.2 0.8,2,2,2h40c1.2,0,2-0.8,2-2V12c0-1.2-0.8-2-2-2ZM15,23h-1v1c0,1.2-0.8,2-2,2s-2-0.8-2-2v-1h-1c-1.2,0-2-0.8-2-2s0.8-2,2-2h1v-1c0-1.2 0.8-2,2-2s2,0.8,2,2v1h1c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM37,23h-6c-1.2,0-2-0.8-2-2s0.8-2,2-2h6c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M43 12H3V42H43V12Z"/><path d="M11 6H3V12H11V6Z"/><path d="M43 6H35V12H43V6Z"/><path d="M9 21H15"/><path d="M31 21H37"/><path d="M12 18V24"/>';
+    
   }
 
   return React.createElement('svg', {

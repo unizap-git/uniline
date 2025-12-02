@@ -11,11 +11,14 @@ function WaterfallsH(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M20 6H6V17H20V6Z" fill="__FILL_COLOR__"/><path d="M42 31H28V42H42V31Z" fill="__FILL_COLOR__"/><path d="M42 6H28V23H42V6Z" fill="__FILL_COLOR__"/><path d="M20 25H6V42H20V25Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M20 6H6V17H20V6Z"/><path d="M42 31H28V42H42V31Z"/><path d="M42 6H28V23H42V6Z"/><path d="M20 25H6V42H20V25Z"/>';
+    
   }
 
   return React.createElement('svg', {

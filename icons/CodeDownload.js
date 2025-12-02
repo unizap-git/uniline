@@ -11,11 +11,14 @@ function CodeDownload(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M16 12L4 24.4322L16 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 12L44 24.4322L32 36" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 17V31" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M18 25L24 31L30 25" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M16 12L4 24.4322L16 36"/><path d="M32 12L44 24.4322L32 36"/><path d="M24 17V31"/><path d="M18 25L24 31L30 25"/>';
+    
   }
 
   return React.createElement('svg', {

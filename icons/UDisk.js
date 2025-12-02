@@ -11,11 +11,14 @@ function UDisk(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M15,6V2h-6v4" fill="none"/>   <path d="M17.3,5H6.7c-.7,0-1.2.5-1.2,1.2v10.3c0,3.6,2.9,6.5,6.5,6.5s6.5-2.9,6.5-6.5V6.2c0-.7-.5-1.2-1.2-1.2ZM14,15.5h-4c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1s-.4,1-1,1ZM14,11.5h-4c-.6,0-1-.4-1-1s.4-1,1-1h4c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M30,12V4h-12v8" fill="none"/>   <path d="M34.6,10H13.4c-1.4,0-2.4 1-2.4,2.4v20.6c0,7.2,5.8,13,13,13s13-5.8,13-13V12.4c0-1.4-1-2.4-2.4-2.4ZM28,31h-8c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM28,23h-8c-1.2,0-2-0.8-2-2s0.8-2,2-2h8c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M30 12V4H18V12"/><path d="M13 12.3735C13 12.1672 13.1672 12 13.3735 12H34.6265C34.8328 12 35 12.1672 35 12.3735V33C35 39.0751 30.0751 44 24 44C17.9249 44 13 39.0751 13 33V12.3735Z"/><path d="M20 21L28 21"/><path d="M20 29L28 29"/>';
+    
   }
 
   return React.createElement('svg', {

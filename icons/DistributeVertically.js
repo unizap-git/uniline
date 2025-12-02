@@ -11,11 +11,14 @@ function DistributeVertically(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<rect x="38" y="30" width="28" height="12" transform="rotate(180 38 30)" fill="__FILL_COLOR__" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linejoin="round"/><path d="M42 40H6" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 8L6 8" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="38" y="30" width="28" height="12" transform="rotate(180 38 30)"/><path d="M42 40H6"/><path d="M42 8L6 8"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function DiskTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<rect x="4" y="13" width="32" height="22" rx="2"/><path d="M4 13H14V35H4V13Z" fill="__FILL_COLOR__"/><path d="M36 19H44V29H36"/><circle cx="30" cy="21" r="2" fill="__FILL_COLOR__"/><circle cx="30" cy="27" r="2" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="4" y="13" width="32" height="22" rx="2"/><path d="M4 13H14V35H4V13Z"/><path d="M36 19H44V29H36"/><circle cx="30" cy="21" r="2"/><circle cx="30" cy="27" r="2"/>';
+    
   }
 
   return React.createElement('svg', {

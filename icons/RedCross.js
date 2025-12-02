@@ -11,11 +11,14 @@ function RedCross(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM19,13.5c0,.6-.4,1-1,1h-3.5v3.5c0,.6-.4,1-1,1h-3c-.6,0-1-.4-1-1v-3.5h-3.5c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1h3.5v-3.5c0-.6.4-1,1-1h3c.6,0,1,.4,1,1v3.5h3.5c.6,0,1,.4,1,1v3Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM38,27c0,1.2-0.8,2-2,2h-7v7c0,1.2-0.8,2-2,2h-6c-1.2,0-2-0.8-2-2v-7h-7c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2h7v-7c0-1.2 0.8-2,2-2h6c1.2,0,2,0.8,2,2v7h7c1.2,0,2,0.8,2,2v6Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<circle cx="24" cy="24" r="20"/><path d="M27 12H21V21L12 21V27H21V36H27V27L36 27V21H27V12Z"/>';
+    
   }
 
   return React.createElement('svg', {

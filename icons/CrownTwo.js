@@ -11,11 +11,14 @@ function CrownTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM18.5,14.5c0,.6-.4,1-1,1H6.5c-.6,0-1-.4-1-1v-5c0-.3.2-.7.5-.9.3-.2.7-.2,1,0l2.2,1.1,2-2.8c.4-.5,1.3-.5,1.6,0l2,2.8,2.2-1.1c.3-.2.7-.1,1,0,.3.2.5.5.5.9v5Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM37,29c0,1.2-0.8,2-2,2H13c-1.2,0-2-0.8-2-2v-10c0-0.6 0.4-1.4 1-1.8 0.6-0.4 1.4-0.4,2,0l4.4,2.2,4-5.6c0.8-1,2.6-1,3.2,0l4,5.6,4.4-2.2c0.6-0.4 1.4-0.2,2,0,0.6 0.4 1 1 1 1.8v10Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M13 29V19L19 22L24 15L29 22L35 19V29H13Z"/>';
+    
   }
 
   return React.createElement('svg', {

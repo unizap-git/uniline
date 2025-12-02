@@ -11,11 +11,14 @@ function Ipad(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M18.5,1.5H5.5c-1.1,0-2,.9-2,2v17c0,1.1.9,2,2,2h13c1.1,0,2-.9,2-2V3.5c0-1.1-.9-2-2-2ZM13,19h-2c-.6,0-1-.4-1-1s.4-1,1-1h2c.6,0,1,.4,1,1s-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M37,3H11c-2.2,0-4,1.8-4,4v34c0,2.2 1.8,4,4,4h26c2.2,0,4-1.8,4-4V7c0-2.2-1.8-4-4-4ZM26,38h-4c-1.2,0-2-0.8-2-2s0.8-2,2-2h4c1.2,0,2,0.8,2,2s-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="9" y="5" width="30" height="38" rx="2"/><path d="M22 36L26 36"/>';
+    
   }
 
   return React.createElement('svg', {

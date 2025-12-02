@@ -11,11 +11,14 @@ function CornerRightDown(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M20 34L28 42L36 34" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10H25C26.6569 10 28 11.3431 28 13V42" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M20 34L28 42L36 34"/><path d="M12 10H25C26.6569 10 28 11.3431 28 13V42"/>';
+    
   }
 
   return React.createElement('svg', {

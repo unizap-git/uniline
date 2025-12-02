@@ -11,11 +11,14 @@ function IdCard(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M21,3H3c-1.1,0-2,.9-2,2v14c0,1.1.9,2,2,2h18c1.1,0,2-.9,2-2V5c0-1.1-.9-2-2-2ZM6,7h3c.6,0,1,.4,1,1s-.4,1-1,1h-3c-.6,0-1-.4-1-1s.4-1,1-1ZM6,11h3c.6,0,1,.4,1,1s-.4,1-1,1h-3c-.6,0-1-.4-1-1s.4-1,1-1ZM18,17H6c-.6,0-1-.4-1-1s.4-1,1-1h12c.6,0,1,.4,1,1s-.4,1-1,1ZM19,12c0,.6-.4,1-1,1h-4c-.6,0-1-.4-1-1v-4c0-.6.4-1,1-1h4c.6,0,1,.4,1,1v4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M42,6H6c-2.2,0-4,1.8-4,4v28c0,2.2 1.8,4,4,4h36c2.2,0,4-1.8,4-4V10c0-2.2-1.8-4-4-4ZM12,14h6c1.2,0,2,0.8,2,2s-0.8,2-2,2h-6c-1.2,0-2-0.8-2-2s0.8-2,2-2ZM12,22h6c1.2,0,2,0.8,2,2s-0.8,2-2,2h-6c-1.2,0-2-0.8-2-2s0.8-2,2-2ZM36,34H12c-1.2,0-2-0.8-2-2s0.8-2,2-2h24c1.2,0,2,0.8,2,2s-0.8,2-2,2ZM38,24c0,1.2-0.8,2-2,2h-8c-1.2,0-2-0.8-2-2v-8c0-1.2 0.8-2,2-2h8c1.2,0,2,0.8,2,2v8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M42 8H6C4.89543 8 4 8.89543 4 10V38C4 39.1046 4.89543 40 6 40H42C43.1046 40 44 39.1046 44 38V10C44 8.89543 43.1046 8 42 8Z"/><path d="M36 16H28V24H36V16Z"/><path d="M12 32H36"/><path d="M12 16H18"/><path d="M12 24H18"/>';
+    
   }
 
   return React.createElement('svg', {

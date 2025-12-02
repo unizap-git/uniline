@@ -11,11 +11,14 @@ function TextWrapTruncation(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M8 8V40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M40 8V40" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M20.0522 24.0083H40.0002" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M8 8V40"/><path d="M40 8V40"/><path d="M20.0522 24.0083H40.0002"/>';
+    
   }
 
   return React.createElement('svg', {

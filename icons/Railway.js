@@ -11,11 +11,14 @@ function Railway(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M17,1H7c-1.1,0-2,.9-2,2v7c0-.6.4-1,1-1h12c.6,0,1,.4,1,1V3c0-1.1-.9-2-2-2Z" fill="__FILL_COLOR__"/>     <path d="M18,11H6c-.6,0-1-.4-1-1v5c0,1.1.9,2,2,2h10c1.1,0,2-.9,2-2v-5c0,.6-.4,1-1,1ZM9,14c-.6,0-1-.4-1-1s.4-1,1-1,1,.4,1,1-.4,1-1,1ZM15,14c-.6,0-1-.4-1-1s.4-1,1-1,1,.4,1,1-.4,1-1,1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M10.5,19h3" fill="none"/>   <path d="M9,22h6" fill="none"/>   <path d="M8.5,16l-3,6" fill="none" stroke-miterlimit="2"/>   <path d="M15.5,16l3,6" fill="none" stroke-miterlimit="2"/>   <path d="M18,13.5c-.6,0-1-.4-1-1v-5c0-.6.4-1,1-1s1,.4,1,1v5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>   <path d="M6,13.5c-.6,0-1-.4-1-1v-5c0-.6.4-1,1-1s1,.4,1,1v5c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M34,2H14c-2.2,0-4,1.8-4,4v14c0-1.2 0.8-2,2-2h24c1.2,0,2,0.8,2,2V6c0-2.2-1.8-4-4-4Z" fill="__FILL_COLOR__"/>     <path d="M36,22H12c-1.2,0-2-0.8-2-2v10c0,2.2 1.8,4,4,4h20c2.2,0,4-1.8,4-4v-10c0,1.2-0.8,2-2,2ZM18,28c-1.2,0-2-0.8-2-2s0.8-2,2-2,2,0.8,2,2-0.8,2-2,2ZM30,28c-1.2,0-2-0.8-2-2s0.8-2,2-2,2,0.8,2,2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M21,38h6" fill="none"/>   <path d="M18,44h12" fill="none"/>   <path d="M17,32l-6,12" fill="none" stroke-miterlimit="2"/>   <path d="M31,32l6,12" fill="none" stroke-miterlimit="2"/>   <path d="M36,27c-1.2,0-2-0.8-2-2v-10c0-1.2 0.8-2,2-2s2,0.8,2,2v10c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>   <path d="M12,27c-1.2,0-2-0.8-2-2v-10c0-1.2 0.8-2,2-2s2,0.8,2,2v10c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M12 6C12 4.89543 12.8954 4 14 4H34C35.1046 4 36 4.89543 36 6V30C36 31.1046 35.1046 32 34 32H14C12.8954 32 12 31.1046 12 30V6Z"/><circle cx="18" cy="26" r="2"/><circle cx="30" cy="26" r="2"/><path d="M12 20L36 20"/><path d="M21 38H27"/><path d="M18 44H30"/><path d="M17 32L11 44"/><path d="M31 32L37 44"/><path d="M36 15V25"/><path d="M12 15V25"/>';
+    
   }
 
   return React.createElement('svg', {

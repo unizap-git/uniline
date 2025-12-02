@@ -11,11 +11,14 @@ function CircleLeftUp(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M12,1C5.9,1,1,5.9,1,12s4.9,11,11,11,11-4.9,11-11S18.1,1,12,1ZM16.2,16.2c-.2.2-.5.3-.7.3s-.5,0-.7-.3l-5.3-5.3v3.6c0,.6-.4,1-1,1s-1-.4-1-1v-6c0-.1,0-.3,0-.4.1-.2.3-.4.5-.5.1,0,.3,0,.4,0h6c.6,0,1,.4,1,1s-.4,1-1,1h-3.6l5.3,5.3c.4.4.4,1,0,1.4Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M24,2C11.8,2,2,11.8,2,24s9.8,22,22,22,22-9.8,22-22S36.2,2,24,2ZM32.4,32.4c-0.4 0.4-1 0.6-1.4 0.6s-1,0-1.4-0.6l-10.6-10.6v7.2c0,1.2-0.8,2-2,2s-2-0.8-2-2v-12c0-0.2,0-0.6,0-0.8 0.2-0.4 0.6-0.8 1-1 0.2,0,0.6,0,0.8,0h12c1.2,0,2,0.8,2,2s-0.8,2-2,2h-7.2l10.6,10.6c0.8 0.8 0.8,2,0,2.8Z" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"/><path d="M31 31L17 17"/><path d="M29 17H17V29"/>';
+    
   }
 
   return React.createElement('svg', {

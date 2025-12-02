@@ -11,11 +11,14 @@ function PoundSign(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M36 17L12 17" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M36 31L12 31" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M17 36L17 12" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M31 36L31 12" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M36 17L12 17"/><path d="M36 31L12 31"/><path d="M17 36L17 12"/><path d="M31 36L31 12"/>';
+    
   }
 
   return React.createElement('svg', {

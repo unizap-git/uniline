@@ -11,11 +11,14 @@ function Histogram(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For stroke-based solid icons, replace both stroke and fill colors
     svgContent = '<path d="M4 44H44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round"/><path d="M7 44C7 44 12.3125 10 24 10C35.6875 10 41 44 41 44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4V44" stroke="__STROKE_COLOR__" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'.replace(/__STROKE_COLOR__/g, color).replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 44H44"/><path d="M7 44C7 44 12.3125 10 24 10C35.6875 10 41 44 41 44"/><path d="M4 4V44"/>';
+    
   }
 
   return React.createElement('svg', {

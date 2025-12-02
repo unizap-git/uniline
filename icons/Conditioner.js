@@ -11,11 +11,14 @@ function Conditioner(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<path d="M18.5,12v-3.5H5.5v3.5" fill="none"/>   <path d="M8.5,8.5c1-1.1,1.5-3.2,1.5-6.5,1.5,0,5,2.7,5,6.4" fill="none"/>   <g>     <path d="M20,11H4c-.6,0-1,.4-1,1v10c0,.6.4,1,1,1h16c.6,0,1-.4,1-1v-10c0-.6-.4-1-1-1ZM17,18.5c0,.6-.4,1-1,1h-8c-.6,0-1-.4-1-1v-3c0-.6.4-1,1-1h8c.6,0,1,.4,1,1v3Z" fill="__FILL_COLOR__"/>     <rect x="9" y="16.5" width="6" height="1" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<path d="M37,24v-7H11v7" fill="none"/>   <path d="M17,17c2-2.2,3-6.4,3-13,3,0,10,5.4,10,12.8" fill="none"/>   <g>     <path d="M40,22H8c-1.2,0-2,0.8-2,2v20c0,1.2 0.8,2,2,2h32c1.2,0,2-0.8,2-2v-20c0-1.2-0.8-2-2-2ZM34,37c0,1.2-0.8,2-2,2h-16c-1.2,0-2-0.8-2-2v-6c0-1.2 0.8-2,2-2h16c1.2,0,2,0.8,2,2v6Z" fill="__FILL_COLOR__"/>     <rect x="18" y="33" width="12" height="2" fill="__FILL_COLOR__"/>   </g>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="8" y="24" width="32" height="20"/><path d="M37 24V17H11V24"/><path d="M17 17C19 14.8333 20 10.5 20 4C23 4 30 9.41667 30 16.7327"/><rect x="16" y="31" width="16" height="6"/>';
+    
   }
 
   return React.createElement('svg', {

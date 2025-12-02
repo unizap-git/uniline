@@ -11,11 +11,14 @@ function NotebookAndPen(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
-    svgContent = '<g>     <path d="M5,21V3c0-.6.4-1,1-1H2c-.6,0-1,.4-1,1v18c0,.6.4,1,1,1h4c-.6,0-1-.4-1-1Z" fill="__FILL_COLOR__"/>     <path d="M15,2H6c.6,0,1,.4,1,1v18c0,.6-.4,1-1,1h9c.6,0,1-.4,1-1V3c0-.6-.4-1-1-1Z" fill="__FILL_COLOR__"/>   </g>   <g>     <path d="M22,7h-4c-.6,0-1-.4-1-1v13c0,.3.1.5.3.7l2,2c.2.2.5.3.7.3s.5,0,.7-.3l2-2c.2-.2.3-.4.3-.7V6c0,.6-.4,1-1,1Z" fill="__FILL_COLOR__"/>     <path d="M22,2h-4c-.6,0-1,.4-1,1v3c0-.6.4-1,1-1h4c.6,0,1,.4,1,1v-3c0-.6-.4-1-1-1Z" fill="__FILL_COLOR__"/>   </g>   <path d="M15,3H2" fill="none"/>   <path d="M15,21H2" fill="none"/>   <path d="M18,3v8" fill="none"/>   <path d="M22,3v8" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    svgContent = '<g>     <path d="M10,42V6c0-1.2 0.8-2,2-2H4c-1.2,0-2,0.8-2,2v36c0,1.2 0.8,2,2,2h8c-1.2,0-2-0.8-2-2Z" fill="__FILL_COLOR__"/>     <path d="M30,4H12c1.2,0,2,0.8,2,2v36c0,1.2-0.8,2-2,2h18c1.2,0,2-0.8,2-2V6c0-1.2-0.8-2-2-2Z" fill="__FILL_COLOR__"/>   </g>   <g>     <path d="M44,14h-8c-1.2,0-2-0.8-2-2v26c0,0.6 0.2 1 0.6 1.4l4,4c0.4 0.4 1 0.6 1.4 0.6s1,0,1.4-0.6l4-4c0.4-0.4 0.6-0.8 0.6-1.4V12c0,1.2-0.8,2-2,2Z" fill="__FILL_COLOR__"/>     <path d="M44,4h-8c-1.2,0-2,0.8-2,2v6c0-1.2 0.8-2,2-2h8c1.2,0,2,0.8,2,2v-6c0-1.2-0.8-2-2-2Z" fill="__FILL_COLOR__"/>   </g>   <path d="M30,6H4" fill="none"/>   <path d="M30,42H4" fill="none"/>   <path d="M36,6v16" fill="none"/>   <path d="M44,6v16" fill="none"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M4 6V42H30V6H4Z"/><path d="M12 42V6"/><path d="M44 6H36V38L40 42L44 38V6Z"/><path d="M36 12H44"/><path d="M30 6H4"/><path d="M30 42H4"/><path d="M36 6V22"/><path d="M44 6V22"/>';
+    
   }
 
   return React.createElement('svg', {

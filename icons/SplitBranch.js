@@ -11,11 +11,14 @@ function SplitBranch(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<path d="M44 44V4H24V17L33 26V44H44Z" fill="__FILL_COLOR__"/><path d="M4 4V44H25V30L16 21V4H4Z" fill="__FILL_COLOR__"/><path d="M44 44V4H24V17L33 26V44H44Z"/><path d="M4 4V44H25V30L16 21V4H4Z"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<path d="M44 44V4H24V17L33 26V44H44Z"/><path d="M4 4V44H25V30L16 21V4H4Z"/><path d="M44 44V4H24V17L33 26V44H44Z"/><path d="M4 4V44H25V30L16 21V4H4Z"/>';
+    
   }
 
   return React.createElement('svg', {

@@ -11,11 +11,14 @@ function AlignBottomTwo(props) {
   var style = props.style !== undefined ? props.style : {};
 
   var svgContent;
+  
   if (fill) {
     // For filled icons, replace the __FILL_COLOR__ placeholder with the actual color
     svgContent = '<rect x="7" y="16" width="6" height="24" fill="__FILL_COLOR__"/><rect x="21" y="8" width="6" height="32" fill="__FILL_COLOR__"/><rect x="35" y="22" width="6" height="18" fill="__FILL_COLOR__"/>'.replace(/__FILL_COLOR__/g, color);
+    
   } else {
     svgContent = '<rect x="7" y="16" width="6" height="24"/><rect x="21" y="8" width="6" height="32"/><rect x="35" y="22" width="6" height="18"/>';
+    
   }
 
   return React.createElement('svg', {
